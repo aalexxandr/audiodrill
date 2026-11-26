@@ -2725,7 +2725,7 @@ const changeVocabMode = d => {
 
 function detectLang(txt) {
   const langRanges = {
-	de: /\b(?:ein|eine|der|die|das)\b/,
+	de: /\b(?:ein|eine|der|das)\b/,
 	pl: /ł|\bsię(\s|[.,!?;:])/,
     ru: /[\u0400-\u04ff]/,
     ar: /[\u0600-\u06ff]/,
