@@ -9,7 +9,7 @@ Keyboard shortcuts:
 Tip: You can read live captions [in Chrome](https://support.google.com/chrome/answer/10538231) and in [Windows 11](https://www.microsoft.com/en-us/windows/learning-center/choose-best-caption-settings). Chrome also offers live translation.</div><hr>
 </x-p>
 <i>In English</i>
-[Sky News (UK)](stream: xDWQ3LkccY8 web: https://news.sky.com), [ABC News (AU)](stream: vOTiJkg1voo web: https://iview.abc.net.au/channel/news), [CNA (SG)](stream: XWq5kBlakcQ web: https://www.channelnewsasia.com/watch), [DW News (DE)](stream: LuKwFajn37U web: https://www.dw.com/en/live-tv/channel-english), [Euronews (EN)](stream: pykpO5kQJ98 web: https://www.euronews.com), [France 24 English (FR)](stream: HvZt-nh9sGg web: https://www.france24.com/en/live).
+[Sky News (UK)](stream: 53SxFKpbKDE web: https://news.sky.com), [ABC News (AU)](stream: vOTiJkg1voo web: https://iview.abc.net.au/channel/news), [CNA (SG)](stream: -PWMxjBgr0 web: https://www.channelnewsasia.com/watch), [DW News (DE)](stream: LuKwFajn37U web: https://www.dw.com/en/live-tv/channel-english), [Euronews (EN)](stream: pykpO5kQJ98 web: https://www.euronews.com), [France 24 English (FR)](stream: HvZt-nh9sGg web: https://www.france24.com/en/live).
 
 <i>In other languages</i>
 `be/ru/uk:` [Belsat](stream: YA9ukP4k_Fk web: https://belsat.eu)
@@ -24,8 +24,8 @@ Tip: You can read live captions [in Chrome](https://support.google.com/chrome/an
 `ko:` [YonhapnewsTV](stream: 6QZ_qc75ihU web: https://www.yonhapnewstv.co.kr)
 `pl:` [Euronews](stream: fG7PjdiKaBY web: https://pl.euronews.com), [Republika](stream: dzntyCTgJMQ web: https://tvrepublika.pl), [TVP Info](stream: 3jKb-uThfrg web: https://www.tvp.info)
 `pt:` [Euronews](stream: XuZAl-ZPEcA web: https://pt.euronews.com)
-`ro:` [Euronews Romania](stream: XNcx7TFm6zg web: https://euronews.ro)
+`ro:` [Euronews Romania](stream: IW7WOYL9zm8 web: https://euronews.ro)
 `ru:` [Euronews](stream: lwYzwdBiaho web: https://ru.euronews.com), [DW (DE)](stream: gP7872YRFDk web: https://www.dw.com/ru/live-tv/channel-russian)
-`sq:` [Euronews Albania](stream: Qwued4g-9-g web: https://euronews.al)
+`sq:` [Euronews Albania](stream: 2OYg4CHOKJQ web: https://euronews.al)
 `uk:` [TSN](stream: WY8sDvZdWEA web: https://tsn.ua)
-`zh:` [CCTV 4 Asia (CN)](stream: vNVp6bxkL1c web: https://tv.cctv.com/cctv4asia), [EBC (TW)](stream: E0zhe2gkXBs web: https://news.ebc.net.tw), [CTI (TW)](stream: vr3XyVCR4T0 web: https://ctinews.com), [TVBS (TW)](stream: m_dhMSvUCIc web: https://www.tvbs.com.tw)
+`zh:` [CCTV 4 Asia (CN)](stream: X-HTZdV960U web: https://tv.cctv.com/cctv4asia), [EBC (TW)](stream: E0zhe2gkXBs web: https://news.ebc.net.tw), [CTI (TW)](stream: vr3XyVCR4T0 web: https://ctinews.com), [TVBS (TW)](stream: m_dhMSvUCIc web: https://www.tvbs.com.tw)
