@@ -1,0 +1,31 @@
+schema: spec-driven
+
+context: |
+  Write all OpenSpec artifacts in English, even if the user's request is in Russian.
+  Audiodrill is a static site (vanilla HTML/CSS/JS, classic <script> tags sharing one global scope),
+  hosted on Netlify. There is no build step, no package.json, no bundler, no framework, no test runner.
+  Do not add libraries, CDN scripts, build tools, ES modules or frameworks unless the user explicitly approves it.
+  Follow docs/CODE_STYLE.md (existing style, CRLF line endings, 2-space indent) and docs/DESIGN.md (existing visual language).
+  Architecture reference: docs/ARCHITECTURE.md. Task markup and game formats: docs/CONTENT_FORMATS.md.
+  Known bugs and risks: docs/KNOWN_ISSUES.md.
+
+rules:
+  proposal:
+    - Always state what is out of scope
+    - State whether the change touches a shared parts/*.js file or parts/shared.css; if so, list every page that loads it (see docs/ARCHITECTURE.md)
+    - State explicitly that no new dependency or CDN is added, or justify the exception
+  design:
+    - Any visible UI/UX change includes a "## UI/UX" section produced with the skills routed in CLAUDE.md (impeccable for screens; ui-ux-pro-max only for a new visual direction; emil-design-eng for interactions and motion; humanizer for UI copy) as a refinement of docs/DESIGN.md, never a redesign unless the user asked for one
+    - Motion is CSS/WAAPI only, with a prefers-reduced-motion fallback
+    - Reuse existing helpers (elid, qsel, displayMessage, fetchText, gstore/tstore namespaces) and existing CSS classes/variables before adding new ones
+  tasks:
+    - Keep edits minimal; no reformatting or cleanup of untouched code
+    - If task markup syntax changes, include a task to update info/task-markup.txt
+    - Final tasks - run the style-reviewer agent on the diff; then the QA loop - run the qa-tester agent (browser test of every affected page, desktop and mobile, day and night mode, console), fix every blocking bug it reports and re-run qa-tester until it returns PASS. The change is not complete before PASS (enforced by the qa-gate Stop hook)
+    - For visible UI changes, the qa-tester run includes the impeccable detector on changed files (impeccable detect --changed)
+
+operations:
+  apply:
+    guidance:
+      - After implementing, run style-reviewer, then loop qa-tester -> fix -> qa-tester until PASS before reporting the change as done
+      - Edit site files only with the Edit/Write tools so the CRLF and QA-gate hooks apply
