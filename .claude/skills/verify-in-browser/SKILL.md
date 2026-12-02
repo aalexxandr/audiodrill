@@ -29,7 +29,7 @@ List every page that loads a touched file (see `docs/ARCHITECTURE.md` §2):
 | `parts/audiodrill-task.js`, `parts/shared.css` | **all** of the above |
 | `parts/bottom-bar.js` | task, words, info, demo-embed |
 | `parts/tts.js`, `parts/stt.js` | task, words, embed |
-| markup parser | `/task.html?t=/info/task-markup.txt` (click each format button to reveal its rendered example) plus one external task, e.g. `/task.html?t=//en/grammar/articles1.txt` |
+| markup parser, task loading or setup, CSS that task content uses | `/task.html?t=/info/task-markup.txt` (click each format button to reveal its rendered example), plus **every task in `_content/`** through `.claude/scripts/compare-task-renders.py` (see CLAUDE.md, "Task rendering changes"). A quick manual look at a single task is not enough for the definition of done |
 | media / player | `/task.html?t=/tasklist/live-radio.txt` and a YouTube task from `tasklist/default.txt` |
 
 ## 3. Check each page

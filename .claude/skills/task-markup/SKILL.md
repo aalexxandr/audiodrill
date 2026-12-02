@@ -33,5 +33,6 @@ Read `docs/CONTENT_FORMATS.md` first. It describes the syntax, `<x-vars>`, `dir.
    - neighbouring constructs that could clash with it
    - plain prose containing the special characters
 2. Open `http://localhost:8000/task.html?t=/tasklist/_markup-test.txt` with the `verify-in-browser` skill.
-3. Also open `/task.html?t=/info/task-markup.txt` and click through its format buttons (each one reveals a rendered example) and at least one real external task (e.g. `?t=//en/grammar/articles1.txt`). Check that existing content renders the same as before the change.
-4. For games: `/words/?game=1&url=/game/verbs-1.txt` and the embed page.
+3. Also open `/task.html?t=/info/task-markup.txt` and click through its format buttons (each one reveals a rendered example).
+4. **Check that every existing task renders the same as before.** A parser change counts as a task rendering change (see CLAUDE.md, "Task rendering changes"). Make sure the snapshot `_content/` exists (if not, run `python3 -I .claude/scripts/fetch-content.py`). When you hand the change to qa-tester, list the differences you expect. qa-tester runs `.claude/scripts/compare-task-renders.py` on all snapshot tasks, and any difference you did not list fails the change. While you work, you can run the script yourself on part of the snapshot with `--only <path part>`. Its usage is in the script's header.
+5. For games: `/words/?game=1&url=/game/verbs-1.txt` and the embed page.

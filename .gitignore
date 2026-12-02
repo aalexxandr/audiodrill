@@ -1,2 +1,6 @@
 # Local logs of the gstack browse tool
 .gstack/
+
+# Local snapshot of external task content (drmedia, xlcalc/blog) for regression testing.
+# Re-create it with: python3 -I .claude/scripts/fetch-content.py
+_content/

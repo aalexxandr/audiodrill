@@ -12,7 +12,7 @@ https://audiodrill.com helps people practise listening, speaking and vocabulary 
 4. **Keep line endings.** Almost every file uses **CRLF**. The few LF exceptions are listed in `.editorconfig`, e.g. `parts/silence-detector.js` and `info/task-markup.txt`. The `.claude/hooks/keep-crlf.sh` hook restores CRLF after edits. Never normalise line endings across the repo.
 5. **Keep diffs minimal.** Don't reformat, reindent, "tidy" or rename code you are not changing. Don't delete the owner's commented-out code unless the task says to.
 6. **Keep the visual language.** UI work follows `docs/DESIGN.md`. Design, motion and UI-copy work go through the routed skills (see "Skills: when each one activates" below).
-7. **Content is outside the repo.** Most tasks live on drmedia.netlify.app and other external hosts. Changes to the markup parser can break content you cannot see here.
+7. **Content is outside the repo.** Most tasks live on drmedia.netlify.app and other external hosts. Changes to the markup parser can break content you cannot see here. A change to how tasks render must be tested on **every task** in the local content snapshot (see "Task rendering changes" below).
 8. **A push to `main` deploys to production** on Netlify. Never push, and never commit unless asked.
 9. **A change is not done until `qa-tester` passes it in the browser.** See "Definition of done" below. A Stop hook enforces this.
 
@@ -32,6 +32,8 @@ https://audiodrill.com helps people practise listening, speaking and vocabulary 
 | `parts/*.js` | `bottom-bar` (menus/footer), `tts`, `stt`, `vocab`, `word-ref`, games, `silence-detector` (AudioWorklet) |
 | `tasklist/*.txt`, `game/*.txt` | Built-in tasks (task markup) and voice games (game format) |
 | `test/` | Manual scratch pages, not automated tests |
+| `_content/` | Local snapshot of the external tasks (git-ignored), made by `.claude/scripts/fetch-content.py` |
+| `.claude/scripts/` | `fetch-content.py` (download the snapshot), `compare-task-renders.py` (render every snapshot task on HEAD and on the working tree and compare) |
 | `task-notes.md` | Owner's TODOs and ideas |
 
 Docs:
@@ -52,6 +54,8 @@ python3 -m http.server 8000      # from the repo root; installs nothing
 Open pages by their direct URLs, e.g. `http://localhost:8000/task.html?t=/tasklist/default.txt`, `/index.html?home`, `/words/`, `/info/?show=help`. The Python server does **not** apply `_redirects` or `404.html`. When you are testing routing, run `npx netlify-cli dev` ad hoc (never add it to the repo), or use a Netlify deploy preview.
 
 Useful URL switches: `?nightmode=1`, `?home` (landing page despite localStorage), `?t=//en/…` (external drmedia task).
+
+External tasks also load from localhost, since drmedia sends `Access-Control-Allow-Origin: *`. For offline work and regression tests, use the local snapshot: `python3 -I .claude/scripts/fetch-content.py` writes it to `_content/`, and `?t=/_content/en/a2/eaw/eaw01.txt` opens a task from it. Re-run the script to refresh the snapshot.
 
 ## Workflow
 
@@ -154,6 +158,22 @@ A change to site files (HTML, JS, CSS, `tasklist/`, `game/`, `info/*.txt`, `_red
 5. **PASS:** qa-tester records it with `.claude/hooks/qa-gate.sh mark`. Report the result to the user, including any *not verified* and *pre-existing* items. Add pre-existing bugs to `docs/KNOWN_ISSUES.md`, and don't fix them in this change.
 
 The **Stop hook (`.claude/hooks/qa-gate.sh check`) enforces this rule.** If an agent edited site files and the current state has no PASS, the turn cannot end. Never run `qa-gate.sh mark` yourself; only qa-tester does that. The only exit is to escalate: if a bug cannot be fixed without the user (it needs a decision, it is out of scope, or it still fails after 3 fix attempts), run `.claude/hooks/qa-gate.sh escalate "<reason>"` and explain the situation to the user. Check the gate with `.claude/hooks/qa-gate.sh status`.
+
+### Task rendering changes: test on every task
+
+If a change can affect how a task looks or behaves once it is loaded, then testing after the implementation must cover **every task in the local content snapshot** (`_content/`), not only a sample. This covers changes to:
+- the markup parser: `parseTaskText`, `processTaskMedia` / `processTimeStamps`, `applyDirInfo`, `parseTextFile`, `makeTestForm`, `parseXTag`, `highlightText` and its helpers, `parseAccentTag`, `parseXswitch`
+- task setup: `taskTextHandler`, `analyzeXvars`, `afterTaskLoaded`, `gstore.taskParts` (`:section:`), `handlePairedLines`
+- loading: `loadElementFromURL`, `loadElementWithText`, `loadHtmlTaskByURL`, `getNewURL` / `adjustUrl`, `fetchDirInfo` / `getDirInfoKey`, episode navigation
+- CSS that task content uses: any existing selector or utility class in `parts/shared.css` or the `task.html` `<style>` block. Tasks use classes such as `font-80pc`, `border-lgray` and `rounded` in their own HTML, so renaming or removing one breaks content.
+
+How:
+1. Before you hand the change to qa-tester, make sure `_content/` exists. If it doesn't, run `python3 -I .claude/scripts/fetch-content.py`. The script retries network errors. If it still exits with a `WARNING` and code 2, the snapshot is incomplete: run it again.
+2. Tell qa-tester that this is a task rendering change, and list every difference you expect, e.g. "`{{foo:…}}` now renders as a button". qa-tester runs `.claude/scripts/compare-task-renders.py`, which renders every snapshot task on the baseline (HEAD) and on the working tree.
+3. Any difference you did not list, any new console error, and any task that stops loading counts as a regression, so the result is FAIL.
+4. The usual checks still apply on top: `info/task-markup.txt`, the affected pages, mobile and night mode.
+
+If you are unsure whether a change touches rendering, treat it as if it does.
 
 ## Skills and agents
 
