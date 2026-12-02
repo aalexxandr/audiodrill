@@ -1,0 +1,59 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(git status*)",
+      "Bash(git diff*)",
+      "Bash(git log*)",
+      "Bash(git show*)",
+      "Bash(git worktree add --detach*)",
+      "Bash(git worktree remove*)",
+      "Bash(python3 -m http.server*)",
+      "Bash(openspec list*)",
+      "Bash(openspec show*)",
+      "Bash(openspec status*)",
+      "Bash(openspec validate*)",
+      "Bash(openspec instructions*)",
+      "Bash(.claude/hooks/qa-gate.sh*)",
+      "Bash(.claude/skills/impeccable/scripts/impeccable context*)",
+      "Bash(.claude/skills/impeccable/scripts/impeccable detect*)",
+      "Bash(.claude/skills/impeccable/scripts/impeccable design-lookup*)"
+    ],
+    "deny": [
+      "Bash(rm -rf*)",
+      "Bash(git push*)",
+      "Bash(npm install*)",
+      "Bash(npm i *)",
+      "Bash(npm init*)",
+      "Bash(pnpm add*)",
+      "Bash(yarn add*)"
+    ]
+  },
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write|MultiEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"$CLAUDE_PROJECT_DIR/.claude/hooks/keep-crlf.sh\""
+          },
+          {
+            "type": "command",
+            "command": "\"$CLAUDE_PROJECT_DIR/.claude/hooks/qa-gate.sh\" touched"
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"$CLAUDE_PROJECT_DIR/.claude/hooks/qa-gate.sh\" check",
+            "timeout": 30
+          }
+        ]
+      }
+    ]
+  }
+}

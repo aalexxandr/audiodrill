@@ -1,0 +1,25 @@
+# Matches the existing code. Intentionally no trim_trailing_whitespace / insert_final_newline,
+# so editors don't touch lines outside the change. See docs/CODE_STYLE.md.
+root = true
+
+[*]
+charset = utf-8
+indent_style = space
+indent_size = 2
+
+[*.{html,js,css,txt}]
+end_of_line = crlf
+
+[_redirects]
+end_of_line = crlf
+
+# LF exceptions
+[{parts/silence-detector.js,info/task-markup.txt,test/experimental.js,game/cloze1e.txt}]
+end_of_line = lf
+
+[*.{md,yaml,yml,json,sh}]
+end_of_line = lf
+
+# Skills (incl. vendored third-party ones): keep each file's own line endings
+[.claude/skills/**]
+end_of_line = unset

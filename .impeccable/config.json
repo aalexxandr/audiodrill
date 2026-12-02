@@ -1,0 +1,15 @@
+{
+  "telemetry": false,
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "overused-font",
+        "value": "arial",
+        "createdAt": "2026-12-02T08:42:24.798Z",
+        "reason": "Project rule: system fonts only (Arial/Helvetica), no web fonts; see docs/DESIGN.md"
+      }
+    ]
+  }
+}
