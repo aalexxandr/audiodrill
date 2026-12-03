@@ -23,6 +23,7 @@ rules:
     - If task markup syntax changes, include a task to update info/task-markup.txt
     - Final tasks - run the style-reviewer agent on the diff; then the QA loop - run the qa-tester agent (browser test of every affected page, desktop and mobile, day and night mode, console), fix every blocking bug it reports and re-run qa-tester until it returns PASS. The change is not complete before PASS (enforced by the qa-gate Stop hook)
     - For visible UI changes, the qa-tester run includes the impeccable detector on changed files (impeccable detect --changed)
+    - If the change can affect the Task page (task.html, a parts/ file it loads, tasklist/default.txt, live-radio.txt, live-tv.txt, docs/TASK_PAGE_TESTS.md, .claude/scripts/task-page-regression.py), the final QA task has qa-tester run the scripted pre-check and walk the affected areas of docs/TASK_PAGE_TESTS.md (name the areas; the whole catalog only when the user asks), and a task updates the catalog cases whose expected result the change alters on purpose (listed by ID in the proposal)
 
 operations:
   apply:

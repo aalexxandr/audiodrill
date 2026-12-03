@@ -33,7 +33,7 @@ https://audiodrill.com helps people practise listening, speaking and vocabulary 
 | `tasklist/*.txt`, `game/*.txt` | Built-in tasks (task markup) and voice games (game format) |
 | `test/` | Manual scratch pages, not automated tests |
 | `_content/` | Local snapshot of the external tasks (git-ignored), made by `.claude/scripts/fetch-content.py` |
-| `.claude/scripts/` | `fetch-content.py` (download the snapshot), `compare-task-renders.py` (render every snapshot task on HEAD and on the working tree and compare) |
+| `.claude/scripts/` | `fetch-content.py` (download the snapshot), `compare-task-renders.py` (render every snapshot task on HEAD and on the working tree and compare), `task-page-regression.py` (the scripted pre-check of the Task page cases, plus the fixtures and stubs qa-tester uses to walk them) |
 | `task-notes.md` | Owner's TODOs and ideas |
 
 Docs:
@@ -42,6 +42,7 @@ Docs:
 - `docs/DESIGN.md`: the design system as built.
 - `docs/CONTENT_FORMATS.md`: task markup, `dir.info`, game format, parser pipeline.
 - `docs/KNOWN_ISSUES.md`: bugs, risks, dead files.
+- `docs/TASK_PAGE_TESTS.md`: the Task page test cases that qa-tester uses after every Task page change (see "Task page changes" below).
 
 **Before editing a file in `parts/`**, check which pages load it (ARCHITECTURE §2). A change there affects all of them.
 
@@ -153,7 +154,7 @@ A change to site files (HTML, JS, CSS, `tasklist/`, `game/`, `info/*.txt`, `_red
 
 1. Implement the change.
 2. Run the `style-reviewer` agent and fix its blocking findings.
-3. Run the **`qa-tester`** agent. Tell it what changed and what it should do (or name the OpenSpec change). It tests in a real browser and returns PASS, or FAIL with a bug list.
+3. Run the **`qa-tester`** agent. Tell it what changed and what it should do (or name the OpenSpec change). It tests in a real browser and returns PASS, or FAIL with a bug list. For a Task page change it also runs the catalog pre-check and walks the affected areas (see "Task page changes" below).
 4. **FAIL:** fix every blocking bug, changing only what each bug needs. Then go back to step 3. qa-tester re-runs the whole test plan, not only the fixed bugs. Repeat until you get **PASS**.
 5. **PASS:** qa-tester records it with `.claude/hooks/qa-gate.sh mark`. Report the result to the user, including any *not verified* and *pre-existing* items. Add pre-existing bugs to `docs/KNOWN_ISSUES.md`, and don't fix them in this change.
 
@@ -175,6 +176,24 @@ How:
 
 If you are unsure whether a change touches rendering, treat it as if it does.
 
+### Task page changes: pre-check and affected areas
+
+`docs/TASK_PAGE_TESTS.md` holds the test cases for every feature, control and hotkey of the Task page as it works today. **Every change that can affect the Task page ends with qa-tester running the scripted pre-check and walking the cases of the affected areas by hand.** The whole catalog is walked **only when the user asks for it** (it costs a lot of tokens), for example after a large redesign stage. The rule applies to changes to:
+- `task.html`;
+- a file it loads: `parts/audiodrill-task.js`, `parts/bottom-bar.js`, `parts/tts.js`, `parts/stt.js`, `parts/vocab.js`, `parts/word-ref.js`, `parts/silence-detector.js`, `parts/shared.css`;
+- `tasklist/default.txt`, `tasklist/live-radio.txt`, `tasklist/live-tv.txt`;
+- the catalog itself or `.claude/scripts/task-page-regression.py`.
+
+How:
+1. Tell qa-tester that this is a Task page change, and name the affected catalog areas (`LOAD`, `MEDIA`, `SET`, …). Include every area that shares markup, CSS or functions with the change; if unsure, include it. List the case IDs whose expected result the change alters on purpose, and update those cases in the catalog in the same change. A redesign that only moves or restyles controls alters no expected result; if the script then fails only because a control moved, update its selector map `SEL`.
+2. qa-tester follows the catalog's section 1:
+   - it runs the script on the working tree and on HEAD as a fast pre-check of the `auto` cases;
+   - it walks by hand **every case of the affected areas** (all types), with the script's session helper for fixtures and stubs;
+   - it walks by hand every failing `auto` case, wherever it is;
+   - it names the areas it walked and the areas it did not. For a full walk the user asked for, it walks every `agent`, `device` and `visual` case.
+3. Any case that behaves as expected on HEAD and differently after the change, and is not on your list, is a regression, so the result is FAIL. So is a new console error.
+4. A new control or feature gets its own cases and an Inventory row in the catalog in the same change.
+
 ## Skills and agents
 
 Project skills:
@@ -184,7 +203,7 @@ Project skills:
 - `verify-in-browser`: the browser checklist that qa-tester follows.
 
 Project agents:
-- `qa-tester`: browser testing; it reports only.
+- `qa-tester`: browser testing; it reports only. It always runs on Sonnet (set in its frontmatter), whatever model the main session uses. Don't override it with a stronger model.
 - `style-reviewer`: the code rules.
 - `impeccable-*`: helpers that the impeccable skill launches itself.
 

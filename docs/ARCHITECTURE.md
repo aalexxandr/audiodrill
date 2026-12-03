@@ -160,3 +160,4 @@ In-repo content: `tasklist/*.txt` (built-in tasks: the default start page, live 
 - `changes.txt`: the old changelog for 2020-2023, no longer kept. Git history now serves that purpose.
 - `docs/KNOWN_ISSUES.md`: bugs, risks and dead files found during the 2026-12 handover.
 - `test/`: manual scratch pages, not an automated test suite.
+- `docs/TASK_PAGE_TESTS.md`: the test cases for the Task page, which qa-tester uses after every Task page change (pre-check and affected areas; the whole catalog on request). `.claude/scripts/task-page-regression.py` runs the scripted (`auto`) part of them and provides the fixtures and stubs for the rest.

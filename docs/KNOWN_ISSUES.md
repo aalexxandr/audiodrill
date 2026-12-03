@@ -11,6 +11,17 @@ This list was put together when the project was handed over in December 2026. Do
 | B3 | `index.html:27` | `for (key of [...])` creates an implicit global `key` | Pollutes the global scope; would throw in strict mode |
 | B4 | `parts/vocab.js` (`parts = s?.split(…)`), `embed.html` (`for (v of voices)`, `color = …`), `words/index.html` (`docTitles = {…}`) | More implicit globals | Possible name collisions between scripts |
 | B5 | `embed.html:343` | Mojibake `ðŸ˜Š` inside a commented-out line | Cosmetic, but would show broken text if the line were re-enabled |
+| Q1 | `task.html` task loading (`loadElementFromURL`) | A missing task (HTTP 404) leaves the spinner in the task area and shows no message | The learner sees an endless spinner. Asserted by `TP-LOAD-07` in `docs/TASK_PAGE_TESTS.md` |
+| Q2 | `task.html:3687` (`analyzeXvars` → `adjustSpeeds`) | `?r=N` without `?speed=` is overridden by the default speed factors: the repeat count becomes 2 (`1, 0.7`) | `r` alone has no effect. `TP-URL-03` |
+| Q3 | `task.html:5177` (`tstore.downloadTask`) | Download after New task saves the previous task's source, because `gstore.taskParts.sourceText` is not updated | The downloaded file is not the task on screen. `TP-HDR-08` |
+| Q4 | `task.html:3664-3665` (`analyzeXvars` returns without `tstore.xvarsBox`) | New task does not load the media from its URL field unless folder `dir.info` x-vars apply. A cue then says "Nothing to play!" | A YouTube task made with New task can't be played. `TP-HDR-12` |
+| Q5 | `task.html:2629`, `:2656` | "Play muted fragment instead of pausing" sits inside `#pause-box`, which it hides when turned on | Once on, the switch disappears and can't be turned off without a reload. `TP-ADV-12` |
+| Q6 | `task.html:5276` (`tstore.transl` → `prepTlangCtrl`) | The line reader's 文A button throws "Cannot read properties of null (reading 'appendChild')" and shows nothing | Sentence translation in the reader doesn't work. `TP-TRANS-07` |
+| Q7 | `parts/audiodrill-task.js:1181` (`createTip`) with `tasklist/default.txt` | On the start page, the arrow tips "🗋 icon", "link icon" and "Aa icon" add their arrow inside the header, which is hidden there | The arrows are invisible. `TP-START-08` |
+| Q8 | `task.html` `handleKeyEvent` (`elid('tts-sentence-reader') && e.shiftKey`) | Shift+← / Shift+→ speak lines even when the line reader is closed or was never opened | Unexpected speech, for example while selecting text with Shift+arrows. `TP-KEY-05` |
+| Q9 | `task.html` line reader at 375 px | The open reader makes the page 3 px wider than the screen (`scrollWidth` 378) | Slight sideways scroll on phones. `TP-RESP-01` |
+| Q10 | `task.html` practice tips (`tstore.howToPractice`), chunk tooltip, translate tip, dropdowns | These stay light in night mode | Bright panels in night mode. `TP-THEME-04` |
+| Q11 | `tasklist/live-radio.txt` | The two ABC station hosts did not resolve (`ERR_NAME_NOT_RESOLVED`) from the test machine on 2026-12-03 | The first stations in the list may not play. `TP-STREAM-03` |
 
 ## Risks and fragile spots
 

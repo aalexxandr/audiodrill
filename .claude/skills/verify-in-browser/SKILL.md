@@ -31,6 +31,7 @@ List every page that loads a touched file (see `docs/ARCHITECTURE.md` §2):
 | `parts/tts.js`, `parts/stt.js` | task, words, embed |
 | markup parser, task loading or setup, CSS that task content uses | `/task.html?t=/info/task-markup.txt` (click each format button to reveal its rendered example), plus **every task in `_content/`** through `.claude/scripts/compare-task-renders.py` (see CLAUDE.md, "Task rendering changes"). A quick manual look at a single task is not enough for the definition of done |
 | media / player | `/task.html?t=/tasklist/live-radio.txt` and a YouTube task from `tasklist/default.txt` |
+| anything the Task page loads (`task.html`, its `parts/*.js` and `parts/shared.css`, `tasklist/default.txt`, `live-radio.txt`, `live-tv.txt`), or `docs/TASK_PAGE_TESTS.md` / `.claude/scripts/task-page-regression.py` | `docs/TASK_PAGE_TESTS.md` as its section 1 says: script pre-check, then every case of the affected areas in the browser. The whole catalog only when the user asks. See CLAUDE.md, "Task page changes" |
 
 ## 3. Check each page
 
