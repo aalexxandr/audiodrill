@@ -37,3 +37,55 @@ Pages SHALL provide the top menu (opened by the ⋮ button) and the shared foote
 #### Scenario: Open top menu
 - **WHEN** the ⋮ button is clicked
 - **THEN** the green top menu panel opens
+
+### Requirement: Settings panel closed by default
+
+The Tasks page settings panel SHALL be closed on load unless the learner left it open. A task's `show-settings` option MUST NOT open it. `hide-settings` SHALL still close it.
+
+#### Scenario: First visit to a series with show-settings
+- **WHEN** a learner with no stored preference opens an episode whose x-vars include `show-settings`
+- **THEN** the settings panel is closed
+
+#### Scenario: Opened panel stays open
+- **WHEN** the learner opens the panel and reloads
+- **THEN** the panel is open
+
+#### Scenario: hide-settings still wins
+- **WHEN** a task's options include `hide-settings`
+- **THEN** the settings panel is closed after load
+
+### Requirement: Video size in percent is height-capped
+
+When the video size is given in percent (for example `video-size=50%`), the Tasks page SHALL set the video width to that share of the available width. It SHALL then reduce the width if needed, so that the video is no taller than 55% of the window height. Pixel values, legacy `0`/`1`/`2`, `min`, `max`, `smaller` and `bigger` SHALL behave as before.
+
+#### Scenario: Half width on a wide screen
+- **WHEN** an episode with `video-size=50%` opens at 1440×900
+- **THEN** the video is about half of the page width and the task text column takes the rest
+
+#### Scenario: Short window
+- **WHEN** an episode with `video-size=50%` opens at 1280×600
+- **THEN** the video height is at most 330px (55% of 600)
+
+#### Scenario: Pixel value unchanged
+- **WHEN** a task is opened with `video-size=300`
+- **THEN** the video is 300px wide, as before
+
+### Requirement: Half-size video control
+
+The video resizer on the Tasks page SHALL offer a "half" control in addition to "smaller" and "bigger". The "half" control SHALL set the video to 50% under the same height cap.
+
+#### Scenario: Half control
+- **WHEN** the learner uses the "half" control of the video resizer
+- **THEN** the video takes about half of the page width, capped at 55% of the window height
+
+### Requirement: Two work areas on the Tasks page
+
+On screens wider than 700px, when a player is shown, the Tasks page SHALL present the player column and the task as two visually distinct areas. Each area SHALL use the Task page theme surfaces, and every color SHALL have a night-mode counterpart.
+
+#### Scenario: Day mode
+- **WHEN** an episode with a video is shown at 1440px width in day mode
+- **THEN** the player column sits on a card, and the task text sits on a card, both distinct from the tinted page background
+
+#### Scenario: Night mode
+- **WHEN** the same page is shown in night mode
+- **THEN** both areas use dark surfaces and no light panel remains
