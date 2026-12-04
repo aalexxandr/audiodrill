@@ -997,6 +997,427 @@ h1, h2, h3, h4, h5, h6 {
   }
 }
 
+/* Task page theme: teal, added 2026-12-04.
+   shared.css is linked after this block, so these selectors need an id or "body" to win. */
+:root {
+  --color-f0fdfa-0d1117: #f0fdfa; /* page */
+  --color-fff-161b22: #fff; /* card */
+  --color-cfe8e4-2a323c: #cfe8e4; /* card border */
+  --color-134e4a-c9d1d9: #134e4a; /* text */
+  --color-115e59-e6edf3: #115e59; /* heading */
+  --color-4b6b68-9aa7b4: #4b6b68; /* muted text */
+  --color-0f766e-2dd4bf: #0f766e; /* action */
+  --color-fff-06231f: #fff; /* on action */
+  --color-e3f4f1-12332f: #e3f4f1; /* button and playing row */
+  --color-f0fdfa-0f2624: #f0fdfa; /* gap fill */
+  --color-5aaea4-2f7d73: #5aaea4; /* gap border */
+  --color-047857-34d399: #047857; /* right answer */
+  --color-b91c1c-f87171: #b91c1c; /* wrong answer */
+}
+:root.night-mode {
+  --color-f0fdfa-0d1117: #0d1117;
+  --color-fff-161b22: #161b22;
+  --color-cfe8e4-2a323c: #2a323c;
+  --color-134e4a-c9d1d9: #c9d1d9;
+  --color-115e59-e6edf3: #e6edf3;
+  --color-4b6b68-9aa7b4: #9aa7b4;
+  --color-0f766e-2dd4bf: #2dd4bf;
+  --color-fff-06231f: #06231f;
+  --color-e3f4f1-12332f: #12332f;
+  --color-f0fdfa-0f2624: #0f2624;
+  --color-5aaea4-2f7d73: #2f7d73;
+  --color-047857-34d399: #34d399;
+  --color-b91c1c-f87171: #f87171;
+}
+body[data-themeable] {background-color: var(--color-f0fdfa-0d1117)}
+body #task-header {background-color: var(--color-f0fdfa-0d1117); border-bottom: 0; color: var(--color-4b6b68-9aa7b4)}
+:root.night-mode body #transcriptText a {color: var(--color-0f766e-2dd4bf)}
+body #transcriptText, body #practiceTips {
+  background-color: var(--color-fff-161b22);
+  color: var(--color-134e4a-c9d1d9);
+  border: 1px solid var(--color-cfe8e4-2a323c);
+  border-radius: 12px;
+}
+body #transcriptText {padding: 0.5em 0.8em}
+body #transcriptText :is(h1, h2, h3, h4) {color: var(--color-115e59-e6edf3)}
+
+@media screen and (min-width: 701px) {
+  body #player-with-settings:not(.no-card) {
+    background-color: var(--color-fff-161b22);
+    border-color: var(--color-cfe8e4-2a323c);
+    border-radius: 12px;
+  }
+}
+body #settings-sign:not(.hidden) {
+  display: flex;
+  align-items: center;
+  gap: 0.4em;
+  padding: 0.6em 0.8em;
+  background-color: var(--color-fff-161b22);
+  border: 1px solid var(--color-cfe8e4-2a323c);
+  border-radius: 10px;
+  color: var(--color-4b6b68-9aa7b4);
+  font-weight: bold;
+}
+body #settings-sign .chevron {margin-left: auto}
+body #playerManualControls {
+  background-color: var(--color-fff-161b22);
+  border: 1px solid var(--color-cfe8e4-2a323c);
+  border-radius: 10px;
+}
+body .epi-nav-bar {
+  padding: 0.2em 0.4em;
+  border: 1px solid var(--color-cfe8e4-2a323c);
+  border-radius: 10px;
+  background-color: var(--color-fff-161b22);
+}
+body a.epi-link {color: var(--color-0f766e-2dd4bf); font-weight: bold}
+body .epi-counter {color: var(--color-134e4a-c9d1d9)}
+body #transcriptText :is(h1, h2, h3, h4) a {color: var(--color-115e59-e6edf3)}
+
+/* shared.css paints .night-mode black with !important */
+body[data-themeable].night-mode, body #task-header.night-mode, body #taskBox.night-mode {background-color: var(--color-f0fdfa-0d1117) !important}
+/* dim night labels were hard to read on the card */
+body #playerManualControls.night-mode, body #playerManualControls.night-mode :not(.info-point),
+body #practiceTips.night-mode > div > :not(div), body #practiceTips.night-mode > div > :not(div) * {color: var(--color-4b6b68-9aa7b4) !important}
+body #playerManualControlsTag.night-mode {background-color: var(--color-fff-161b22) !important}
+body #transcriptText.night-mode, body #practiceTips.night-mode,
+body #settings-sign.night-mode, body #playerManualControls.night-mode {
+  background-color: var(--color-fff-161b22) !important;
+  border-color: var(--color-cfe8e4-2a323c) !important;
+}
+
+body #transcriptText :is(.cloze, .dropdown):not(.view-cloze-answers):not(.view-cloze-answers-no-transition) {
+  background-color: var(--color-f0fdfa-0f2624);
+  color: var(--color-134e4a-c9d1d9);
+  border: 1px solid var(--color-5aaea4-2f7d73);
+  border-bottom-width: 2px;
+  border-radius: 6px;
+  box-shadow: none;
+}
+/* shared .green and .red are too faint on the gap fill; the border follows the text */
+body #transcriptText :is(.cloze, .dropdown).green {color: var(--color-047857-34d399) !important}
+body #transcriptText :is(.cloze, .dropdown).red {color: var(--color-b91c1c-f87171) !important}
+body #transcriptText :is(.cloze, .dropdown):not(.view-cloze-answers):not(.view-cloze-answers-no-transition):is(.green, .red) {
+  border-color: currentColor;
+}
+body #transcriptText .dropdown:focus, /* a mouse click does not count as focus-visible */
+body #transcriptText :is(.cloze, .dropdown):focus-visible {
+  outline: 2px solid var(--color-0f766e-2dd4bf);
+  outline-offset: 1px;
+}
+body #transcriptText .cloze:not(.view-cloze-answers)::placeholder {color: var(--color-4b6b68-9aa7b4)}
+body #transcriptText .dropdown-label {background-color: transparent}
+/* above the filled select (z-index 1); clicks still reach the select */
+body #transcriptText .dropdown-label::after {color: var(--color-4b6b68-9aa7b4); z-index: 2; pointer-events: none}
+body #transcriptText .dropdown option {
+  background-color: var(--color-fff-161b22);
+  color: var(--color-134e4a-c9d1d9);
+}
+
+body #transcriptText :is(.cue-button, .tts-speak-task) {
+  display: inline-block; /* not flex: it would add line breaks to innerText */
+  text-align: center;
+  min-width: 28px; /* not a fixed width: some speak buttons show a text label */
+  height: 28px;
+  padding-inline: 3px !important;
+  margin: 0 0.25em 0 0;
+  padding: 0;
+  vertical-align: middle;
+  font-size: 13px;
+  line-height: 26px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background-color: var(--color-e3f4f1-12332f);
+}
+body #transcriptText :is(.cue-button, .tts-speak-task):not(.cue-playing) {color: var(--color-0f766e-2dd4bf) !important}
+body #transcriptText .play-triangle:before {content: '\25B6\FE0E'}
+body #transcriptText .cue-active {border-color: var(--color-0f766e-2dd4bf)}
+body #transcriptText .cue-playing {
+  background-color: var(--color-0f766e-2dd4bf) !important;
+  color: var(--color-fff-06231f) !important;
+  border-radius: 8px;
+}
+@media (hover: hover) and (pointer: fine) {
+  body #transcriptText :is(.cue-button, .tts-speak-task):hover {filter: brightness(0.94)}
+}
+body #transcriptText :is(.cue-button, .tts-speak-task):focus-visible {outline: 2px solid var(--color-0f766e-2dd4bf); outline-offset: 1px}
+body #transcriptText :is(.cue-button, .tts-speak-task):active {transform: translateY(1px)}
+@media (prefers-reduced-motion: reduce) {
+  body #transcriptText :is(.cue-button, .tts-speak-task):active {transform: none}
+}
+
+/* Numbered playable lines, built by decorateTaskLines() */
+/* Hanging indent with inline-blocks: absolute positioning would add line breaks to innerText */
+.task-line {
+  margin: 2px 0;
+  padding: 3px 4px;
+  padding-inline-start: 68px;
+  text-indent: -68px;
+  border-radius: 8px;
+}
+.task-line * {text-indent: 0}
+.task-line + br {display: none}
+.task-line .line-num {
+  display: inline-block;
+  width: 26px;
+  margin-inline-end: 6px;
+  text-align: end;
+  font-size: 13px;
+  color: var(--color-4b6b68-9aa7b4);
+}
+.task-line .line-ctrl {display: inline-block; min-width: 36px}
+body #transcriptText .line-ctrl :is(.cue-button, .tts-speak-task) {margin: 0}
+body #transcriptText .task-line .cue-button.line-ctrl {width: 28px; margin-inline-end: 8px}
+.task-line-playing {background-color: var(--color-e3f4f1-12332f)}
+.task-line-playing :is(.line-num) {color: var(--color-134e4a-c9d1d9)}
+@media screen and (max-width: 700px) {
+  .task-line {padding-inline-start: 62px; text-indent: -62px}
+  .task-line .line-num {width: 20px; margin-inline-end: 4px}
+  .task-line .line-ctrl {min-width: 38px}
+  body #transcriptText :is(.cue-button, .tts-speak-task) {min-width: 32px; height: 32px}
+  body #transcriptText .task-line .cue-button.line-ctrl {width: 32px; margin-inline-end: 6px}
+}
+
+/* Play and pause drawn in the middle of the cue button, so that nothing shifts between them */
+body #transcriptText .cue-button {position: relative}
+body #transcriptText .cue-button::before,
+body #transcriptText .cue-button:has(.play-pause)::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 10px;
+  height: 12px;
+  transform: translate(-50%, -50%);
+}
+body #transcriptText .cue-button:is(.play-triangle, .play-pause-transit)::before {
+  content: '' !important;
+  left: calc(50% + 1px); /* a triangle looks centred a bit to the right */
+  background-color: currentColor;
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+}
+/* the pause is a pseudo-element: a positioned span would add a line break to innerText */
+body #transcriptText .cue-button .play-pause {display: none}
+body #transcriptText .cue-button:has(.play-pause)::after {
+  box-sizing: border-box;
+  border-left: 3px solid;
+  border-right: 3px solid;
+}
+
+/* Episode navigation: Previous | counter over "All episodes" | Next */
+body .epi-nav-bar {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  grid-template-areas: 'prev count next' 'prev all next';
+  align-items: center;
+  padding: 0.35em 0.5em;
+}
+body .epi-nav-bar .epi-steps {display: contents}
+body .epi-steps > :first-child {grid-area: prev; justify-self: start}
+body .epi-steps > .epi-counter {grid-area: count; justify-self: center; font-weight: bold}
+body .epi-steps > .epi-link:last-child {grid-area: next; justify-self: end}
+body .epi-nav-bar > .epi-link {grid-area: all; justify-self: center; font-weight: normal; font-size: 85%}
+body .epi-steps > .epi-link {padding: 8px 12px; border-radius: 8px}
+body .epi-steps > a.epi-link {background-color: var(--color-e3f4f1-12332f)}
+
+/* Overlay messages such as "Playing 1 of 2" */
+body .overlay:not(.alarm-bgr), body .overlay.night-mode:not(.alarm-bgr) {
+  background-color: var(--color-fff-161b22) !important;
+  color: var(--color-115e59-e6edf3);
+  border: 2px solid var(--color-0f766e-2dd4bf) !important;
+  border-radius: 14px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+  font-weight: bold;
+  opacity: 1;
+}
+@media screen and (max-width: 700px) {
+  body .overlay {box-sizing: border-box; width: calc(100% - 16px); left: 50%; transform: translateX(-50%)}
+}
+
+/* Inside the settings panel: labels left, controls right */
+body #playerManualControls #playerManualControlsTag {
+  position: static;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 40px 8px 12px;
+  border-bottom: 1px solid var(--color-cfe8e4-2a323c);
+  border-radius: 10px 10px 0 0;
+  font-size: 14px;
+  font-weight: bold;
+  color: var(--color-115e59-e6edf3);
+  background-color: transparent;
+  cursor: pointer;
+}
+/* the header row itself closes the panel, so no separate × */
+body #playerManualControls > .close-x01 {display: none}
+body #playerManualControls #playerManualControlsTag {padding-right: 13px}
+body #playerManualControls #playerManualControlsTag > .chevron {margin-inline-start: auto}
+@media (hover: hover) and (pointer: fine) {
+  body #playerManualControls #playerManualControlsTag:hover {background-color: var(--color-e3f4f1-12332f) !important}
+}
+
+@media screen and (max-width: 700px) {
+  body #settings-sign {width: max-content !important; padding-right: 13px !important}
+}
+
+/* Collapsible titles with their arrows, wrapped by decorateFoldTitles() */
+.fold-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  max-width: 100%;
+  border-radius: 8px;
+  padding: 2px 8px;
+  margin-inline-start: -8px;
+  cursor: pointer;
+  transition: background-color 120ms ease;
+}
+.fold-row:has(h1, h2, h3, h4) {margin-block: 0.6em 0.2em}
+.fold-row :is(h1, h2, h3, h4) {margin: 0}
+.fold-row > .chevron-btn {margin: 0; background-color: transparent}
+small .fold-title small {font-size: inherit} /* a title moved inside its arrow's <small> */
+.fold-row + br + div {margin-top: 6px}
+@media (hover: hover) and (pointer: fine) {
+  .fold-row:hover {background-color: var(--color-e3f4f1-12332f)}
+}
+@media (prefers-reduced-motion: reduce) {
+  .fold-row {transition: none}
+}
+
+/* The same border and radius for the left and right cards, with no outer second border */
+body #taskBox {border-color: transparent !important; box-shadow: none}
+body #transcriptText, body #practiceTips {border-radius: 12px !important; box-shadow: none}
+
+/* Text entry fields and the start button; shared classes and inline colors need !important */
+body :is(#story, #media-url, #ai-prompt-div, #ai-url-div),
+body #transcriptText input[type='url'] {
+  color: var(--color-134e4a-c9d1d9) !important;
+  background-color: var(--color-fff-161b22) !important;
+  border: 1px solid var(--color-cfe8e4-2a323c) !important;
+  border-radius: 8px !important;
+  padding: 6px 10px;
+  box-sizing: border-box;
+}
+body :is(#story, #media-url, #ai-prompt-div, #ai-url-div):focus-visible,
+body #transcriptText input[type='url']:focus-visible {
+  outline: 2px solid var(--color-0f766e-2dd4bf);
+  outline-offset: 1px;
+}
+body #transcriptText #go-btn {
+  color: var(--color-fff-06231f) !important;
+  background-color: var(--color-0f766e-2dd4bf) !important;
+  border-color: var(--color-0f766e-2dd4bf) !important;
+  border-radius: 8px !important;
+  font-weight: bold;
+}
+
+/* Overlay: countdown level with the text, close button off the edge */
+body .overlay > div:has(#recTimeIndicator) {display: flex; align-items: center; justify-content: center; gap: 6px}
+body .overlay #recTimeIndicator {position: static; flex: none}
+body .overlay .close-x {right: 12px}
+body #playerManualControls #manual-controls-box {margin-top: 0; padding: 0 12px 8px; color: var(--color-134e4a-c9d1d9)}
+body #playerManualControls #basic-controls > div,
+body #playerManualControls #lang-voice-box > * {
+  display: block;
+  margin: 0 !important;
+}
+body #playerManualControls :is(#rec-switch-box, #master-pbr-box label, #lang-ctrl, #voice-ctrl-box, #transl-lang-box,
+    #tts-click-switch-box > span, #use-dic-switch-box > span):not([hidden], .hidden) {
+  display: flex !important;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 34px;
+}
+body #playerManualControls #master-pbr-box label {flex: 1}
+body #playerManualControls #voice-ctrl-box select {margin-inline-start: auto; min-width: 0}
+body #playerManualControls :is(#rec-switch-box, #lang-voice-box, #tts-click-switch-box) {border-top: 1px solid var(--color-cfe8e4-2a323c)}
+body #playerManualControls #rec-switch-box {border-top: 0}
+body #playerManualControls #master-pbr-box {border-top: 1px solid var(--color-cfe8e4-2a323c)}
+body #playerManualControls #text-action-box {min-height: 34px}
+body #playerManualControls hr {border: 0; border-top: 1px solid var(--color-cfe8e4-2a323c)}
+
+/* controls in the page colors */
+body #playerManualControls input {accent-color: var(--color-0f766e-2dd4bf)}
+body #playerManualControls :is(select, input[type='text'], input[type='number'], input[type='url']) {
+  min-height: 28px;
+  color: var(--color-134e4a-c9d1d9);
+  background-color: var(--color-fff-161b22);
+  border: 1px solid var(--color-cfe8e4-2a323c);
+  border-radius: 8px;
+}
+body #playerManualControls :is(select, input):focus-visible {outline: 2px solid var(--color-0f766e-2dd4bf); outline-offset: 1px}
+body #playerManualControls .switch-on,
+body #playerManualControls input:checked + .slider {background-color: var(--color-0f766e-2dd4bf) !important}
+
+/* Advanced settings, with Looping and Pause as cards */
+body #playerManualControls #loop-advanced-title {font-weight: bold; color: var(--color-115e59-e6edf3)}
+body #playerManualControls #loop-advanced:not(.hidden) {display: block}
+body #playerManualControls #loop-advanced > hr {display: none}
+body #playerManualControls #loop-advanced > div:has(h4) {
+  margin-top: 8px;
+  padding: 6px 10px 10px;
+  border: 1px solid var(--color-cfe8e4-2a323c);
+  border-radius: 10px;
+  font-weight: normal;
+}
+body #playerManualControls h4 {margin: 4px 0; color: var(--color-115e59-e6edf3)}
+/* the inline invert() filter turns an inherited white background grey */
+body #playerManualControls .btn-inside {background: transparent}
+@media screen and (max-width: 700px) {
+  body #playerManualControls :is(select, input[type='text'], input[type='number'], input[type='url']) {min-height: 32px}
+}
+
+/* Practice tips under the text; the markup carries inline colors */
+body #practiceTips {padding: 0.7em 0.9em !important; margin-top: 8px !important}
+body #practiceTips > br, body #practiceTips > hr {display: none}
+body #practiceTips > div.no-tts {max-width: none !important; color: var(--color-115e59-e6edf3) !important; font-weight: bold; line-height: 2.2}
+body #practiceTips div[data-themeable] {
+  background-color: var(--color-e3f4f1-12332f) !important;
+  color: var(--color-134e4a-c9d1d9);
+  border: 1px solid var(--color-cfe8e4-2a323c) !important;
+  border-radius: 10px;
+  box-shadow: none !important;
+  font-weight: normal;
+  line-height: 1.6;
+}
+
+/* Video size: a labelled row under the video instead of boxes over it */
+#video-resize {display: none}
+@media screen and (min-width: 701px) {
+  #player-with-settings:has(#player-box:not([hidden])):has(#yt-video:not([hidden]), #html-video:not([hidden])) #video-resize:not(.hidden) {
+    display: flex;
+    position: static;
+    justify-content: flex-end;
+    gap: 4px;
+    width: auto;
+    height: auto;
+    margin-top: 6px;
+  }
+}
+body #video-resize .video-size {
+  width: auto;
+  height: auto;
+  margin: 0;
+  padding: 3px 12px;
+  font: inherit;
+  font-size: 13px;
+  color: var(--color-0f766e-2dd4bf);
+  background-color: var(--color-fff-161b22);
+  border: 1px solid var(--color-cfe8e4-2a323c);
+  border-radius: 8px;
+  box-shadow: none;
+  backdrop-filter: none;
+}
+body #video-resize .video-size::before {content: none !important}
+body #video-resize .video-size-disabled {opacity: 0.4; cursor: default}
+@media (hover: hover) and (pointer: fine) {
+  body #video-resize .video-size:not(.video-size-disabled):hover {background-color: var(--color-e3f4f1-12332f)}
+}
+body #video-resize .video-size:focus-visible {outline: 2px solid var(--color-0f766e-2dd4bf); outline-offset: 1px}
+
 </style>
 
 <link rel="stylesheet" type="text/css" href="parts/shared.css">
@@ -1080,7 +1501,6 @@ h1, h2, h3, h4, h5, h6 {
 
 <div id="player-box-bgr">
 <div id="player-box" hidden>
-<div id="video-resize"></div>
 
 <div id="yt-video" hidden class="inherit yt-video rounded">
   <div id="yt-player">
@@ -1094,6 +1514,7 @@ h1, h2, h3, h4, h5, h6 {
 </div> <!-- player-box-bgr -->
 
 <!-- Episode navigation under the video, desktop only; the other copy is #episode-nav -->
+<div id="video-resize"></div>
 <div id="episode-nav-side" class="hidden"></div>
 
 <script src="parts/audiodrill-task.js"></script>
@@ -1142,7 +1563,7 @@ players.flag = -1;
 players.minWidth = 240;
 
 playerBox.onmousemove = () => { videoResizerReset(); };
-playerBox.onmouseleave = () => { showVideoResizer(0); };
+//playerBox.onmouseleave = () => { showVideoResizer(0); }; // the size controls are outside the player box now
 videoResize.onmouseenter = () => { players.mouseOverVideoResize = true; };
 videoResize.onmouseleave = () => { players.mouseOverVideoResize = false; };
 
@@ -2159,7 +2580,9 @@ const markCuePlaying = (cue, cmd) => {
   if (cue.classList.contains('cue-button')) btnClass = 'play-triangle';
   if (cue.id === 'playstop-button') btnClass = 'play-triangle-solid';
   
-  if (btnClass === 'play-triangle') setElClass(cue, 'cue-playing', cmd); // green fill, added 2026-12-04
+  if (btnClass === 'play-triangle') setElClass(cue, 'cue-playing', cmd); // fill while playing, added 2026-12-04
+  const line = cue.closest('.task-line');
+  if (line) setElClass(line, 'task-line-playing', cmd);
   if (btnClass) {
     if (cmd) {
 	  cue.classList.remove(btnClass, 'play-pause-transit');
@@ -3363,6 +3786,7 @@ const setVideoSize = cmd => {
     const cls = i ? 'video-bigger-tooltip' : 'video-smaller-tooltip';
     setElClass(el, cls, cmd);
     setElClass(el, 'video-size-disabled', !cmd);
+    el.disabled = !cmd;
   }
 
 //console.log('### Left column width', width);
@@ -3403,11 +3827,12 @@ const setVideoSize = cmd => {
 const initVideoResizer = () => {
   let divs = ''; 
   const classes = ['smaller', 'half', 'bigger'];
+  const labels = ['Smaller', 'Half', 'Larger'];
 //    widths = [25, 40], heights = [45, 70]; // in %
 
   for (let i = 0; i < classes.length; i++) {
-    divs += `<div class="ptr video-size video-${classes[i]}"
-    onclick=setVideoSize('${classes[i]}')></div>`;
+    divs += `<button type="button" class="ptr video-size video-${classes[i]}"
+    onclick=setVideoSize('${classes[i]}')>${labels[i]}</button>`;
   }
   videoResize.innerHTML = divs;
 }
@@ -3417,9 +3842,7 @@ const videoResizerReset = () => {
   showVideoResizer(players.mediaType !== 'audio');
   if (players.resizeTimeout) clearTimeout(players.resizeTimeout);
 
-// This works only for html video, since mouse movement over YT iframe can't be detected
-  if (!players.mouseOverVideoResize && players.isHtml)
-    players.resizeTimeout = setTimeout(()=>{ showVideoResizer(0) }, 2000);
+// since 2026-12-04: the size controls sit under the video and stay visible, so no hiding on a timeout
 }
 
 const getMaxVideoWidth = () => {
@@ -3770,8 +4193,8 @@ const analyzeXvars = () => {
 
   setEmbeddedStyle(getV('embedded-style') !== null);
 
-// since 2026-12-04: show-settings doesn't override the learner's close
-  if (getV('show-settings') !== null && localStorage.getItem('showSettings') !== '0') showSettings();
+// since 2026-12-04: show-settings no longer opens the panel; it opens only if the learner left it open
+//  if (getV('show-settings') !== null) showSettings();
   if (getV('hide-settings') !== null) hideSettings('NO_STORE');
 
 //  if (getV('no-practice-tips') === null) showPracticeTips();
@@ -3831,10 +4254,10 @@ console.log('Set voice to', voiceName);
   }
 }
 
-const showSettings = () => {
+const showSettings = cmd => {
   hideElid('settings-sign');
   showElid('playerManualControls');
-  localStorage.setItem('showSettings', 1);
+  if (cmd !== 'NO_STORE') localStorage.setItem('showSettings', 1);
 }
 const hideSettings = cmd => {
   hideElid('playerManualControls');
@@ -4288,11 +4711,80 @@ const afterTaskLoaded = () => {
 
   if (tstore.textToClozeMode) clozeInputToSpans();
   else prepareCloze(); // run after parseTTSTag and tstore.sentences.init
+  decorateTaskLines(); // run after sentences.init and cloze preparation
+  [transcriptText, elid('practiceTips'), elid('text-action-box')].forEach(decorateFoldTitles);
 
   setupVoiceInputForTextareas();
   scrollToHash();
   if (!players.isVideoSizeSet) setVideoSize(-1);
   prepareSettings();
+}
+
+// Puts a collapsible block's title and arrow in one clickable row. clickChevron's 'X-P' finds
+// the block by sibling order, so the arrow of a row calls clickFold instead.
+const clickFold = btn => {
+  toggleEl(btn, 'chevron-down');
+  toggleEl(btn.parentElement.nextElementSibling.nextElementSibling); // row, <br>, block
+}
+
+const decorateFoldTitles = root => {
+  const isLineEnd = node => !node || /^(BR|X-BR|X-BR-L|TABLE|UL|OL|HR|P|BUTTON)$/.test(node.nodeName)
+    || (/^H[1-6]$/.test(node.nodeName) && !node.classList.contains('inblock')) // "### Title {{{" gives an inblock heading
+    || (node.nodeName === 'DIV' && !node.classList.contains('inline'));
+
+  root.querySelectorAll('.chevron-btn[onclick*="X-P"]').forEach(btn => {
+    const nodes = [];
+    for (let node = btn.previousSibling; !isLineEnd(node); node = node.previousSibling) nodes.unshift(node);
+    // "<small>Title? {{{" renders the title just before the <small> that starts with the arrow
+    const outer = btn.parentElement;
+    if (!nodes.length && outer.tagName === 'SMALL' && outer.previousElementSibling?.matches('div.inline'))
+      nodes.push(outer.previousElementSibling);
+    if (!nodes.some(node => node.textContent.trim())) return;
+
+    const title = document.createElement('span');
+    title.className = 'fold-title no-tts'; // no-tts: a click opens the block without speaking
+    const row = document.createElement('span');
+    row.className = 'fold-row';
+    btn.before(row);
+    title.append(...nodes);
+    row.append(title, btn);
+    btn.setAttribute('onclick', 'clickFold(this)'); // an attribute survives an innerHTML restore
+  });
+}
+
+// Delegated, so it keeps working when the text is restored from an innerHTML string ("< back")
+document.addEventListener('click', e => {
+  const row = e.target.closest('.fold-row');
+  if (!row || window.getSelection().toString().trim()) return;
+  const own = e.target.closest('a, button, input, select, textarea, label, [onclick], [contenteditable]');
+  if (own && row.contains(own)) return; // the arrow and links in the title act by themselves
+  row.querySelector(':scope > .chevron-btn').click();
+});
+
+// Shows "4. [play] text<br>" as a row. Nodes are moved, not recreated, so handlers survive.
+// The button and sentence wrappers stay siblings (speakLangText needs it) and the <br> stays after the row.
+const decorateTaskLines = () => {
+  const isLineEnd = node => !node || /^(BR|X-BR|X-BR-L|H[1-6]|TABLE|UL|OL|HR|P)$/.test(node.nodeName)
+    || (node.nodeName === 'DIV' && !node.classList.contains('inline'));
+
+  transcriptText.querySelectorAll('.cue-button, .tts-speak-task').forEach(btn => {
+    const ctrl = btn.parentElement.matches('div.inline') ? btn.parentElement : btn;
+    const num = ctrl.previousSibling;
+    const parent = ctrl.parentElement;
+    if (!num || num.nodeType !== Node.TEXT_NODE || !/^\s*\d{1,3}\.\s*$/.test(num.textContent)) return;
+    if (parent !== transcriptText && !parent.matches('div:not(.inline):not(.task-line)')) return;
+    if (!isLineEnd(num.previousSibling)) return;
+
+    const line = document.createElement('div');
+    line.className = 'task-line';
+    const numBox = document.createElement('span');
+    numBox.className = 'line-num';
+    parent.insertBefore(line, num);
+    numBox.append(num);
+    line.append(numBox);
+    while (!isLineEnd(line.nextSibling)) line.append(line.nextSibling);
+    ctrl.classList.add('line-ctrl');
+  });
 }
 
 const emulateCueClick = () => {
@@ -5948,6 +6440,7 @@ function showPracticeTips(prefix = '<br><hr>') {
   if (prefix !== 'OFF') {
     loadElementWithText(prefix + tstore.howToPractice(), 'practiceTips');
     parseCmdTag('practiceTips');
+    decorateFoldTitles(elid('practiceTips'));
   }
 }
 

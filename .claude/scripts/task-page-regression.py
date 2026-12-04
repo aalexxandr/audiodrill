@@ -866,7 +866,7 @@ def tp_start_04(t):
 def tp_start_05(t):
   """The two collapsible blocks ("No text handy?", "How else can I use Audiodrill?") open and close independently"""
   t.go('/task.html')
-  state = "() => [...document.querySelectorAll('#transcriptText .chevron-btn')].map(b => getComputedStyle(b.nextElementSibling.nextElementSibling).display !== 'none')"
+  state = "() => [...document.querySelectorAll('#transcriptText .chevron-btn')].map(b => getComputedStyle((b.closest('.fold-row') || b).nextElementSibling.nextElementSibling).display !== 'none')"
   eq(t.js(state), [False, False], 'both collapsed')
   t.js("() => document.querySelectorAll('#transcriptText .chevron-btn')[0].click()"); t.sleep(200)
   eq(t.js(state), [True, False], 'first open')
@@ -1806,15 +1806,15 @@ def tp_cloze_08(t):
 # =============================================================================================
 @case('TP-SET-01', 'P0')
 def tp_set_01(t):
-  """Left Settings tag opens the panel and stores showSettings=1; the tag and × close it and store showSettings=0"""
+  """Left Settings tag opens the panel and stores showSettings=1; the header row closes it and stores showSettings=0"""
   t.task('main.txt')
   ok(t.shown('settingsTag') and not t.shown('settingsPanel'), 'closed by default')
   t.click('settingsTag'); t.sleep(200)
   ok(t.shown('settingsPanel') and not t.shown('settingsTag'), 'open'); eq(t.ls('showSettings'), '1', 'stored')
   t.click('settingsHideTag'); t.sleep(200)
   ok(not t.shown('settingsPanel') and t.shown('settingsTag'), 'closed by the tag'); eq(t.ls('showSettings'), '0', 'closed stored')
-  t.click('settingsTag'); t.sleep(200); t.click('settingsClose'); t.sleep(200)
-  ok(not t.shown('settingsPanel'), 'closed by ×'); eq(t.ls('showSettings'), '0', 'closed stored')
+  t.click('settingsTag'); t.sleep(200); t.click('settingsHideTag'); t.sleep(200)
+  ok(not t.shown('settingsPanel') and not t.shown('settingsClose'), 'closed again, no ×'); eq(t.ls('showSettings'), '0', 'closed stored')
 
 
 @case('TP-SET-02', 'P0')
@@ -1900,7 +1900,7 @@ def tp_set_09(t):
   eq(t.text('#ai-url-div').strip(), 'https://chatgpt.com/?q={{prompt}}', 'default URL')
   t.page.click('#ai-prompt-div'); t.js("() => { elid('ai-prompt-div').textContent = 'Define {{text}}'; }")
   t.page.click('#ai-url-div'); t.js("() => { elid('ai-url-div').textContent = 'https://example.com/?q={{prompt}}'; }")
-  t.page.click('#text-action-box span')
+  t.js('() => document.activeElement.blur()')
   eq(t.ls('textActionPrompt'), 'Define {{text}}', 'stored prompt'); eq(t.ls('textActionUrl'), 'https://example.com/?q={{prompt}}', 'stored URL')
   t.select_text('weather')
   eq(t.popup(lambda: t.click('ttAskAi')), 'https://example.com/?q=Define%20weather', 'Ask AI URL')

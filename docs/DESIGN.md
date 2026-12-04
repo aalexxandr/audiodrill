@@ -29,6 +29,7 @@ Shared tokens live in `parts/shared.css:1-51`. Variable names encode the day/nig
 | Toggle on | `#17e` | | `.switch` |
 | Player card (Tasks page, desktop) | `hsl(150,35%,96%)`, border `hsl(150,25%,88%)` | `#111`, border `#333` | `--color-g96-111`, `--color-g88-333`; `#player-with-settings` in `task.html` |
 | Playing cue fill | `hsl(150,70%,37%)` with a white glyph | `hsl(150,50%,28%)` | `--color-g37-g28`; `.cue-playing` in `task.html` |
+| Task page theme (teal) | page `#f0fdfa`, card `#fff` / `#cfe8e4`, text `#134e4a`, action `#0f766e`, tint `#e3f4f1`, gap and dropdown `#f0fdfa` / `#5aaea4` / `#134e4a` | page `#0d1117`, card `#161b22` / `#2a323c`, text `#c9d1d9`, action `#2dd4bf`, tint `#12332f`, gap and dropdown `#0f2624` / `#2f7d73` / `#c9d1d9` | `--color-f0fdfa-0d1117` and the other variables in the `task.html` style block. Task page only; it replaces the player card and playing cue colors above. A correct or wrong gap or dropdown colors its border and text: `#047857` / `#b91c1c`, night `#34d399` / `#f87171` (`.green`, `.red`); keyboard focus has a 2px outline in the action color |
 
 **Rules:** colors that must change at night go through a CSS variable. To add one, define it in both `:root` and `:root.night-mode`, and name it after its value pair. Keep the established misspelled token `--btn-lighgray`.
 
@@ -58,15 +59,21 @@ Shared tokens live in `parts/shared.css:1-51`. Variable names encode the day/nig
 | Yes / No | `.yesno-button`: dotted-border pill | `shared.css:628` |
 | On/off setting | `class ToggleSwitch` (`.switch`, `.slider.round`); persists to localStorage | `task.html:2890` |
 | Numeric setting | `<input type=range>` with a `<datalist>` for ticks | settings panel |
-| Toast | `displayMessage(txt, msec)`: bottom-center pill `.overlay` | `audiodrill-task.js:93` |
+| Toast | `displayMessage(txt, msec)`: bottom-center `.overlay`. On the Tasks page it is a card with a teal border (alarm messages keep their own style) and fits the width at 700px and below | `audiodrill-task.js:93`, `task.html` |
+| Video size | Three labelled buttons (Smaller, Half, Larger) under the video, above 700px only | `task.html` (`#video-resize`) |
+| Settings panel | Header row (it closes the panel; no ×), then rows with the label left and the control right; teal switches and sliders, teal focus on fields; "Looping" and "Pause" are cards (the "Pause" card also holds Misc., font size and the media loader) | `task.html` (`#playerManualControls`) |
+| Collapsible titles | The title and arrow form one clickable row with one hover surface; words inside a title are not spoken on click | `task.html` (`decorateFoldTitles`, `.fold-row`) |
+| Task page cards and fields | All cards: 1px border, 12px radius, no outer second border. Text entry fields: card background, thin teal border, 8px radius, teal focus. "Start practicing" is the filled teal button | `task.html` |
+| Practice tips | Tinted cards inside the card under the text; the colors override the inline ones from `tstore.howToPractice` | `task.html` (`#practiceTips`) |
 | Error toast | `displayAlarmMessage(txt)` (`.alarm-bgr`) | `audiodrill-task.js:97` |
 | Loading | `.screen-shade` with "Loading" and a CSS `.spinner` | `shared.css:681` |
 | Tooltip | `tip="…"` attribute: HTML allowed, `|_Ctrl_|` keycap syntax; rendered by `gstore.tips` (`.tooltip-text`, slategray background, white text) | `shared.css:240` |
 | Info panel | `displayInfopage(html)` | `audiodrill-task.js` |
 | Collapsible | `Heading {{{ … }}}` in task markup | `docs/CONTENT_FORMATS.md` |
 | Attention flash | `.bg-highlight2` (`bg-hi` animation) | `shared.css` |
-| Episode navigation | `getEpisodeNavigation()`: `<nav class="epi-nav-bar">` with `a.epi-link` ("‹ Previous", "Next ›", "All episodes"), `.epi-counter` ("Episode N of M") and disabled `span.epi-link.discolor`. On the Tasks page it sits under the video on desktop (`#episode-nav-side`) and after the task otherwise (`#episode-nav`) | `audiodrill-task.js`, `shared.css` (`.epi-link`), `task.html` |
-| Playing cue | `.cue-playing`: green fill on the cue button while its fragment plays, with the ▷→‖ glyph swap; no transition | `task.html` (`markCuePlaying`) |
+| Episode navigation | `getEpisodeNavigation()`: `<nav class="epi-nav-bar">` with `a.epi-link` ("‹ Previous", "Next ›", "All episodes"), `.epi-counter` ("Episode N of M") and disabled `span.epi-link.discolor`. On the Tasks page it sits under the video on desktop (`#episode-nav-side`) and after the task otherwise (`#episode-nav`) | `audiodrill-task.js`, `shared.css` (`.epi-link`), `task.html` (on the Tasks page: Previous at the left, Next at the right, counter over "All episodes") |
+| Numbered playable line | `.task-line`: number, 28px tinted play or speak button (32px at 700px and below), hanging indent; `.task-line-playing` tints the row. Built after rendering from lines that start with `N.` and a button | `task.html` (`decorateTaskLines`) |
+| Playing cue | `.cue-playing`: teal fill on the cue button while its fragment plays, with a play-to-pause swap; both glyphs are drawn with CSS in the centre of the button, so nothing shifts; no transition | `task.html` (`markCuePlaying`) |
 
 ## Icons
 
@@ -76,7 +83,7 @@ Shared tokens live in `parts/shared.css:1-51`. Variable names encode the day/nig
 
 ## Layout
 
-- **Tasks page:** two columns. The left column is sticky and holds the player, the episode navigation and settings, on a light green card (desktop). The right column holds the transcript and task, with a max width of about 900px. Series pages can set `video-size=50%` for a half-and-half split; percentages are capped at 55% of the window height.
+- **Tasks page:** two columns. The left column is sticky and holds the player, the episode navigation and settings, on a card (desktop). The right column holds the transcript and task, with a max width of about 900px. Series pages can set `video-size=50%` for a half-and-half split; percentages are capped at 55% of the window height.
 - **Words page:** a text area on the left and a reference panel on the right.
 - **Landing page:** sticky top menu, centered content up to 1200px, and image cards that go from 3 columns to 2 to 1.
 - **Menus:** a `&vellip;` button fixed at the top right opens a green slide-in top menu (`uiblox.topMenuHtml`).

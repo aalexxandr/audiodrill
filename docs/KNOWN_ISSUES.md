@@ -20,10 +20,17 @@ This list was put together when the project was handed over in December 2026. Do
 | Q7 | `parts/audiodrill-task.js:1181` (`createTip`) with `tasklist/default.txt` | On the start page, the arrow tips "🗋 icon", "link icon" and "Aa icon" add their arrow inside the header, which is hidden there | The arrows are invisible. `TP-START-08` |
 | Q8 | `task.html` `handleKeyEvent` (`elid('tts-sentence-reader') && e.shiftKey`) | Shift+← / Shift+→ speak lines even when the line reader is closed or was never opened | Unexpected speech, for example while selecting text with Shift+arrows. `TP-KEY-05` |
 | Q9 | `task.html` line reader at 375 px | The open reader makes the page 3 px wider than the screen (`scrollWidth` 378) | Slight sideways scroll on phones. `TP-RESP-01` |
-| Q10 | `task.html` practice tips (`tstore.howToPractice`), chunk tooltip, translate tip, dropdowns | These stay light in night mode | Bright panels in night mode. `TP-THEME-04` |
+| Q10 | `task.html` chunk tooltip, translate tip (practice tips and dropdowns were restyled on 2026-12-04) | These stay light in night mode | Bright panels in night mode. `TP-THEME-04` |
 | Q11 | `tasklist/live-radio.txt` | The two ABC station hosts did not resolve (`ERR_NAME_NOT_RESOLVED`) from the test machine on 2026-12-03 | The first stations in the list may not play. `TP-STREAM-03` |
 | Q12 | `parts/audiodrill-task.js` (`googleTranslateElementInit`) | Intermittent `ReferenceError: google is not defined` | Console error; seen on HEAD too (2026-12-04) |
 | Q13 | `words/index.html` shadow reading of a series episode (e.g. `eaw02`) | Raw `{txt1}`, `{txt2}` and `{x-view-gaps}` are shown in the text | The learner sees placeholders |
+| Q14 | `tasklist/shadowing.txt` at 375 px | The page is wider than the screen (`scrollWidth` about 650) | Sideways scroll on phones |
+| Q15 | `tasklist/shadowing.txt`, `showTip` in `parts/audiodrill-task.js` | On a phone the arrow of a `<tip ref>` is above the visible screen; targets of a task without media have zero size | The learner doesn't see what the tip points at |
+| Q16 | `task.html` (`setVideoSize`), `eaw01` with `video-size=off` | The video column stays visible | The switch has no effect on this task |
+| Q17 | `tasklist/shadowing.txt`, tips with `cmd='SHOW_ADV_CTRL'` | The Advanced chevron flips but `#loop-advanced` stays hidden | The tip points at a control that isn't shown |
+| Q18 | Settings sheet opened from the menu (`showTopSettings`), night mode | Labels are very dim on black | Hard to read |
+| Q19 | `.claude/scripts/task-page-regression.py` (`TP-SET-09`) | Flaky on HEAD too: the selected word is sometimes cut short (`Define%20w`), probably by the drag selection (2026-12-04) | A false failure in the pre-check |
+| Q20 | `task.html` gaps at 375 px | A very long answer typed into a gap (about 360 px) makes the page scroll sideways; seen on HEAD too (2026-12-04) | Sideways scroll on phones |
 
 ## Risks and fragile spots
 

@@ -244,7 +244,8 @@ Every control of the page is listed with the cases that cover it. Add a row when
 | Drag and drop | `.dropzone` | DND-01..02 |
 | Player | `#left-column`, `#html-audio`/`#html-video`, YouTube iframe, `#player-title`, `.video-size` resizer | MEDIA-01..12, SET-13, STREAM-01..04, RESP-02 |
 | Cues | `#transcriptText button.cue`, `a.cue[url]` | MEDIA-01..12, STREAM-01..04 |
-| Settings panel | `#settings-sign`, `#playerManualControls`, `#playerManualControlsTag`, close ×, `x-vars: show-settings` vs the learner's close | SET-01..02, SET-15, PERSIST-01 |
+| Numbered playable lines | `.task-line` | VISUAL-04, MEDIA-01 |
+| Settings panel | `#settings-sign`, `#playerManualControls`, `#playerManualControlsTag`, `x-vars: show-settings` vs the learner's close | SET-01..02, SET-15, PERSIST-01 |
 | Loop | `#ReplayFrom`, `#ReplayTo`, `|||` knobs, `#playstop-button`, `[onclick="copyStartStop()"]`, share fragment, `#rep-num`, `#speed-set`, `#max-cues` | ADV-02..05, ADV-14, MEDIA-03, MEDIA-05, MEDIA-10, URL-01..04 |
 | Advanced | title + chevron, `#time-shift`, `#hop-back`, `#hop-forward`, `.time-mark-btn`, `#loop-threshold`, `#longLoopCheckbox`, `#min-silence`, pause slider + label, `#pause-box`, `#mute-checkbox`, `#post-rec-set`, media URL + 🔍, `#open-media` | ADV-01..14 |
 | Speech settings | `#rec-switch`, `#setpbr`, `#language-select`, `#voice-select`, voice test 🔉, `#tts-click-switch`, `#use-dic-switch`, `#tr-language-select`, `#ai-prompt-div`, `#ai-url-div`, `#voice-test` | SET-02..09, TRANS-04, PERSIST-01..05 |
@@ -252,7 +253,7 @@ Every control of the page is listed with the cases that cover it. Add a row when
 | Word actions | word click, ⌘/Ctrl+click, `#chunk-tooltip-menu`, `#speak-btn`, `#ask-ai-btn`, `#search-btn`, `#translate-btn`, `#add-to-vocab-btn`, `.tts-speak-task` | WORD-01..12, TRANS-01..03, VOCAB-03 |
 | Translation | `#tr-result`, `#tr-links`, the tip's language select, `:section:` `#orig-lang-ctrl`, `#transl-swap-btn`, `#target-lang-ctrl` | TRANS-01..07 |
 | Vocabulary | `:vocab:` marks, look-up page, `#vocab-meaning-input` | VOCAB-01..04 |
-| Cloze | `input.cloze`, `select.dropdown`, `label.switch[title="Toggle gaps"]`, `span[data-cloze]` | CLOZE-01..08, STT-01..03 |
+| Cloze | `input.cloze`, `select.dropdown`, `label.switch[title="Toggle gaps"]`, `span[data-cloze]` | CLOZE-01..10, STT-01..03 |
 | Line reader | `#tts-overlay-controls`, `#ttsPlayMode`, `#play-prev-sentence`, `#tts-play-pause-btn`, `#play-next-sentence`, the reader's speed slider, `#tts-translate-btn`, close ×, `#dictation-box`, `#dictationDiv` | TTS-01..14 |
 | Voice input | `#gap-tools-box`, `#spec-keys`, `#langSelectClone`, `#stt-switch` | STT-01..05 |
 | Recording | `#rec-switch`, post-recording actions | REC-01..03 |
@@ -490,7 +491,7 @@ Expected: dragging out (dragleave) hides the drop zone. Dropping a WAV loads it 
 
 ### TP-MEDIA-01 · Cue click plays the cue [P0 · auto]
 Click cue 2 ("Dogs like to…").
-Expected: playback starts at ≈2.0–2.6 s. From = `0:02` and To = `0:03`. The cue loses its ▷ (`play-triangle`), gets the green fill (`cue-playing`) while it plays, and the play/stop button shows Stop. Only one cue has `cue-playing` at a time, and Escape removes it. Playback pauses at the cue end, at ≈3.0 s (±0.2).
+Expected: playback starts at ≈2.0–2.6 s. From = `0:02` and To = `0:03`. The cue loses its ▷ (`play-triangle`), gets the teal fill (`cue-playing`) while it plays, its row is tinted (`task-line-playing`), and the play/stop button shows Stop. Only one cue has `cue-playing` at a time, and Escape removes it. Playback pauses at the cue end, at ≈3.0 s (±0.2).
 
 ### TP-MEDIA-02 · The default repeat loop [P0 · auto]
 `&pause=0.5`; click cue 2 and wait until it finishes.
@@ -614,8 +615,7 @@ Expected: the YouTube live player loads and plays. Escape stops it.
 On `main.txt`:
 - The tag "Settings" (`#settings-sign`) is visible and the panel is closed.
 - Clicking the tag opens the panel `#playerManualControls`, hides the tag and stores `showSettings` = `1`.
-- The tag on top of the open panel closes it and stores `showSettings` = `0` (closed by the learner).
-- Open the panel again and click its ×: it closes and `showSettings` is `0`.
+- The header row of the open panel (`#playerManualControlsTag`) closes it and stores `showSettings` = `0` (closed by the learner). The arrow is at the right edge both open and closed, and there is no × in this panel.
 
 ### TP-SET-02 · Panel content in order [P0 · auto]
 Expected: the open panel shows, in this order, "Speech recording allowed", "Master speed rate", "Speech Language:", "Voice:", "TTS on selection/click", "Dictionary audio on click", "Translate to" and "Text action", plus the "Advanced settings" title.
@@ -658,15 +658,14 @@ Expected: the top settings hold `#rec-switch`, `#setpbr`, `#speed-set`, `#langua
 In the top settings: the font size defaults to `16`. Setting 20 makes the task font `20pt`, stores `fontSize` = `20` and shows `20` in the label.
 
 ### TP-SET-13 · Video resizer [P1 · auto]
-Expected: the width is 400 at first. "bigger" makes it 550 and stores `videoWidth` = `550`; "smaller" brings it back to 400. The resizer `#video-resize` has three controls in the order smaller, half, bigger. "half" (tooltip "Half the page" on a video) sets the width to half of `getMaxVideoWidth()`, capped so the height is at most 55% of the window, and is never greyed out.
+Expected: the width is 400 at first. "bigger" makes it 550 and stores `videoWidth` = `550`; "smaller" brings it back to 400. The row `#video-resize` under the video has three buttons, "Smaller", "Half" and "Larger", visible without hovering above 700px and not displayed at 700px or less or for audio. "Half" sets the width to half of `getMaxVideoWidth()`, capped so the height is at most 55% of the window, and is never greyed out.
 
-### TP-SET-15 · `show-settings` respects a close [P1 · agent]
+### TP-SET-15 · `show-settings` does not open the panel [P1 · agent]
 Fresh profile. Use the snapshot series, whose `dir.info` has `x-vars: show-settings`: open `/task.html?t=/_content/en/a2/eaw/eaw01.txt` (skip the case if `_content/` is missing).
 Expected:
-- First visit: the panel `#playerManualControls` is open, and `showSettings` = `1`.
-- Close it with ×: `showSettings` = `0`. Go to the next episode with "Next ›": the panel stays closed and the "Settings" tag is shown. Reload: still closed.
-- Open it with the tag and reload: it is open again (`showSettings` = `1`).
-- On FX-EPISODE `ep02` (same option, no media) after a close: `#playerManualControls` keeps its `hidden` attribute and `showSettings` stays `0`.
+- First visit: the panel `#playerManualControls` is closed, the "Settings" tag is shown and `showSettings` is absent.
+- Open it with the tag and reload: it is open (`showSettings` = `1`).
+- Close it with the header row and go to the next episode with "Next ›": it stays closed (`showSettings` = `0`).
 - A task with `<x-vars hide-settings>` closes the panel and leaves `showSettings` as it was.
 
 ### TP-SET-14 · Settings tips [P2 · agent]
@@ -719,7 +718,7 @@ Same as URL-08.
 
 ### TP-THEME-04 · Night mode covers every surface [P1 · visual]
 In night mode, open in turn: the task (`main.txt`), the settings panel with Advanced, the top settings, the selection tooltip, the translate tip, the line reader with a shadow mode, the editor, the start page and the footer.
-Expected: every `[data-themeable]` surface is dark: `body`, `#screen-cover`, `#topMenuBtn`, `#top-controls`, `#settings-sign`, `#playerManualControls`, `#task-header`, `#taskBox`, `#transcriptText`, `#practiceTips`, `#episode-nav`, `#x-audio-box`, `#tts-overlay-controls`, `#infopage` and `#bottomMenu`. No other white panel and no unreadable text. Today the three practice-tips panels (`rgb(255, 250, 240)` with the day text color), the selection tooltip, the translate tip and the dropdowns stay light (*known quirk Q10*). Compare with the baseline screenshots.
+Expected: every `[data-themeable]` surface is dark: `body`, `#screen-cover`, `#topMenuBtn`, `#top-controls`, `#settings-sign`, `#playerManualControls`, `#task-header`, `#taskBox`, `#transcriptText`, `#practiceTips`, `#episode-nav`, `#x-audio-box`, `#tts-overlay-controls`, `#infopage` and `#bottomMenu`. No other white panel and no unreadable text. Today the three practice-tips panels (`rgb(255, 250, 240)` with the day text color), the selection tooltip and the translate tip stay light (*known quirk Q10*). Compare with the baseline screenshots.
 
 ### WORD: clicking and selecting words (FX-MAIN)
 
@@ -856,6 +855,10 @@ Expected: the answers show in green, and tapping again restores the learner's in
 On `textcloze.txt`.
 Expected: "apple" and "pear" are shown as plain words, with no inputs. Toggle gaps turns them into empty inputs (the second with the placeholder `p__`), and `apple` + Tab turns green. Toggling back shows the words again.
 
+### TP-CLOZE-10 · Gap and dropdown appearance [P2 · visual]
+On `main.txt`, day and night: look at the gaps and the dropdown before answering, answer one of each right and wrong, then move to them with Tab.
+Expected: unanswered fields have a teal fill and border with the normal text color (a hint such as `r__` too). A right answer turns the border and text green, a wrong one red, also on the dropdown. A field with keyboard focus has an outline in the action color. Nothing but the "view gaps" answers is light in night mode.
+
 ### TP-CLOZE-09 · Gap width and keyboard flow [P1 · agent]
 Type a long answer into gap 2, then press Tab.
 Expected: the gap's width after the change is the same as on the baseline for the same text, and Tab moves the focus to the next control in the same order as on the baseline. At 375 px, the focused gap is not covered by fixed elements.
@@ -965,7 +968,9 @@ Expected: the message "Please check the microphone", and the switch turns itself
 
 ### TP-EPI-01 · Episode navigation [P1 · agent]
 Open `/task.html?t=/__fx__/ep/ep02.txt`.
-Expected: the episode navigation `#episode-nav` (a `<nav aria-label="Episodes">`) reads "‹ Previous", "Episode 2 of 3", "Next ›" and "All episodes". "‹ Previous" is a link to `/?t=/__fx__/ep/ep01.txt`, "Next ›" to `/?t=/__fx__/ep/ep03.txt` and "All episodes" to `/?t=/__fx__/ep/ep-index.txt`; each can be reached with Tab. `document.title` is "Fixture series" (from `dir.info`). The text is "Episode two / Folder text one / Second episode line.": `{txt1}` is filled in from `dir.info`. `dir.info` has `x-vars: show-settings`, so on a fresh profile `showSettings` = `1` and the Settings tag is hidden. The panel itself is not visible, because the task has no media and `#left-column` is hidden. With no player, the navigation sits after the task (`#episode-nav`), is not sticky and covers no text; `#episode-nav-side` is not visible.
+Expected: the episode navigation `#episode-nav` (a `<nav aria-label="Episodes">`) reads "‹ Previous", "Episode 2 of 3", "Next ›" and "All episodes". "‹ Previous" is a link to `/?t=/__fx__/ep/ep01.txt`, "Next ›" to `/?t=/__fx__/ep/ep03.txt` and "All episodes" to `/?t=/__fx__/ep/ep-index.txt`; each can be reached with Tab. `document.title` is "Fixture series" (from `dir.info`). The text is "Episode two / Folder text one / Second episode line.": `{txt1}` is filled in from `dir.info`. `dir.info` has `x-vars: show-settings`, which opens nothing: on a fresh profile `showSettings` is absent. The panel is not visible, also because the task has no media and `#left-column` is hidden. With no player, the navigation sits after the task (`#episode-nav`), is not sticky and covers no text; `#episode-nav-side` is not visible.
+
+Layout: "‹ Previous" is at the left edge of the bar, "Next ›" at the right edge, and "Episode 2 of 3" sits above "All episodes" between them.
 
 ### TP-EPI-02 · First and last episode [P1 · agent]
 Expected: `ep01.txt` and `ep03.txt` show "Episode 1 of 3" and "Episode 3 of 3". The unavailable control ("‹ Previous" on `ep01`, "Next ›" on `ep03`) is a `span.epi-link.discolor` with `aria-disabled="true"`, greyed (`rgb(170, 170, 170)`), with no `href` and no `onclick`. "All episodes" and the other control work.
@@ -1079,6 +1084,14 @@ Keep `t.errors` from every case you walked. Expected: no new error compared with
 
 ### VISUAL: the look of the page
 
+### TP-VISUAL-04 · Numbered playable lines are rows [P1 · agent]
+Any task with lines such as `4. 0:06-0:07 text` or `1. <))text` (for example `eaw01`). Look at the rows, press a speak button, click a word, then play a cue.
+Expected: each such line is a `.task-line` with the number and button in their own columns and wrapped text under the text. Numbered lines without a button stay as before. Speaking and word click use only that line's text. The playing cue's row has `task-line-playing`; Escape removes it. No horizontal scroll at 375 px.
+
+### TP-VISUAL-05 · Collapsible titles and overlay [P1 · agent]
+On `eaw01` (and the heading title on `live-radio.txt`): click "More advanced vocabulary", "Practice tips" and its sections, and "Text action" in the settings, on the title and on the arrow. Then show "Repeat what you heard".
+Expected: title and arrow both open and close the block; the title click speaks nothing; selecting title text does not toggle; hover tints title and arrow as one surface that does not touch the content below. On the start page, "No text handy?" and "How else can I use Audiodrill?" behave the same; its fields and "Start practicing" are themed, and the left and right cards have the same border and radius. The countdown circle is level with the text and the close button is at least 10px from the right edge.
+
 ### TP-VISUAL-01 · Screenshot set [P0 · visual]
 The script writes the screenshot set to `<out>/shots/` for both servers. It covers desktop and mobile, each in day and night, for these states:
 - `default`, `main`, `settings`, `advanced`, `top-settings`, `tooltip`, `overlay` (the line reader), `editor` and `gaps` (Toggle gaps on);
@@ -1114,4 +1127,4 @@ Today's behaviour that is probably a bug. The cases assert it as it is, so a fix
 | Q7 | On the start page, the arrow tips "🗋 icon", "link icon" and "Aa icon" point into the hidden header, so no arrow is visible. | START-08 |
 | Q8 | Shift+← / Shift+→ speak lines even when the line reader was never opened or is closed. | KEY-05 |
 | Q9 | At 375 px the open line reader makes the page 3 px wider than the screen. | RESP-01 |
-| Q10 | The practice-tips panels, the selection tooltip, the translate tip and the dropdowns stay light in night mode. | THEME-04 |
+| Q10 | The practice-tips panels, the selection tooltip and the translate tip stay light in night mode. | THEME-04 |

@@ -1195,6 +1195,8 @@ const createTip = el => {
   const refEl = el.getAttribute('ref');
   let coords;
   if (refEl) {
+    // since 2026-12-04: the settings panel is closed by default, so open it for a tip that points inside it
+    if (elid('playerManualControls')?.contains(elid(refEl))) showSettings('NO_STORE');
     if (el.getAttribute('cmd') === 'SHOW_ADV_CTRL') {
       clickChevron(elid('loop-chevron'), 'SHOW');
     }    
