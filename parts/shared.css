@@ -21,6 +21,9 @@
   --color-overlay-s: #0001;
   --color-overlay-m: #0002;
   --color-overlay-green: #0b83;
+  --color-g96-111: hsl(150, 35%, 96%); /* player card, added 2026-12-04 */
+  --color-g88-333: hsl(150, 25%, 88%); /* player card border */
+  --color-g37-g28: hsl(150, 70%, 37%); /* playing cue fill */
 }
 
 :root.night-mode {
@@ -48,6 +51,9 @@
   --color-overlay-s: #fff2;
   --color-overlay-m: #fff3;
   --color-overlay-green: #0b85;
+  --color-g96-111: #111;
+  --color-g88-333: #333;
+  --color-g37-g28: hsl(150, 50%, 28%);
 }
 
 * {outline-color: var(--a-color);}
@@ -985,6 +991,43 @@ button.night-mode:hover {
 .plain-button:not(:disabled):active {
   background-color: var(--color-overlay-m);
   transform: translate(.7px, .7px);
+}
+
+/* Episode navigation links (getEpisodeNavigation), added 2026-12-04 */
+.epi-steps {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.2em;
+}
+.epi-link {
+  display: inline-block;
+  padding: 4px 6px;
+  border-radius: 4px;
+  color: var(--a-color);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 120ms ease;
+}
+.epi-link.discolor {cursor: default; color: #aaa}
+@media (hover: hover) {
+  a.epi-link:hover {
+    background-color: var(--color-overlay-s);
+    color: var(--ah-color);
+  }
+}
+a.epi-link:active {
+  background-color: var(--color-overlay-m);
+  transform: translateY(.7px);
+}
+.epi-counter {
+  white-space: nowrap;
+  color: var(--color-text);
+  padding: 0 0.3em;
+}
+:root.night-mode .epi-link.discolor {color: #444}
+@media (prefers-reduced-motion: reduce) {
+  .epi-link {transition: none}
+  a.epi-link:active {transform: none}
 }
 
 /*.x-dropcap::first-line {font-variant: small-caps}*/

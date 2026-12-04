@@ -186,6 +186,17 @@ input[type=url]:focus {
   max-width: 90vw;
 }
 
+/* Two work areas: the player column on a card, since 2026-12-04 */
+@media screen and (min-width: 701px) {
+  #player-with-settings:not(.no-card) {
+    background: var(--color-g96-111);
+    border: 1px solid var(--color-g88-333);
+    border-radius: 6px;
+    padding: 6px;
+  }
+  #transcriptText {border: 1px solid hsl(150, 30%, 94%)}
+}
+
 /*#transcriptText {min-height: 100vh}*/
 .task-box {min-height: 100vh}
 
@@ -231,8 +242,9 @@ border-bottom: 1px gainsboro solid;
 /*  max-height: 70vh; */
   padding: 0 0.5em;
   margin: 0;
-  background-color: #fdfcfb; 
-  background-color: hsl(150, 40%, 99%); 
+  background-color: #fdfcfb;
+/*  background-color: hsl(150, 40%, 99%); */
+  background-color: hsl(150, 40%, 98.5%); /* a visible tint, changed 2026-12-04 */
   overflow-y:auto; 
   line-height: 1.5em;
   clear: left;
@@ -270,6 +282,13 @@ border-bottom: 1px gainsboro solid;
 
 .cue-active {
   border-left: 3px solid lightgreen;
+}
+
+/* The cue that is playing now, added 2026-12-04; no transition on purpose */
+.cue-playing {
+  background-color: var(--color-g37-g28) !important;
+  color: #fff !important;
+  border-radius: 4px;
 }
 /*
 .cue:hover {
@@ -417,7 +436,8 @@ top: 100px;
 left: 20px;
 background-color: #777;
 background-color: transparent;
-width: 80px;
+/*width: 80px;*/
+width: 108px; /* room for the 'half' box, changed 2026-12-04 */
 height: 22px;
 z-index: 10;
 }
@@ -446,17 +466,23 @@ z-index: 10;
 }
 
 .video-smaller {
-  width: 25%;
+  width: 18.5%; /* 20px, as before the 'half' box */
   height: 45%;
 }
 
 .video-bigger {
-  width: 40%;
+  width: 29.6%; /* 32px, as before */
   height: 70%;
+}
+
+.video-half {
+  width: 24%;
+  height: 57%;
 }
 
 .video-smaller-tooltip:hover:before {content: 'Smaller\00A0size'}
 .video-bigger-tooltip:hover:before {content: 'Bigger\00A0size'}
+.video-half:hover:before {content: 'Half\00A0the\00A0page'}
 
 h1, h2, h3, h4, h5, h6 {
   margin: 0.2em 0;
@@ -575,11 +601,23 @@ h1, h2, h3, h4, h5, h6 {
 
 .epi-nav-bar {
   padding: 0.1em;
-  font-size: 110%;
+/*  font-size: 110%; */
 /*
   line-height: 1.3em;
   color: #777;
 */
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  column-gap: 0.6em;
+}
+
+/* Episode navigation placement, since 2026-12-04: under the video on desktop, after the task otherwise */
+#episode-nav {margin: 1em 0 0.5em}
+#episode-nav-side {margin-top: 6px}
+@media screen and (min-width: 701px) {
+  .row:has(#left-column:not([hidden])) #episode-nav {display: none !important}
 }
 .x-audio-box {
   padding: .3em .8em;
@@ -707,6 +745,13 @@ h1, h2, h3, h4, h5, h6 {
   }
 
   #settings-spacer {height: 80px}
+
+  #episode-nav-side {display: none !important}
+  #episode-nav .epi-link {
+    min-height: 32px;
+    padding: 6px 10px;
+    box-sizing: border-box;
+  }
 
   #player-with-settings:has(#html-audio[hidden]) #settings-spacer {
     height: 45vw;
@@ -1047,6 +1092,9 @@ h1, h2, h3, h4, h5, h6 {
 <video id="html-video" hidden class="inherit rounded"></video>
 </div> <!-- player-box -->
 </div> <!-- player-box-bgr -->
+
+<!-- Episode navigation under the video, desktop only; the other copy is #episode-nav -->
+<div id="episode-nav-side" class="hidden"></div>
 
 <script src="parts/audiodrill-task.js"></script>
 <script src="parts/bottom-bar.js"></script>
@@ -2111,6 +2159,7 @@ const markCuePlaying = (cue, cmd) => {
   if (cue.classList.contains('cue-button')) btnClass = 'play-triangle';
   if (cue.id === 'playstop-button') btnClass = 'play-triangle-solid';
   
+  if (btnClass === 'play-triangle') setElClass(cue, 'cue-playing', cmd); // green fill, added 2026-12-04
   if (btnClass) {
     if (cmd) {
 	  cue.classList.remove(btnClass, 'play-pause-transit');
@@ -2442,16 +2491,18 @@ const gCallback = (cmd, par) => {
 }
 
 const episodeBar = function() {
-  const id = 'episode-nav';
+  const ids = ['episode-nav', 'episode-nav-side']; // CSS shows one of them, since 2026-12-04
   const show = () => {
     const html = getEpisodeNavigation(gstore.dirInfo, gstore.taskUrl);
     if (html) {
-      showElid(id);
-	  setElHTML(id, highlightText(html));
+      for (const id of ids) {
+        showElid(id);
+        setElHTML(id, highlightText(html));
+      }
     }
   }
   return {
-    hide: () => { hideElid(id) },
+    hide: () => { ids.forEach(id => hideElid(id)) },
 	show: show
   }
 }();
@@ -2758,7 +2809,7 @@ value="🔍" onclick="getVideoFromURLInput(this.previousElementSibling)">
 End of wordlist-box   -->
 
   <!-- Sticky episode navigation and x-audio-box bars -->
-  <div id="episode-nav" data-themeable class="hidden bottom-control inherit"></div>
+  <div id="episode-nav" data-themeable class="hidden inherit"></div>
   <div id="x-audio-box" data-themeable class="x-audio-box" hidden>
     <span class="action-icon close-x01 gray" style="margin-right:0.15em" onclick="closeXaudio()">&times;</span>
   </div>
@@ -2981,8 +3032,8 @@ tstore.nightModeSwitch = new ToggleSwitch({id: 'night-mode-switch',
 window.onload = () => {
   loadSTT('NO_AUDIO_RECORDER') // it can work with audioRecorder as well, but so far recording is not needed 
 
-  if (localStorage.getItem('showSettings')) showSettings();
-  else hideSettings();
+  if (localStorage.getItem('showSettings') === '1') showSettings(); // '0' means closed by the learner
+  else hideSettings('NO_STORE');
   
   tstore.ttsClickSwitch.load();
   tstore.dicSwitch.load();
@@ -3245,6 +3296,7 @@ const setLeftColWidth = lw => { // could be used to resize the video
   leftCol.style.width = wmax ? 'stretch' : '';
   leftCol.style.marginRight = wmax ? '0' : '';
   elid('topMenuBtn').style.backgroundColor = wmax ? 'black' : '';
+  setElClass(elid('player-with-settings'), 'no-card', wmax); // no card around a full-width video
   
   if (players.mediaInTask) return;
 
@@ -3308,7 +3360,7 @@ const setVideoSize = cmd => {
 
   const vctrl = (i, cmd) => {
     const el = document.querySelectorAll('.video-size')[i];
-    const cls = ['video-smaller-tooltip', 'video-bigger-tooltip'][i];
+    const cls = i ? 'video-bigger-tooltip' : 'video-smaller-tooltip';
     setElClass(el, cls, cmd);
     setElClass(el, 'video-size-disabled', !cmd);
   }
@@ -3321,13 +3373,17 @@ const setVideoSize = cmd => {
   }
 
   leftCol.hidden = false;
+  if (cmd === 'half') cmd = '50%';
   let width = parseInt(cmd);
-  
+
   if ([0, 1, 2].includes(width)) width = [400, 640, 800][width]; // legacy values
 
   const maxWidth = getMaxVideoWidth();
   const cmdString = cmd + '';
-  if (cmdString.endsWith('%')) width = Math.round(width / 100 * maxWidth);
+  if (cmdString.endsWith('%')) { // since 2026-12-04: video height capped at 55% of the window
+    width = Math.round(width / 100 * maxWidth);
+    width = Math.min(width, Math.round(window.innerHeight * 0.55 * 16/9));
+  }
 
   if (cmd === 'smaller') width = players.videoWidth - 150;
   if (cmd === 'bigger') width = players.videoWidth + 150;
@@ -3339,17 +3395,17 @@ const setVideoSize = cmd => {
   localStorage.setItem('videoWidth', width);
 
   vctrl(0, (width > players.minWidth + 1));
-  vctrl(1, (width < maxWidth - 1));
+  vctrl(2, (width < maxWidth - 1)); // [1] is 'half', never disabled
 
   if (!isScreenNarrow()) setLeftColWidth(width);
 }
 
 const initVideoResizer = () => {
   let divs = ''; 
-  const classes = ['smaller', 'bigger'];
+  const classes = ['smaller', 'half', 'bigger'];
 //    widths = [25, 40], heights = [45, 70]; // in %
-	
-  for (let i = 0; i < 2; i++) {
+
+  for (let i = 0; i < classes.length; i++) {
     divs += `<div class="ptr video-size video-${classes[i]}"
     onclick=setVideoSize('${classes[i]}')></div>`;
   }
@@ -3714,8 +3770,9 @@ const analyzeXvars = () => {
 
   setEmbeddedStyle(getV('embedded-style') !== null);
 
-  if (getV('show-settings') !== null) showSettings();
-  if (getV('hide-settings') !== null) hideSettings();
+// since 2026-12-04: show-settings doesn't override the learner's close
+  if (getV('show-settings') !== null && localStorage.getItem('showSettings') !== '0') showSettings();
+  if (getV('hide-settings') !== null) hideSettings('NO_STORE');
 
 //  if (getV('no-practice-tips') === null) showPracticeTips();
   if (getV('no-practice-tips') !== null) showPracticeTips('OFF');
@@ -3779,10 +3836,10 @@ const showSettings = () => {
   showElid('playerManualControls');
   localStorage.setItem('showSettings', 1);
 }
-const hideSettings = () => {
+const hideSettings = cmd => {
   hideElid('playerManualControls');
   showElid('settings-sign');
-  localStorage.removeItem('showSettings');
+  if (cmd !== 'NO_STORE') localStorage.setItem('showSettings', 0); // closed by the learner, changed 2026-12-04
 }
 
 const getActivityKey = () => '/?t=';

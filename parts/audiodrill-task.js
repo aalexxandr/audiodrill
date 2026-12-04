@@ -2319,23 +2319,42 @@ const isIndexFile = url => {
   return indexFname && url.includes(indexFname);
 }
 
+// Episode N of M, from episode-list: or first-episode:/last-episode: (added 2026-12-04)
+const getEpisodePosition = url => {
+  const fname = getFnameFromUrl(squeezedUrl(url));
+  const epList = getDirInfoKey('episode-list:');
+  if (epList) {
+    const epArray = epList.split(',').map(e => e.trim());
+    const i = epArray.indexOf(fname);
+    return i === -1 ? null : {n: i + 1, total: epArray.length};
+  }
+  const first = parseInt(getDirInfoKey('first-episode:'));
+  const last = parseInt(getDirInfoKey('last-episode:'));
+  const cur = parseInt(fname.replace(/[\D]/g, '')); // same rule as changeEpisodeUrl
+  if (isNaN(first) || isNaN(last) || isNaN(cur) || cur < first || cur > last) return null;
+  return {n: cur - first + 1, total: last - first + 1};
+}
+
+// Plain click loads the episode in place; Ctrl/⌘/Shift/middle click opens the link as usual
+const episodeLinkClick = (e, key, href) => {
+  if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey || e.button) return true;
+  changeEpisode(key, href);
+  return false;
+}
+
 const getEpisodeNavigation = (dirInfo, url) => {
-  if (!url 
+  if (!url
 	  || !dirInfo
       || isIndexFile(url) // navigation is not needed for index file
 //      || (wordsPageActive() && ttsGame.loadStatus !== 'loaded') // why is this test needed?
-	  ) return ''; 
+	  ) return '';
 
-
-  const active = (btn, href, note) => {
+// since 2026-12-04: links instead of div buttons, "Episode N of M" instead of 'Browse tasks: '
   const key = getActivityKey();
-  return `<div class="inline-flex padding-03em rounded acolor btn-lighgray" 
-	  onclick="changeEpisode('${key}', '${href}')" 
-	  title="To the ${note}">${btn}</div>`;
-  }
-  
-  const inactive = btn => `<div class="inline-flex padding-03em discolor">${btn}</div>`;
-  const navButton = (btn, href, note) => href? active(btn, href, note) : inactive(btn); // link as [text](url attributes)
+  const active = (btn, href, note) => `<a class="epi-link" href="${key}${href}"
+    onclick="return episodeLinkClick(event, '${key}', '${href}')" title="${note}">${btn}</a>`;
+  const inactive = btn => `<span class="epi-link discolor" aria-disabled="true">${btn}</span>`;
+  const navButton = (btn, href, note) => href? active(btn, href, note) : inactive(btn);
 
   url = squeezedUrl(url);
   const firstEp = getDirInfoKey('first-episode:');
@@ -2345,16 +2364,20 @@ const getEpisodeNavigation = (dirInfo, url) => {
   const newRef = v => epList? prevNextEpisodeUrl(url, epList, v) : changeEpisodeUrl(url, v, '', firstEp, lastEp);
 
 //  const prevBtn = navButton('🡰', newRef(-1), 'previous task');
-  const prevBtn = navButton('<span style="transform: rotateY(180deg);">&#10154;</span>', newRef(-1), 'previous task');
+  const prevBtn = navButton('&lsaquo; Previous', newRef(-1), 'Previous episode');
 //  const nextBtn = navButton('🡲', newRef(1), 'next task');
 //  const nextBtn = navButton('&#129138;&#xfe0f;', newRef(1), 'next task');
-  const nextBtn = navButton('&#10154;', newRef(1), 'next task');
+  const nextBtn = navButton('Next &rsaquo;', newRef(1), 'Next episode');
+
+  const pos = getEpisodePosition(url);
+  const counter = pos ? `<span class="epi-counter">Episode ${pos.n} of ${pos.total}</span>` : '';
 
   const indexFile = getIndexFileName();
   const indexRef = getPathFromUrl(url) + indexFile;
-  const indexBtn = indexFile? navButton('index', indexRef, 'list of related tasks') : ' ';
+  const indexBtn = indexFile? navButton('All episodes', indexRef, 'List of all episodes') : '';
 
-  return '<div id="episode-nav-bar" class="epi-nav-bar">Browse tasks: ' + prevBtn + indexBtn + nextBtn + '</div>';
+  return '<nav aria-label="Episodes" class="epi-nav-bar"><span class="epi-steps">'
+    + prevBtn + counter + nextBtn + '</span>' + indexBtn + '</nav>';
 // instead of 'Browse tasks: ' it could be, e.g., 'Related tasks: ' or 'More episodes: '
 }
 

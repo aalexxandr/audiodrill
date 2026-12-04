@@ -129,6 +129,7 @@ Shared parts call global functions that **each page must define**. This works be
 ## 6. localStorage keys
 
 `nightMode`, `TTSOnClick`, `useDictionaryAudio`, `showSettings`, `langCode`, `translLangCode`, `sectionTLang`, `videoWidth`, `speedFactors`, `masterPBR`, `fontSize`, `pickedVoices`, `textActionPrompt`, `textActionUrl`, `autoStartVideo`, `ttsSplitBy`. Keys are camelCase.
+`showSettings` is `1` (the learner left the settings panel open), `0` (the learner closed it; `show-settings` in x-vars then no longer opens it) or absent (never chosen).
 Remember `index.html:34`: once any key exists, `/` redirects to the Tasks page.
 
 ## 7. Where content lives

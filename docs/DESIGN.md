@@ -27,6 +27,8 @@ Shared tokens live in `parts/shared.css:1-51`. Variable names encode the day/nig
 | Highlight | flash `#ffdf66`; marked text `hsla(265,85%,94%,.6)` (lavender) | | `.bg-highlight2`, selection marks |
 | Recording | mic `lightcoral`, `red` on hover | | `parts/stt.js` |
 | Toggle on | `#17e` | | `.switch` |
+| Player card (Tasks page, desktop) | `hsl(150,35%,96%)`, border `hsl(150,25%,88%)` | `#111`, border `#333` | `--color-g96-111`, `--color-g88-333`; `#player-with-settings` in `task.html` |
+| Playing cue fill | `hsl(150,70%,37%)` with a white glyph | `hsl(150,50%,28%)` | `--color-g37-g28`; `.cue-playing` in `task.html` |
 
 **Rules:** colors that must change at night go through a CSS variable. To add one, define it in both `:root` and `:root.night-mode`, and name it after its value pair. Keep the established misspelled token `--btn-lighgray`.
 
@@ -63,6 +65,8 @@ Shared tokens live in `parts/shared.css:1-51`. Variable names encode the day/nig
 | Info panel | `displayInfopage(html)` | `audiodrill-task.js` |
 | Collapsible | `Heading {{{ … }}}` in task markup | `docs/CONTENT_FORMATS.md` |
 | Attention flash | `.bg-highlight2` (`bg-hi` animation) | `shared.css` |
+| Episode navigation | `getEpisodeNavigation()`: `<nav class="epi-nav-bar">` with `a.epi-link` ("‹ Previous", "Next ›", "All episodes"), `.epi-counter` ("Episode N of M") and disabled `span.epi-link.discolor`. On the Tasks page it sits under the video on desktop (`#episode-nav-side`) and after the task otherwise (`#episode-nav`) | `audiodrill-task.js`, `shared.css` (`.epi-link`), `task.html` |
+| Playing cue | `.cue-playing`: green fill on the cue button while its fragment plays, with the ▷→‖ glyph swap; no transition | `task.html` (`markCuePlaying`) |
 
 ## Icons
 
@@ -72,7 +76,7 @@ Shared tokens live in `parts/shared.css:1-51`. Variable names encode the day/nig
 
 ## Layout
 
-- **Tasks page:** two columns. The left column is sticky and holds the player, loop controls and settings. The right column holds the transcript and task, with a max width of about 900px.
+- **Tasks page:** two columns. The left column is sticky and holds the player, the episode navigation and settings, on a light green card (desktop). The right column holds the transcript and task, with a max width of about 900px. Series pages can set `video-size=50%` for a half-and-half split; percentages are capped at 55% of the window height.
 - **Words page:** a text area on the left and a reference panel on the right.
 - **Landing page:** sticky top menu, centered content up to 1200px, and image cards that go from 3 columns to 2 to 1.
 - **Menus:** a `&vellip;` button fixed at the top right opens a green slide-in top menu (`uiblox.topMenuHtml`).

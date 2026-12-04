@@ -38,6 +38,7 @@ A task file is a mix of a Markdown-like dialect, raw HTML and custom tags. Line 
 
 `<x-vars attr=value …>` near the top of a task sets options. `analyzeXvars` (`task.html:3661`) reads them, and many of them can be overridden by a URL parameter of the same name.
 Attributes read today: `lang`, `r`, `speed`, `ttsloop`, `post-rec`, `video-size`, `task-title`, `task-icons`, `mark`, `mark-hue`, `doc-title`, `player-title`, `yt-id`, `audio`, `video`, `startmedia`, `timecodes`, `font-size`, `font-scale`, `max-width`, `style`, `parent-style`, `embedded-style`, `text-cloze`, `show-settings`, `hide-settings`, `no-practice-tips`.
+`show-settings` opens the settings panel unless the learner has closed it before (`localStorage.showSettings` = `0`). `hide-settings` closes the panel for that task without changing the stored choice. `video-size` takes pixels, legacy `0`/`1`/`2` (400/640/800 px), `min`, `max`, `hide`, or a percentage such as `50%`; a percentage is capped so the video is no taller than 55% of the window.
 
 ### Parser pipeline
 

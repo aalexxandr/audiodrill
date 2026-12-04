@@ -1806,15 +1806,15 @@ def tp_cloze_08(t):
 # =============================================================================================
 @case('TP-SET-01', 'P0')
 def tp_set_01(t):
-  """Left Settings tag opens the panel and stores showSettings=1; the tag and × close it and remove the key"""
+  """Left Settings tag opens the panel and stores showSettings=1; the tag and × close it and store showSettings=0"""
   t.task('main.txt')
   ok(t.shown('settingsTag') and not t.shown('settingsPanel'), 'closed by default')
   t.click('settingsTag'); t.sleep(200)
   ok(t.shown('settingsPanel') and not t.shown('settingsTag'), 'open'); eq(t.ls('showSettings'), '1', 'stored')
   t.click('settingsHideTag'); t.sleep(200)
-  ok(not t.shown('settingsPanel') and t.shown('settingsTag'), 'closed by the tag'); eq(t.ls('showSettings'), None, 'removed')
+  ok(not t.shown('settingsPanel') and t.shown('settingsTag'), 'closed by the tag'); eq(t.ls('showSettings'), '0', 'closed stored')
   t.click('settingsTag'); t.sleep(200); t.click('settingsClose'); t.sleep(200)
-  ok(not t.shown('settingsPanel'), 'closed by ×'); eq(t.ls('showSettings'), None, 'removed')
+  ok(not t.shown('settingsPanel'), 'closed by ×'); eq(t.ls('showSettings'), '0', 'closed stored')
 
 
 @case('TP-SET-02', 'P0')
@@ -1950,6 +1950,10 @@ def tp_set_13(t):
   eq(t.js('() => players.videoWidth'), 550, 'bigger'); eq(t.ls('videoWidth'), '550', 'stored')
   t.js("() => document.querySelector('.video-smaller').click()"); t.sleep(150)
   eq(t.js('() => players.videoWidth'), 400, 'smaller')
+  eq(t.js("() => document.querySelectorAll('#video-resize .video-size').length"), 3, 'three controls')
+  t.js("() => document.querySelector('.video-half').click()"); t.sleep(150)
+  half = t.js('() => Math.min(Math.round(getMaxVideoWidth() / 2), Math.round(innerHeight * 0.55 * 16/9))')
+  eq(t.js('() => players.videoWidth'), half, 'half')
 
 
 # =============================================================================================

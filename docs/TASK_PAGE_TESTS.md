@@ -244,7 +244,7 @@ Every control of the page is listed with the cases that cover it. Add a row when
 | Drag and drop | `.dropzone` | DND-01..02 |
 | Player | `#left-column`, `#html-audio`/`#html-video`, YouTube iframe, `#player-title`, `.video-size` resizer | MEDIA-01..12, SET-13, STREAM-01..04, RESP-02 |
 | Cues | `#transcriptText button.cue`, `a.cue[url]` | MEDIA-01..12, STREAM-01..04 |
-| Settings panel | `#settings-sign`, `#playerManualControls`, `#playerManualControlsTag`, close × | SET-01..02, PERSIST-01 |
+| Settings panel | `#settings-sign`, `#playerManualControls`, `#playerManualControlsTag`, close ×, `x-vars: show-settings` vs the learner's close | SET-01..02, SET-15, PERSIST-01 |
 | Loop | `#ReplayFrom`, `#ReplayTo`, `|||` knobs, `#playstop-button`, `[onclick="copyStartStop()"]`, share fragment, `#rep-num`, `#speed-set`, `#max-cues` | ADV-02..05, ADV-14, MEDIA-03, MEDIA-05, MEDIA-10, URL-01..04 |
 | Advanced | title + chevron, `#time-shift`, `#hop-back`, `#hop-forward`, `.time-mark-btn`, `#loop-threshold`, `#longLoopCheckbox`, `#min-silence`, pause slider + label, `#pause-box`, `#mute-checkbox`, `#post-rec-set`, media URL + 🔍, `#open-media` | ADV-01..14 |
 | Speech settings | `#rec-switch`, `#setpbr`, `#language-select`, `#voice-select`, voice test 🔉, `#tts-click-switch`, `#use-dic-switch`, `#tr-language-select`, `#ai-prompt-div`, `#ai-url-div`, `#voice-test` | SET-02..09, TRANS-04, PERSIST-01..05 |
@@ -256,7 +256,7 @@ Every control of the page is listed with the cases that cover it. Add a row when
 | Line reader | `#tts-overlay-controls`, `#ttsPlayMode`, `#play-prev-sentence`, `#tts-play-pause-btn`, `#play-next-sentence`, the reader's speed slider, `#tts-translate-btn`, close ×, `#dictation-box`, `#dictationDiv` | TTS-01..14 |
 | Voice input | `#gap-tools-box`, `#spec-keys`, `#langSelectClone`, `#stt-switch` | STT-01..05 |
 | Recording | `#rec-switch`, post-recording actions | REC-01..03 |
-| Episodes | `#episode-nav` and its buttons | EPI-01..04 |
+| Episodes | `#episode-nav` (after the task), `#episode-nav-side` (under the video, desktop), `a.epi-link` / `span.epi-link.discolor`, `.epi-counter`, `episodeLinkClick` | EPI-01..05 |
 | Menus | `#topMenuBtn`, `#top-menu` links, `#menuCloseBtn`, `#top-menu-read-lines`, `#top-menu-settings`, `#bottomMenu` links, Google Translate select | MENU-01..06 |
 | Theme | `#night-mode-switch`, `[data-themeable]` | THEME-01..04 |
 | Message overlay | `.overlay` (`displayMessage`, `displayAlarmMessage`) | many cases; MEDIA-02, HDR-09 |
@@ -265,7 +265,7 @@ Every control of the page is listed with the cases that cover it. Add a row when
 | Practice tips | `#practiceTips`, its `clickChevron(this, 'X-P')` blocks, "player" (`tstore.ttsOverlay.init()`), "shadowing" (`tstore.ttsOverlay.shadowLines()`), `#setpbr2`, `#current-pbr2`, `#voice-ctrl-box-intask`, `#voice-select-intask`, `#voice-select-prompt-intask`, `#voice-test-intask`, "More settings" (`showTopSettings()`) | LOAD-10, TIPS-01..04 |
 | In-task audio bar | `#x-audio-box`, `closeXaudio()`, HOP / SPEED in the bar | STREAM-03 |
 | Start page extras | sample buttons (`elid('media-url').value=…`), "this guide" (`openTaskByUrl('/info/task-markup.txt')`), `#createTasks`, `getVideoFromURLInput` | START-04, START-06, START-09 |
-| Generated task controls | `cueButtonClick`, `ttsCueClick`, `checkDropDownList`, `copyTime` (📄 next to From/To), `markTime` (🕑), `setVideoSize('bigger')`, `setVideoSize('smaller')`, `toggleRecSwitch` (the recording switch), `hideSettings` (the tag on the open panel), `displayInfopage('help')`, `displayInfopage('contribute')`, `hideTopMenu('HELP')`, `#share-fragment`, `#setpbr-tts-overlay`, `#current-pbr-tts-overlay`, `#play-tts-settings` (only when the settings sit at the top), `#tts-play-btn`, `#tts-pause-btn`, `#tts-select`, `#vocab-mode-show` | MEDIA-01, WORD-03, CLOZE-05, ADV-03, ADV-07, SET-13, SET-08, SET-01, MENU-03, MENU-06, ADV-05, TTS-14, TTS-03, SET-04, VOCAB-02 |
+| Generated task controls | `cueButtonClick`, `ttsCueClick`, `checkDropDownList`, `copyTime` (📄 next to From/To), `markTime` (🕑), `setVideoSize('bigger')`, `setVideoSize('smaller')`, `setVideoSize('half')`, `toggleRecSwitch` (the recording switch), `hideSettings` (the tag on the open panel), `displayInfopage('help')`, `displayInfopage('contribute')`, `hideTopMenu('HELP')`, `#share-fragment`, `#setpbr-tts-overlay`, `#current-pbr-tts-overlay`, `#play-tts-settings` (only when the settings sit at the top), `#tts-play-btn`, `#tts-pause-btn`, `#tts-select`, `#vocab-mode-show` | MEDIA-01, WORD-03, CLOZE-05, ADV-03, ADV-07, SET-13, SET-08, SET-01, MENU-03, MENU-06, ADV-05, TTS-14, TTS-03, SET-04, VOCAB-02 |
 | Containers with no behaviour of their own | `#advanced-speed-box`, `#basic-controls`, `#bottom-bar`, `#current-pause`, `#current-pbr`, `#font-size-tickmarks`, `#footer-attribution`, `#infopage-save-box`, `#input-fsize`, `#lang-ctrl`, `#lang-voice-box`, `#loop-advanced`, `#loop-advanced-box`, `#loop-advanced-title`, `#loop-chevron`, `#manual-controls-box`, `#master-pbr-box`, `#max-cues-box`, `#media-url-input`, `#media-url-input-box`, `#media-url-label`, `#night-mode-switch-box`, `#page-header`, `#page-row`, `#pbr-box`, `#pbr-tickmarks`, `#player-box`, `#player-box-bgr`, `#player-box-loading`, `#player-with-settings`, `#rec-switch-box`, `#rep-num-box`, `#rightColumn`, `#set-fsize`, `#setpause`, `#setpbr2`, `#settings-box`, `#settings-spacer`, `#show-fsize`, `#show-fsize-set`, `#speed-set-box`, `#taskBox`, `#text-action-box`, `#thresholdForLooping`, `#top-settings`, `#topMenu`, `#transl-lang-box`, `#tts-click-switch-box`, `#tts-sentence-reader`, `#use-dic-switch-box`, `#video-resize`, `#vocab-tickmarks`, `#voice-ctrl-box`, `#voice-select-prompt`, `#yt-player`, `#yt-video` | covered through the controls inside them; RESP and VISUAL cases |
 | Not covered on purpose | `#wb-window`, `#wb-titlebar`, `#wb-close`, `#wb-name-btn`, `#wb-content` (a pad window: no code opens it); `#loop-chevron-old-tbd`, `#loop-chevron-old-tbd2` (old, unused) | — |
 
@@ -319,7 +319,7 @@ Expected: the text contains "Episode 1: The interview", there are more than 5 cu
 
 ### TP-LOAD-12 · Real external task over the network [P1 · device]
 Without stubs and with the network, open `http://localhost:8101/task.html?t=//en/a2/eaw/eaw01.txt`.
-Expected: the same as LOAD-11. The YouTube player loads in the left column, and the episode bar is shown. The console has no errors except Google Translate or YouTube noise and a `dir.info` 404 for folders that have none.
+Expected: the same as LOAD-11. The YouTube player loads in the left column, and the episode navigation ("Episode 1 of 34") is shown under the video. The console has no errors except Google Translate or YouTube noise and a `dir.info` 404 for folders that have none.
 
 ### URL: URL parameters (on FX-MAIN unless noted)
 
@@ -490,7 +490,7 @@ Expected: dragging out (dragleave) hides the drop zone. Dropping a WAV loads it 
 
 ### TP-MEDIA-01 · Cue click plays the cue [P0 · auto]
 Click cue 2 ("Dogs like to…").
-Expected: playback starts at ≈2.0–2.6 s. From = `0:02` and To = `0:03`. The cue loses its ▷ (`play-triangle`) and the play/stop button shows Stop. Playback pauses at the cue end, at ≈3.0 s (±0.2).
+Expected: playback starts at ≈2.0–2.6 s. From = `0:02` and To = `0:03`. The cue loses its ▷ (`play-triangle`), gets the green fill (`cue-playing`) while it plays, and the play/stop button shows Stop. Only one cue has `cue-playing` at a time, and Escape removes it. Playback pauses at the cue end, at ≈3.0 s (±0.2).
 
 ### TP-MEDIA-02 · The default repeat loop [P0 · auto]
 `&pause=0.5`; click cue 2 and wait until it finishes.
@@ -614,8 +614,8 @@ Expected: the YouTube live player loads and plays. Escape stops it.
 On `main.txt`:
 - The tag "Settings" (`#settings-sign`) is visible and the panel is closed.
 - Clicking the tag opens the panel `#playerManualControls`, hides the tag and stores `showSettings` = `1`.
-- The tag on top of the open panel closes it and removes `showSettings`.
-- Open the panel again and click its ×: it closes and the key is removed.
+- The tag on top of the open panel closes it and stores `showSettings` = `0` (closed by the learner).
+- Open the panel again and click its ×: it closes and `showSettings` is `0`.
 
 ### TP-SET-02 · Panel content in order [P0 · auto]
 Expected: the open panel shows, in this order, "Speech recording allowed", "Master speed rate", "Speech Language:", "Voice:", "TTS on selection/click", "Dictionary audio on click", "Translate to" and "Text action", plus the "Advanced settings" title.
@@ -658,7 +658,16 @@ Expected: the top settings hold `#rec-switch`, `#setpbr`, `#speed-set`, `#langua
 In the top settings: the font size defaults to `16`. Setting 20 makes the task font `20pt`, stores `fontSize` = `20` and shows `20` in the label.
 
 ### TP-SET-13 · Video resizer [P1 · auto]
-Expected: the width is 400 at first. "bigger" makes it 550 and stores `videoWidth` = `550`; "smaller" brings it back to 400.
+Expected: the width is 400 at first. "bigger" makes it 550 and stores `videoWidth` = `550`; "smaller" brings it back to 400. The resizer `#video-resize` has three controls in the order smaller, half, bigger. "half" (tooltip "Half the page" on a video) sets the width to half of `getMaxVideoWidth()`, capped so the height is at most 55% of the window, and is never greyed out.
+
+### TP-SET-15 · `show-settings` respects a close [P1 · agent]
+Fresh profile. Use the snapshot series, whose `dir.info` has `x-vars: show-settings`: open `/task.html?t=/_content/en/a2/eaw/eaw01.txt` (skip the case if `_content/` is missing).
+Expected:
+- First visit: the panel `#playerManualControls` is open, and `showSettings` = `1`.
+- Close it with ×: `showSettings` = `0`. Go to the next episode with "Next ›": the panel stays closed and the "Settings" tag is shown. Reload: still closed.
+- Open it with the tag and reload: it is open again (`showSettings` = `1`).
+- On FX-EPISODE `ep02` (same option, no media) after a close: `#playerManualControls` keeps its `hidden` attribute and `showSettings` stays `0`.
+- A task with `<x-vars hide-settings>` closes the panel and leaves `showSettings` as it was.
 
 ### TP-SET-14 · Settings tips [P2 · agent]
 Hover the tips in the panel.
@@ -954,20 +963,27 @@ Expected: the message "Please check the microphone", and the switch turns itself
 
 ### EPI: episodes (FX-EPISODE)
 
-### TP-EPI-01 · Episode bar [P1 · agent]
+### TP-EPI-01 · Episode navigation [P1 · agent]
 Open `/task.html?t=/__fx__/ep/ep02.txt`.
-Expected: the episode bar `#episode-nav` reads "Browse tasks:" and has three buttons: ➪ back (to `ep01.txt`), "index" (to `ep-index.txt`) and ➪ forward (to `ep03.txt`). `document.title` is "Fixture series" (from `dir.info`). The text is "Episode two / Folder text one / Second episode line.": `{txt1}` is filled in from `dir.info`. `dir.info` has `x-vars: show-settings`, so `showSettings` = `1` and the Settings tag is hidden. The panel itself is not visible, because the task has no media and `#left-column` is hidden.
+Expected: the episode navigation `#episode-nav` (a `<nav aria-label="Episodes">`) reads "‹ Previous", "Episode 2 of 3", "Next ›" and "All episodes". "‹ Previous" is a link to `/?t=/__fx__/ep/ep01.txt`, "Next ›" to `/?t=/__fx__/ep/ep03.txt` and "All episodes" to `/?t=/__fx__/ep/ep-index.txt`; each can be reached with Tab. `document.title` is "Fixture series" (from `dir.info`). The text is "Episode two / Folder text one / Second episode line.": `{txt1}` is filled in from `dir.info`. `dir.info` has `x-vars: show-settings`, so on a fresh profile `showSettings` = `1` and the Settings tag is hidden. The panel itself is not visible, because the task has no media and `#left-column` is hidden. With no player, the navigation sits after the task (`#episode-nav`), is not sticky and covers no text; `#episode-nav-side` is not visible.
 
 ### TP-EPI-02 · First and last episode [P1 · agent]
-Expected: `ep01.txt` and `ep03.txt` both show all three buttons. The unavailable arrow (back on `ep01`, forward on `ep03`) is greyed (class `discolor`, `rgb(170, 170, 170)`) and has no `onclick`. "index" and the other arrow work.
+Expected: `ep01.txt` and `ep03.txt` show "Episode 1 of 3" and "Episode 3 of 3". The unavailable control ("‹ Previous" on `ep01`, "Next ›" on `ep03`) is a `span.epi-link.discolor` with `aria-disabled="true"`, greyed (`rgb(170, 170, 170)`), with no `href` and no `onclick`. "All episodes" and the other control work.
 
 ### TP-EPI-03 · Navigate [P1 · agent]
-On `ep02`, click ➪ forward.
-Expected: the URL becomes `/?t=/__fx__/ep/ep03.txt` and "Episode three" is shown. "index" opens "Fixture series index" with no episode bar. Browser Back shows "Episode three" again.
+On `ep02`, click "Next ›".
+Expected: the episode loads in place (no full page load), the URL becomes `/?t=/__fx__/ep/ep03.txt` and "Episode three" is shown. "All episodes" opens "Fixture series index" with no episode navigation. Browser Back shows "Episode three" again. Ctrl/⌘-click (or middle click) on "Next ›" opens `/?t=/__fx__/ep/ep03.txt` in a new tab and leaves the current tab on its episode. Tab to "Next ›" and press Enter: the next episode loads.
 
 ### TP-EPI-04 · Real series [P2 · device]
 With the network, open `/task.html?t=//en/a2/eaw/eaw01.txt` and step through two episodes and the index.
-Expected: as in EPI-01 to EPI-03, with the real titles, and no console errors.
+Expected: as in EPI-01 to EPI-03, with the real titles ("Episode 1 of 34"), and no console errors.
+
+### TP-EPI-05 · Navigation placement with a video [P1 · agent]
+Open the snapshot task `/task.html?t=/_content/en/a2/eaw/eaw01.txt` (skip if `_content/` is missing).
+Expected:
+- At 1440×900: `#episode-nav-side` is directly under the video, inside the sticky player card, and stays visible while the transcript scrolls; `#episode-nav` is not displayed. No bar overlays the transcript.
+- At 375–390 px: `#episode-nav-side` is not displayed; `#episode-nav` sits after the task (after the practice tips), its links are at least 32 px high, and nothing overlays the transcript.
+- Night mode: the links use the night link colour and the card stays dark.
 
 ### MENU: menus and footer
 
@@ -1029,7 +1045,7 @@ Expected: `document.documentElement.scrollWidth` stays 375 in every state except
 
 ### TP-RESP-02 · Mobile layout [P1 · agent]
 At 375 px on `main.txt`:
-- the player is on top at full width (375);
+- the player is on top at full width (375), with no card around it;
 - "Settings" with its chevron is under the player;
 - next comes the header row of icons with "Fixture header";
 - then the task;
@@ -1037,7 +1053,7 @@ At 375 px on `main.txt`:
 On `plain.txt`, there is no player and no Settings tag.
 
 ### TP-RESP-03 · Desktop layout [P1 · agent]
-At 1280 px on `main.txt`: the player column is on the left (400 px wide) and the task on the right. The ⋮ button is top right. Settings sit under the player.
+At 1280 px on `main.txt`: the player column is on the left (400 px wide) and the task on the right. The ⋮ button is top right. Settings sit under the player. The player column sits on a light green card (`#player-with-settings`: background `--color-g96-111`, 1px border `--color-g88-333`, 6 px radius) and the task text has a light tint with a 1px border, so the two areas are distinct. Episode navigation placement: EPI-05.
 
 ### TP-RESP-04 · Touch targets [P2 · agent]
 At 375 px, measure the header icons, the cue ▷ buttons, the gaps, Toggle gaps, and the reader buttons.

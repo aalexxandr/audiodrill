@@ -22,6 +22,8 @@ This list was put together when the project was handed over in December 2026. Do
 | Q9 | `task.html` line reader at 375 px | The open reader makes the page 3 px wider than the screen (`scrollWidth` 378) | Slight sideways scroll on phones. `TP-RESP-01` |
 | Q10 | `task.html` practice tips (`tstore.howToPractice`), chunk tooltip, translate tip, dropdowns | These stay light in night mode | Bright panels in night mode. `TP-THEME-04` |
 | Q11 | `tasklist/live-radio.txt` | The two ABC station hosts did not resolve (`ERR_NAME_NOT_RESOLVED`) from the test machine on 2026-12-03 | The first stations in the list may not play. `TP-STREAM-03` |
+| Q12 | `parts/audiodrill-task.js` (`googleTranslateElementInit`) | Intermittent `ReferenceError: google is not defined` | Console error; seen on HEAD too (2026-12-04) |
+| Q13 | `words/index.html` shadow reading of a series episode (e.g. `eaw02`) | Raw `{txt1}`, `{txt2}` and `{x-view-gaps}` are shown in the text | The learner sees placeholders |
 
 ## Risks and fragile spots
 
