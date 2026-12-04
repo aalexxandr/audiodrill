@@ -258,7 +258,7 @@ Every control of the page is listed with the cases that cover it. Add a row when
 | Voice input | `#gap-tools-box`, `#spec-keys`, `#langSelectClone`, `#stt-switch` | STT-01..05 |
 | Recording | `#rec-switch`, post-recording actions | REC-01..03 |
 | Episodes | `#episode-nav` (after the task), `#episode-nav-side` (under the video, desktop), `a.epi-link` / `span.epi-link.discolor`, `.epi-counter`, `episodeLinkClick` | EPI-01..05 |
-| Menus | `#topMenuBtn`, `#top-menu` links, `#menuCloseBtn`, `#top-menu-read-lines`, `#top-menu-settings`, `#bottomMenu` links, Google Translate select | MENU-01..06 |
+| Menus | `#topMenuBtn`, `#top-menu` links, `#menuCloseBtn`, `#top-menu-read-lines`, `#top-menu-settings`, `#bottomMenu` links, Google Translate select | MENU-01..08 |
 | Theme | `#night-mode-switch`, `[data-themeable]` | THEME-01..04 |
 | Message overlay | `.overlay` (`displayMessage`, `displayAlarmMessage`) | many cases; MEDIA-02, HDR-09 |
 | Hotkeys | Escape, Shift+F11, Ctrl+`,`, Ctrl+`.`, Shift+←/→, left Ctrl (hold), right Ctrl/⌘, Ctrl/⌘+Shift+E, Enter in `#vocab-meaning-input` | KEY-01..08 |
@@ -994,7 +994,7 @@ Expected:
 
 ### TP-MENU-01 · Top menu content [P0 · agent]
 Click ⋮ (`#topMenuBtn`, top right).
-Expected: the menu shows, in this order: ×, "Home" (`/`), "Tasks" (`/?t`), "Words & phrases" (`/words/`), "Voice games" (`/words/?game=all`), "Shadow reading" (`/words/?shadow-read`), "TTS reader" (`/words/?tts-read`), "Resources" (`/info/?show=resources`), "Help", "🗣 Play lines" and "Settings".
+Expected: the menu shows, in this order: ×, "🗣 Play lines", "Settings", "Help", a divider, "Home" (`/`), "Tasks" (`/?t`), "Words & phrases" (`/words/`), "Voice games" (`/words/?game=all`), "Shadow reading" (`/words/?shadow-read`), "TTS reader" (`/words/?tts-read`) and "Resources" (`/info/?show=resources`). Tab moves through them in the same order.
 
 ### TP-MENU-02 · Close the menu [P1 · agent]
 Expected: ×, Escape and a click outside each close the menu.
@@ -1015,6 +1015,14 @@ Expected links:
 
 ### TP-MENU-06 · Info pages from the footer [P2 · agent]
 Click footer "Help" and "Contribute". Expected: each opens `#infopage` with its text, and × closes it. The task underneath is unchanged.
+
+### TP-MENU-07 · Menu button and menu look [P1 · visual]
+Day and night, desktop, 375 px and a 700×320 window.
+Expected: idle, ⋮ is a small faint mark; hover and keyboard focus show it fully, focus with an outline. At 700 px and less it has a light backing and a tap area of at least 32 px. The menu is a themed card inside the window that scrolls on the short screen.
+
+### TP-MENU-08 · Settings sheet look [P1 · visual]
+Open the sheet from ⋮ → Settings and with Ctrl+`,`, day and night.
+Expected: the same card and controls as the settings panel, readable labels at night, nothing light at night; the info tips are not cut off.
 
 ### KEY: hotkeys
 

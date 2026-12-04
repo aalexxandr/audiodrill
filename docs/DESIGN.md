@@ -86,7 +86,7 @@ Shared tokens live in `parts/shared.css:1-51`. Variable names encode the day/nig
 - **Tasks page:** two columns. The left column is sticky and holds the player, the episode navigation and settings, on a card (desktop). The right column holds the transcript and task, with a max width of about 900px. Series pages can set `video-size=50%` for a half-and-half split; percentages are capped at 55% of the window height.
 - **Words page:** a text area on the left and a reference panel on the right.
 - **Landing page:** sticky top menu, centered content up to 1200px, and image cards that go from 3 columns to 2 to 1.
-- **Menus:** a `&vellip;` button fixed at the top right opens a green slide-in top menu (`uiblox.topMenuHtml`).
+- **Menus:** a `&vellip;` button fixed at the top right opens a green slide-in top menu (`uiblox.topMenuHtml`). The Task page overrides it in `task.html`: a faint button, a themed card menu with the page actions first (`groupTopMenu`), and a settings sheet styled like the settings panel. A change to the shared menu markup has to be checked against these overrides.
 - **Footer:** the shared `#bottomMenu`, with columns Activities / Info / About plus the Google Translate widget.
 
 ## Responsive

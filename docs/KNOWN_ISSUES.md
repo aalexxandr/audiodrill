@@ -28,7 +28,7 @@ This list was put together when the project was handed over in December 2026. Do
 | Q15 | `tasklist/shadowing.txt`, `showTip` in `parts/audiodrill-task.js` | On a phone the arrow of a `<tip ref>` is above the visible screen; targets of a task without media have zero size | The learner doesn't see what the tip points at |
 | Q16 | `task.html` (`setVideoSize`), `eaw01` with `video-size=off` | The video column stays visible | The switch has no effect on this task |
 | Q17 | `tasklist/shadowing.txt`, tips with `cmd='SHOW_ADV_CTRL'` | The Advanced chevron flips but `#loop-advanced` stays hidden | The tip points at a control that isn't shown |
-| Q18 | Settings sheet opened from the menu (`showTopSettings`), night mode | Labels are very dim on black | Hard to read |
+| Q21 | Vocabulary header, "Vocab Mode" button, night mode | Near-white button with faint text (seen on HEAD, 2026-12-04) | Hard to read |
 | Q19 | `.claude/scripts/task-page-regression.py` (`TP-SET-09`) | Flaky on HEAD too: the selected word is sometimes cut short (`Define%20w`), probably by the drag selection (2026-12-04) | A false failure in the pre-check |
 | Q20 | `task.html` gaps at 375 px | A very long answer typed into a gap (about 360 px) makes the page scroll sideways; seen on HEAD too (2026-12-04) | Sideways scroll on phones |
 

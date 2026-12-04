@@ -1318,12 +1318,13 @@ body .overlay > div:has(#recTimeIndicator) {display: flex; align-items: center; 
 body .overlay #recTimeIndicator {position: static; flex: none}
 body .overlay .close-x {right: 12px}
 body #playerManualControls #manual-controls-box {margin-top: 0; padding: 0 12px 8px; color: var(--color-134e4a-c9d1d9)}
-body #playerManualControls #basic-controls > div,
-body #playerManualControls #lang-voice-box > * {
+/* the same rows and controls in the settings sheet (#top-controls), which borrows them */
+body :is(#playerManualControls, #top-controls) #basic-controls > div,
+body :is(#playerManualControls, #top-controls) #lang-voice-box > * {
   display: block;
   margin: 0 !important;
 }
-body #playerManualControls :is(#rec-switch-box, #master-pbr-box label, #lang-ctrl, #voice-ctrl-box, #transl-lang-box,
+body :is(#playerManualControls, #top-controls) :is(#rec-switch-box, #master-pbr-box label, #lang-ctrl, #voice-ctrl-box, #transl-lang-box,
     #tts-click-switch-box > span, #use-dic-switch-box > span):not([hidden], .hidden) {
   display: flex !important;
   align-items: center;
@@ -1331,26 +1332,26 @@ body #playerManualControls :is(#rec-switch-box, #master-pbr-box label, #lang-ctr
   gap: 8px;
   min-height: 34px;
 }
-body #playerManualControls #master-pbr-box label {flex: 1}
-body #playerManualControls #voice-ctrl-box select {margin-inline-start: auto; min-width: 0}
-body #playerManualControls :is(#rec-switch-box, #lang-voice-box, #tts-click-switch-box) {border-top: 1px solid var(--color-cfe8e4-2a323c)}
-body #playerManualControls #rec-switch-box {border-top: 0}
-body #playerManualControls #master-pbr-box {border-top: 1px solid var(--color-cfe8e4-2a323c)}
+body :is(#playerManualControls, #top-controls) #master-pbr-box label {flex: 1}
+body :is(#playerManualControls, #top-controls) #voice-ctrl-box select {margin-inline-start: auto; min-width: 0}
+body :is(#playerManualControls, #top-controls) :is(#rec-switch-box, #lang-voice-box, #tts-click-switch-box) {border-top: 1px solid var(--color-cfe8e4-2a323c)}
+body :is(#playerManualControls, #top-controls) #rec-switch-box {border-top: 0}
+body :is(#playerManualControls, #top-controls) #master-pbr-box {border-top: 1px solid var(--color-cfe8e4-2a323c)}
 body #playerManualControls #text-action-box {min-height: 34px}
-body #playerManualControls hr {border: 0; border-top: 1px solid var(--color-cfe8e4-2a323c)}
+body :is(#playerManualControls, #top-controls) hr {border: 0; border-top: 1px solid var(--color-cfe8e4-2a323c)}
 
 /* controls in the page colors */
-body #playerManualControls input {accent-color: var(--color-0f766e-2dd4bf)}
-body #playerManualControls :is(select, input[type='text'], input[type='number'], input[type='url']) {
+body :is(#playerManualControls, #top-controls) input {accent-color: var(--color-0f766e-2dd4bf)}
+body :is(#playerManualControls, #top-controls) :is(select, input[type='text'], input[type='number'], input[type='url']) {
   min-height: 28px;
   color: var(--color-134e4a-c9d1d9);
   background-color: var(--color-fff-161b22);
   border: 1px solid var(--color-cfe8e4-2a323c);
   border-radius: 8px;
 }
-body #playerManualControls :is(select, input):focus-visible {outline: 2px solid var(--color-0f766e-2dd4bf); outline-offset: 1px}
-body #playerManualControls .switch-on,
-body #playerManualControls input:checked + .slider {background-color: var(--color-0f766e-2dd4bf) !important}
+body :is(#playerManualControls, #top-controls) :is(select, input):focus-visible {outline: 2px solid var(--color-0f766e-2dd4bf); outline-offset: 1px}
+body :is(#playerManualControls, #top-controls) .switch-on,
+body :is(#playerManualControls, #top-controls) input:checked + .slider {background-color: var(--color-0f766e-2dd4bf) !important}
 
 /* Advanced settings, with Looping and Pause as cards */
 body #playerManualControls #loop-advanced-title {font-weight: bold; color: var(--color-115e59-e6edf3)}
@@ -1365,9 +1366,107 @@ body #playerManualControls #loop-advanced > div:has(h4) {
 }
 body #playerManualControls h4 {margin: 4px 0; color: var(--color-115e59-e6edf3)}
 /* the inline invert() filter turns an inherited white background grey */
-body #playerManualControls .btn-inside {background: transparent}
+body :is(#playerManualControls, #top-controls) .btn-inside {background: transparent}
 @media screen and (max-width: 700px) {
-  body #playerManualControls :is(select, input[type='text'], input[type='number'], input[type='url']) {min-height: 32px}
+  body :is(#playerManualControls, #top-controls) :is(select, input[type='text'], input[type='number'], input[type='url']) {min-height: 32px}
+}
+
+/* Settings sheet; the markup carries an inline background */
+body #top-controls {
+  padding: 10px 14px;
+  color: var(--color-134e4a-c9d1d9);
+  background: var(--color-fff-161b22) !important;
+  backdrop-filter: none !important;
+  border: 1px solid var(--color-cfe8e4-2a323c) !important;
+  border-radius: 12px !important;
+}
+body #top-controls #top-controls-label {font-weight: bold; color: var(--color-115e59-e6edf3)}
+body #top-controls > .close-x01 {top: 6px; right: 8px; padding: 6px 8px; border-radius: 8px; cursor: pointer; color: var(--color-4b6b68-9aa7b4)}
+body #top-controls.night-mode, body #top-controls.night-mode :not(.info-point) {color: var(--color-134e4a-c9d1d9) !important}
+@media (hover: hover) and (pointer: fine) {
+  body #top-controls > .close-x01:hover {background-color: var(--color-e3f4f1-12332f)}
+}
+/* short windows only: scrolling would clip the info tips elsewhere */
+@media screen and (max-height: 600px) {
+  body #top-controls {max-height: calc(88vh - 30px); overflow-y: auto}
+}
+
+/* Menu button and menu; their base styles come later, from uiblox.topMenuHtml */
+body #topMenuBtn {
+  background: transparent;
+  backdrop-filter: none;
+  color: var(--color-4b6b68-9aa7b4);
+  opacity: 0.5;
+  transition: opacity 120ms ease;
+}
+body #topMenuBtn.night-mode {background-color: transparent !important}
+/* full-width video: setLeftColWidth paints the button black inline */
+body #topMenuBtn[style*='black'], body #topMenuBtn[style*='black']:hover {color: #fff !important} /* shared.css greys night hover */
+body #topMenuBtn:focus-visible {opacity: 1; outline: 2px solid var(--color-0f766e-2dd4bf); outline-offset: -2px}
+@media (hover: hover) and (pointer: fine) {
+  body #topMenuBtn:hover {opacity: 1; background-color: var(--color-e3f4f1-12332f)}
+  body #topMenuBtn.night-mode:hover {background-color: var(--color-e3f4f1-12332f) !important}
+}
+@media screen and (max-width: 700px) {
+  /* over the video: keep a light backing, and a 32px tap target around the small mark */
+  body #topMenuBtn {background: rgba(255, 255, 255, 0.7); opacity: 0.65}
+  body #topMenuBtn.night-mode {background-color: rgba(22, 27, 34, 0.7) !important}
+  /* grow left and down only: the screen edges clip the other two sides */
+  body #topMenuBtn::before {content: ''; position: absolute; inset: 0 0 -12px -12px}
+}
+@media (prefers-reduced-motion: reduce) {
+  body #topMenuBtn {transition: none}
+}
+body #topMenu {
+  top: 1px; /* covers the button and its focus ring */
+  right: 1px;
+  min-width: 220px;
+  max-height: calc(100vh - 10px);
+  max-height: calc(100dvh - 10px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background-color: var(--color-fff-161b22);
+  border: 1px solid var(--color-cfe8e4-2a323c);
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+}
+body #topMenu .menu-content {max-height: none; padding: 4px}
+body #topMenu a {
+  padding: 7px 12px;
+  font-size: 16px;
+  line-height: 20px;
+  white-space: nowrap;
+  color: var(--color-134e4a-c9d1d9);
+  background-color: transparent;
+  border-bottom: 0 !important; /* inline on Help */
+  border-radius: 8px;
+}
+body #topMenu a:first-of-type {margin-inline-end: 36px} /* room for the close button */
+body #topMenu a:focus-visible {background-color: var(--color-e3f4f1-12332f); outline: 2px solid var(--color-0f766e-2dd4bf); outline-offset: -2px}
+body #topMenu .closebtn {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  float: none;
+  text-align: center;
+  width: 30px;
+  height: 30px;
+  margin: 0;
+  padding: 0;
+  font-size: 20px;
+  line-height: 1;
+  border: 0;
+  border-radius: 8px;
+  color: var(--color-4b6b68-9aa7b4);
+}
+body #topMenu .closebtn:focus {background-color: transparent} /* the injected style paints it light */
+body #topMenu .closebtn:focus-visible {background-color: var(--color-e3f4f1-12332f); outline: 2px solid var(--color-0f766e-2dd4bf)}
+body #topMenu .menu-sep {margin: 4px 8px; border-top: 1px solid var(--color-cfe8e4-2a323c)}
+@media (hover: hover) and (pointer: fine) {
+  body #topMenu a:hover, body #topMenu .closebtn:hover {background-color: var(--color-e3f4f1-12332f)}
+}
+@media screen and (max-width: 700px) {
+  body #topMenu a {padding-block: 9px}
 }
 
 /* Practice tips under the text; the markup carries inline colors */
@@ -3461,6 +3560,7 @@ window.onload = () => {
   tstore.ttsClickSwitch.load();
   tstore.dicSwitch.load();
   loadCommonItems();
+  groupTopMenu();
   tstore.translLangCtrl.load();
 
   gstore.defaultDocTitle = 'Play video fragments to boost listening and pronunciation skills';
@@ -3505,6 +3605,15 @@ tstore.nightModeSwitch.init = () => {
 //  elAddHTML(elid('bottomMenu'), elBoxHtml);
   tstore.nightModeSwitch.load();
   gstore.tips.initAll();
+}
+
+// page actions first, then the site sections; nodes are moved so that Tab order matches
+const groupTopMenu = () => {
+  const playLines = elid('top-menu-read-lines');
+  const help = qsel("#topMenu a[onclick*='HELP']");
+  const sep = document.createElement('div');
+  sep.className = 'menu-sep';
+  qsel('#topMenu .closebtn').after(playLines, elid('top-menu-settings'), help, sep);
 }
 
 const prepareSettings = () => {
