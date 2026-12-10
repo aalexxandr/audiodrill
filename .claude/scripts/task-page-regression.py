@@ -65,6 +65,7 @@ SEL = {
   'shareTask': '#share-link',
   'readLines': '#tts-lines-btn',
   'leftCol': '#left-column',
+  'colSplitter': '#col-splitter',
   'playerBox': '#player-box',
   'settingsTag': '#settings-sign',
   'settingsPanel': '#playerManualControls',
@@ -1943,17 +1944,33 @@ def tp_set_12(t):
 
 @case('TP-SET-13', 'P1')
 def tp_set_13(t):
-  """Video resizer: bigger/smaller change the player width by 150 px and store videoWidth"""
+  """Column divider: dragging resizes the player within its limits and stores splitWidth"""
   t.task('main.txt')
   eq(t.js('() => players.videoWidth'), 400, 'default width')
-  t.js("() => document.querySelector('.video-bigger').click()"); t.sleep(150)
-  eq(t.js('() => players.videoWidth'), 550, 'bigger'); eq(t.ls('videoWidth'), '550', 'stored')
-  t.js("() => document.querySelector('.video-smaller').click()"); t.sleep(150)
-  eq(t.js('() => players.videoWidth'), 400, 'smaller')
-  eq(t.js("() => document.querySelectorAll('#video-resize .video-size').length"), 3, 'three controls')
-  t.js("() => document.querySelector('.video-half').click()"); t.sleep(150)
-  half = t.js('() => Math.min(Math.round(getMaxVideoWidth() / 2), Math.round(innerHeight * 0.55 * 16/9))')
-  eq(t.js('() => players.videoWidth'), half, 'half')
+  ok(t.shown('colSplitter'), 'divider shown')
+
+  def drag(to_x=None, by=0):
+    b = t.page.locator(t.sel('colSplitter')).bounding_box()
+    x = b['x'] + b['width'] / 2
+    t.page.mouse.move(x, 300); t.page.mouse.down()
+    t.page.mouse.move(x + by if to_x is None else to_x, 300, steps=5)
+    t.page.mouse.up(); t.sleep(150)
+
+  drag(by=200)
+  eq(t.js('() => players.videoWidth'), 600, 'dragged 200 px right'); eq(t.ls('splitWidth'), '600', 'stored')
+  drag(to_x=1)
+  eq(t.js('() => players.videoWidth'), 240, 'narrowest player')
+  drag(to_x=t.js('() => innerWidth - 2'))
+  eq(t.js("() => elid('rightColumn').offsetWidth"), 360, 'narrowest task column')
+  width = t.js('() => players.videoWidth')
+  drag(by=0)
+  eq(t.js('() => players.videoWidth'), width, 'a click changes nothing')
+  size = t.page.viewport_size
+  t.page.set_viewport_size({'width': 700, 'height': size['height']}); t.sleep(200)
+  ok(not t.shown('colSplitter'), 'no divider at 700px')
+  t.page.set_viewport_size(size)
+  t.task('plain.txt')
+  ok(not t.shown('colSplitter'), 'no divider without a player')
 
 
 # =============================================================================================

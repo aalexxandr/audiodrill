@@ -60,7 +60,7 @@ Shared tokens live in `parts/shared.css:1-51`. Variable names encode the day/nig
 | On/off setting | `class ToggleSwitch` (`.switch`, `.slider.round`); persists to localStorage | `task.html:2890` |
 | Numeric setting | `<input type=range>` with a `<datalist>` for ticks | settings panel |
 | Toast | `displayMessage(txt, msec)`: bottom-center `.overlay`. On the Tasks page it is a card with a teal border (alarm messages keep their own style) and fits the width at 700px and below | `audiodrill-task.js:93`, `task.html` |
-| Video size | Three labelled buttons (Smaller, Half, Larger) under the video, above 700px only | `task.html` (`#video-resize`) |
+| Column divider | 16px gutter between the player and text columns with a 4×40px teal grip that stays in the middle of the window; drag, arrow keys or Home/End to resize, double-click or Enter to reset. The grip and a 2px line turn the action color while dragging. Player at least 240px, text at least 360px. Above 700px only | `task.html` (`#col-splitter`, `tstore.colSplit`) |
 | Settings panel | Header row (it closes the panel; no ×), then rows with the label left and the control right; teal switches and sliders, teal focus on fields; "Looping" and "Pause" are cards (the "Pause" card also holds Misc., font size and the media loader) | `task.html` (`#playerManualControls`) |
 | Collapsible titles | The title and arrow form one clickable row with one hover surface; words inside a title are not spoken on click | `task.html` (`decorateFoldTitles`, `.fold-row`) |
 | Task page cards and fields | All cards: 1px border, 12px radius, no outer second border. Text entry fields: card background, thin teal border, 8px radius, teal focus. "Start practicing" is the filled teal button | `task.html` |
@@ -83,7 +83,7 @@ Shared tokens live in `parts/shared.css:1-51`. Variable names encode the day/nig
 
 ## Layout
 
-- **Tasks page:** two columns. The left column is sticky and holds the player, the episode navigation and settings, on a card (desktop). The right column holds the transcript and task, with a max width of about 900px. Series pages can set `video-size=50%` for a half-and-half split; percentages are capped at 55% of the window height.
+- **Tasks page:** two columns. The left column is sticky and holds the player, the episode navigation and settings, on a card (desktop). The right column holds the transcript and task. Beside a player it fills the rest of the page; without one it has a max width of about 900px. Series pages can set `video-size=50%` for a half-and-half split; percentages are capped at 55% of the window height. A width the learner set with the divider wins over the task's `video-size`, but not over `?video-size=`.
 - **Words page:** a text area on the left and a reference panel on the right.
 - **Landing page:** sticky top menu, centered content up to 1200px, and image cards that go from 3 columns to 2 to 1.
 - **Menus:** a `&vellip;` button fixed at the top right opens a green slide-in top menu (`uiblox.topMenuHtml`). The Task page overrides it in `task.html`: a faint button, a themed card menu with the page actions first (`groupTopMenu`), and a settings sheet styled like the settings panel. A change to the shared menu markup has to be checked against these overrides.

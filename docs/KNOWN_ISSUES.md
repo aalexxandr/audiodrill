@@ -31,6 +31,9 @@ This list was put together when the project was handed over in December 2026. Do
 | Q21 | Vocabulary header, "Vocab Mode" button, night mode | Near-white button with faint text (seen on HEAD, 2026-12-04) | Hard to read |
 | Q19 | `.claude/scripts/task-page-regression.py` (`TP-SET-09`) | Flaky on HEAD too: the selected word is sometimes cut short (`Define%20w`), probably by the drag selection (2026-12-04) | A false failure in the pre-check |
 | Q20 | `task.html` gaps at 375 px | A very long answer typed into a gap (about 360 px) makes the page scroll sideways; seen on HEAD too (2026-12-04) | Sideways scroll on phones |
+| Q22 | `task.html` (`setVideoSize`), non-numeric `?video-size=` (`abc`, `bigger`, `smaller`) | `players.videoWidth` becomes `NaN` and the player column is 137px; seen on HEAD (2026-12-10) | A mistyped link gives a tiny player |
+| Q23 | `task.html` full-width YouTube `?m=` at 1280×900 | The iframe is 1280px wide but starts at x=64, so the page scrolls sideways; seen on HEAD (2026-12-10) | Sideways scroll |
+| Q24 | `_content/pl/voa/voa110pl.txt` in the stubbed test browser | Stays on the loading spinner; seen on HEAD (2026-12-10) | Not checked in a real browser |
 
 ## Risks and fragile spots
 

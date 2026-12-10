@@ -242,7 +242,7 @@ Every control of the page is listed with the cases that cover it. Add a row when
 | Header | `#task-header`, `#task-title`, `#task-icons`, `#new-task`, `#open-task`, `#edit-task`, `#print-task`, `#download-task`, `#share-link`, `#tts-lines-btn` | HDR-01..12, TTS-01 |
 | Editor (infopage) | `#infopage`, `#infopage-content`, `#infopage-close`, `#infopage-save-yes`, `#infopage-save-no`, `#media-url-input2` | HDR-02..05, HDR-08, HDR-12, ADV-04, MENU-03 |
 | Drag and drop | `.dropzone` | DND-01..02 |
-| Player | `#left-column`, `#html-audio`/`#html-video`, YouTube iframe, `#player-title`, `.video-size` resizer | MEDIA-01..12, SET-13, STREAM-01..04, RESP-02 |
+| Player | `#left-column`, `#html-audio`/`#html-video`, YouTube iframe, `#player-title`, `#col-splitter` | MEDIA-01..12, SET-13, SET-16, SET-17, PERSIST-04, STREAM-01..04, RESP-02, RESP-03 |
 | Cues | `#transcriptText button.cue`, `a.cue[url]` | MEDIA-01..12, STREAM-01..04 |
 | Numbered playable lines | `.task-line` | VISUAL-04, MEDIA-01 |
 | Settings panel | `#settings-sign`, `#playerManualControls`, `#playerManualControlsTag`, `x-vars: show-settings` vs the learner's close | SET-01..02, SET-15, PERSIST-01 |
@@ -266,8 +266,8 @@ Every control of the page is listed with the cases that cover it. Add a row when
 | Practice tips | `#practiceTips`, its `clickChevron(this, 'X-P')` blocks, "player" (`tstore.ttsOverlay.init()`), "shadowing" (`tstore.ttsOverlay.shadowLines()`), `#setpbr2`, `#current-pbr2`, `#voice-ctrl-box-intask`, `#voice-select-intask`, `#voice-select-prompt-intask`, `#voice-test-intask`, "More settings" (`showTopSettings()`) | LOAD-10, TIPS-01..04 |
 | In-task audio bar | `#x-audio-box`, `closeXaudio()`, HOP / SPEED in the bar | STREAM-03 |
 | Start page extras | sample buttons (`elid('media-url').value=…`), "this guide" (`openTaskByUrl('/info/task-markup.txt')`), `#createTasks`, `getVideoFromURLInput` | START-04, START-06, START-09 |
-| Generated task controls | `cueButtonClick`, `ttsCueClick`, `checkDropDownList`, `copyTime` (📄 next to From/To), `markTime` (🕑), `setVideoSize('bigger')`, `setVideoSize('smaller')`, `setVideoSize('half')`, `toggleRecSwitch` (the recording switch), `hideSettings` (the tag on the open panel), `displayInfopage('help')`, `displayInfopage('contribute')`, `hideTopMenu('HELP')`, `#share-fragment`, `#setpbr-tts-overlay`, `#current-pbr-tts-overlay`, `#play-tts-settings` (only when the settings sit at the top), `#tts-play-btn`, `#tts-pause-btn`, `#tts-select`, `#vocab-mode-show` | MEDIA-01, WORD-03, CLOZE-05, ADV-03, ADV-07, SET-13, SET-08, SET-01, MENU-03, MENU-06, ADV-05, TTS-14, TTS-03, SET-04, VOCAB-02 |
-| Containers with no behaviour of their own | `#advanced-speed-box`, `#basic-controls`, `#bottom-bar`, `#current-pause`, `#current-pbr`, `#font-size-tickmarks`, `#footer-attribution`, `#infopage-save-box`, `#input-fsize`, `#lang-ctrl`, `#lang-voice-box`, `#loop-advanced`, `#loop-advanced-box`, `#loop-advanced-title`, `#loop-chevron`, `#manual-controls-box`, `#master-pbr-box`, `#max-cues-box`, `#media-url-input`, `#media-url-input-box`, `#media-url-label`, `#night-mode-switch-box`, `#page-header`, `#page-row`, `#pbr-box`, `#pbr-tickmarks`, `#player-box`, `#player-box-bgr`, `#player-box-loading`, `#player-with-settings`, `#rec-switch-box`, `#rep-num-box`, `#rightColumn`, `#set-fsize`, `#setpause`, `#setpbr2`, `#settings-box`, `#settings-spacer`, `#show-fsize`, `#show-fsize-set`, `#speed-set-box`, `#taskBox`, `#text-action-box`, `#thresholdForLooping`, `#top-settings`, `#topMenu`, `#transl-lang-box`, `#tts-click-switch-box`, `#tts-sentence-reader`, `#use-dic-switch-box`, `#video-resize`, `#vocab-tickmarks`, `#voice-ctrl-box`, `#voice-select-prompt`, `#yt-player`, `#yt-video` | covered through the controls inside them; RESP and VISUAL cases |
+| Generated task controls | `cueButtonClick`, `ttsCueClick`, `checkDropDownList`, `copyTime` (📄 next to From/To), `markTime` (🕑), `toggleRecSwitch` (the recording switch), `hideSettings` (the tag on the open panel), `displayInfopage('help')`, `displayInfopage('contribute')`, `hideTopMenu('HELP')`, `#share-fragment`, `#setpbr-tts-overlay`, `#current-pbr-tts-overlay`, `#play-tts-settings` (only when the settings sit at the top), `#tts-play-btn`, `#tts-pause-btn`, `#tts-select`, `#vocab-mode-show` | MEDIA-01, WORD-03, CLOZE-05, ADV-03, ADV-07, SET-08, SET-01, MENU-03, MENU-06, ADV-05, TTS-14, TTS-03, SET-04, VOCAB-02 |
+| Containers with no behaviour of their own | `#advanced-speed-box`, `#basic-controls`, `#bottom-bar`, `#current-pause`, `#current-pbr`, `#font-size-tickmarks`, `#footer-attribution`, `#infopage-save-box`, `#input-fsize`, `#lang-ctrl`, `#lang-voice-box`, `#loop-advanced`, `#loop-advanced-box`, `#loop-advanced-title`, `#loop-chevron`, `#manual-controls-box`, `#master-pbr-box`, `#max-cues-box`, `#media-url-input`, `#media-url-input-box`, `#media-url-label`, `#night-mode-switch-box`, `#page-header`, `#page-row`, `#pbr-box`, `#pbr-tickmarks`, `#player-box`, `#player-box-bgr`, `#player-box-loading`, `#player-with-settings`, `#rec-switch-box`, `#rep-num-box`, `#rightColumn`, `#set-fsize`, `#setpause`, `#setpbr2`, `#settings-box`, `#settings-spacer`, `#show-fsize`, `#show-fsize-set`, `#speed-set-box`, `#taskBox`, `#text-action-box`, `#thresholdForLooping`, `#top-settings`, `#topMenu`, `#transl-lang-box`, `#tts-click-switch-box`, `#tts-sentence-reader`, `#use-dic-switch-box`, `#vocab-tickmarks`, `#voice-ctrl-box`, `#voice-select-prompt`, `#yt-player`, `#yt-video` | covered through the controls inside them; RESP and VISUAL cases |
 | Not covered on purpose | `#wb-window`, `#wb-titlebar`, `#wb-close`, `#wb-name-btn`, `#wb-content` (a pad window: no code opens it); `#loop-chevron-old-tbd`, `#loop-chevron-old-tbd2` (old, unused) | — |
 
 ## 5. Cases
@@ -535,7 +535,7 @@ Expected: the message "Nothing to play!".
 
 ### TP-MEDIA-12 · YouTube cues [P0 · device]
 Without stubs and with the network, open `/task.html?t=//en/a2/eaw/eaw01.txt` (or a YouTube task from the start page sample "A video with a transcript").
-Click a cue. Expected: the YouTube player seeks to the cue start, plays the cue twice (the second time slower), shows "Playing 1 of 2", "Repeat what you heard" and "Playing 2 of 2", and stops at the cue end. Escape stops it. The video resizer (◂ ▸ on hover over the video) changes its width.
+Click a cue. Expected: the YouTube player seeks to the cue start, plays the cue twice (the second time slower), shows "Playing 1 of 2", "Repeat what you heard" and "Playing 2 of 2", and stops at the cue end. Escape stops it. Dragging the column divider changes the video width.
 Headless YouTube often refuses to play; then report NOT VERIFIED.
 
 ### ADV: advanced loop settings (FX-MAIN, settings open, Advanced expanded)
@@ -657,8 +657,9 @@ Expected: the top settings hold `#rec-switch`, `#setpbr`, `#speed-set`, `#langua
 ### TP-SET-12 · Font size [P1 · auto]
 In the top settings: the font size defaults to `16`. Setting 20 makes the task font `20pt`, stores `fontSize` = `20` and shows `20` in the label.
 
-### TP-SET-13 · Video resizer [P1 · auto]
-Expected: the width is 400 at first. "bigger" makes it 550 and stores `videoWidth` = `550`; "smaller" brings it back to 400. The row `#video-resize` under the video has three buttons, "Smaller", "Half" and "Larger", visible without hovering above 700px and not displayed at 700px or less or for audio. "Half" sets the width to half of `getMaxVideoWidth()`, capped so the height is at most 55% of the window, and is never greyed out.
+### TP-SET-13 · Column divider [P1 · auto]
+At 1280 px. Expected: the width is 400 at first, and there are no size buttons under the player. The divider `#col-splitter` sits between the two columns. Dragging it 200 px to the right makes the player 600 px wide, the divider stays under the pointer, and `splitWidth` = `600`. Dragging to the left edge stops at 240; dragging to the right edge stops where the task column is 360 px wide. A click without movement changes nothing. At 700 px or less, and on `plain.txt`, the divider is not displayed.
+By hand also: drag across a YouTube video (`eaw01`) and release over it; no text gets selected; on `?m=` the divider is at the right edge of the full-width video, and dragging it left brings back two columns; on a touch screen above 700 px a finger drags it. A video never gets taller than 85% of the window. After narrowing the window the task column keeps 360 px, and widening it again restores the dragged width.
 
 ### TP-SET-15 · `show-settings` does not open the panel [P1 · agent]
 Fresh profile. Use the snapshot series, whose `dir.info` has `x-vars: show-settings`: open `/task.html?t=/_content/en/a2/eaw/eaw01.txt` (skip the case if `_content/` is missing).
@@ -676,6 +677,20 @@ Expected:
 - "Dictionary audio on click": starts "Play dictionary audio for the clicked word (Englis…";
 - "Translate to": "Choose the target language for translation".
 
+### TP-SET-16 · Divider reset and priority [P1 · agent]
+On `main.txt` drag the player to about 600 px.
+Expected:
+- With `&video-size=300` the player is 300 px and `splitWidth` is unchanged.
+- On `/task.html?t=/tasklist/default.txt` (its x-vars set `video-size=-1`) there is no player column and no divider.
+- On a task whose x-vars set `video-size` (for example `/task.html?t=/tasklist/live-tv.txt`), the dragged width wins.
+- Double-clicking the divider removes `splitWidth` and returns to the task's own size (400 on `main.txt`), also after a reload.
+- At 1920 px the two columns fill the page, before and after a drag; dragging 50 px left from the default makes the player 50 px narrower (350).
+- On `?m=` (full-width video) the ⋮ menu button still opens the menu, with a mouse and on a touch screen, also after scrolling the page; the divider lies under the open menu.
+
+### TP-SET-17 · Divider from the keyboard [P1 · agent]
+On `main.txt`, Tab to the divider (it shows a focus ring).
+Expected: → makes the player 20 px wider, Shift+→ 100 px, ← narrows it; Home goes to 240 and End to the widest; Enter resets to 400. Each step except Enter stores `splitWidth`. The page does not scroll, and with the line reader open Shift+arrows on the divider do not move the reader. `aria-valuenow`, `aria-valuemin` and `aria-valuemax` follow the width.
+
 ### PERSIST: settings survive a reload
 
 ### TP-PERSIST-01 · Settings kept after reload [P1 · agent]
@@ -691,8 +706,8 @@ Then open `main.txt` (`:lang:en`). Expected: the language is `en` (the task lang
 ### TP-PERSIST-03 · Picked voice [P1 · agent]
 On `main.txt`, choose `Fake en-US` and reload. Expected: the voice is still `Fake en-US`, and `pickedVoices` = `{"en":"Fake en-US"}`.
 
-### TP-PERSIST-04 · Video width [P2 · agent]
-On `main.txt`, click "bigger" (550), then reload. Expected: `players.videoWidth` and `videoWidth` are back to 400 for this audio task (today's behaviour).
+### TP-PERSIST-04 · Player width [P2 · agent]
+On `main.txt`, drag the divider until the player is about 600 px wide, then reload. Expected: `players.videoWidth` is the dragged width, and `splitWidth` holds it.
 
 ### TP-PERSIST-05 · Text action [P2 · agent]
 Change the prompt and URL as in SET-09 and reload. Expected: both fields show the saved texts, and ✦ uses them.
@@ -989,6 +1004,9 @@ Expected:
 - At 1440×900: `#episode-nav-side` is directly under the video, inside the sticky player card, and stays visible while the transcript scrolls; `#episode-nav` is not displayed. No bar overlays the transcript.
 - At 375–390 px: `#episode-nav-side` is not displayed; `#episode-nav` sits after the task (after the practice tips), its links are at least 32 px high, and nothing overlays the transcript.
 - Night mode: the links use the night link colour and the card stays dark.
+- At 1280 px, drag the column divider (TP-SET-13) to the left edge, so the player column is 240 px: one row shows "‹ Previous", "1 / 34" above "All", and "Next ›", and nothing sticks out of the player card. The "All" link's accessible name is "All episodes".
+- Drag to about 400 px: the bar reads "Episode 1 of 34" and "All episodes" again. The full labels return at a column width of 320 px.
+- `#episode-nav` on a phone keeps the full labels.
 
 ### MENU: menus and footer
 
@@ -1066,7 +1084,7 @@ At 375 px on `main.txt`:
 On `plain.txt`, there is no player and no Settings tag.
 
 ### TP-RESP-03 · Desktop layout [P1 · agent]
-At 1280 px on `main.txt`: the player column is on the left (400 px wide) and the task on the right. The ⋮ button is top right. Settings sit under the player. The player column sits on a light green card (`#player-with-settings`: background `--color-g96-111`, 1px border `--color-g88-333`, 6 px radius) and the task text has a light tint with a 1px border, so the two areas are distinct. Episode navigation placement: EPI-05.
+At 1280 px on `main.txt`: the player column is on the left (400 px wide) and the task on the right, with the column divider between them: a short teal grip, level with the middle of the window, also after scrolling. The ⋮ button is top right. Settings sit under the player. The player column sits on a light green card (`#player-with-settings`: background `--color-g96-111`, 1px border `--color-g88-333`, 12 px radius) and the task text has a light tint with a 1px border, so the two areas are distinct. Episode navigation placement: EPI-05.
 
 ### TP-RESP-04 · Touch targets [P2 · agent]
 At 375 px, measure the header icons, the cue ▷ buttons, the gaps, Toggle gaps, and the reader buttons.

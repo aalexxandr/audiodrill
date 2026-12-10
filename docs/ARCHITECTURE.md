@@ -92,7 +92,7 @@ Shared parts call global functions that **each page must define**. This works be
 | `2981` | **`window.onload`, the entry point**: `loadSTT`, `loadCommonItems`, `analyzeURLParams`, `setNightMode`, `pausesAV.init` |
 | `3036-3150` | Settings panel |
 | `3151` | `handleKeyEvent` (hotkeys) |
-| `3233-3381` | Video sizing and resizer |
+| `3233-3381` | Video sizing and the column divider (`tstore.colSplit`, `setVideoSize`) |
 | `3395-3560` | Task media: `processTaskMedia`, `processTimeStamps`, `cueTagBtn` |
 | `3562-3660` | Episodes, history, `movePlayer`, `prepXAudio` |
 | `3661` | `analyzeXvars` (`<x-vars>` options) |
@@ -128,7 +128,7 @@ Shared parts call global functions that **each page must define**. This works be
 
 ## 6. localStorage keys
 
-`nightMode`, `TTSOnClick`, `useDictionaryAudio`, `showSettings`, `langCode`, `translLangCode`, `sectionTLang`, `videoWidth`, `speedFactors`, `masterPBR`, `fontSize`, `pickedVoices`, `textActionPrompt`, `textActionUrl`, `autoStartVideo`, `ttsSplitBy`. Keys are camelCase.
+`nightMode`, `TTSOnClick`, `useDictionaryAudio`, `showSettings`, `langCode`, `translLangCode`, `sectionTLang`, `videoWidth`, `splitWidth` (player width set with the column divider; absent until the learner moves it), `speedFactors`, `masterPBR`, `fontSize`, `pickedVoices`, `textActionPrompt`, `textActionUrl`, `autoStartVideo`, `ttsSplitBy`. Keys are camelCase.
 `showSettings` is `1` (the learner left the settings panel open), `0` (the learner closed it) or absent (never chosen). Only `1` opens the panel on load; `show-settings` in x-vars does not.
 Remember `index.html:34`: once any key exists, `/` redirects to the Tasks page.
 
