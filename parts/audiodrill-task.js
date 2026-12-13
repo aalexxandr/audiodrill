@@ -2691,19 +2691,19 @@ const offerTranslationHtml = (txt, style) => {
 
 const getVocabCtrl = () => {
   const hidden = gstore.vocabArr?.length ? '' : 'hidden';
-  return `<div id="vocab-settings-box" class="${hidden}">` + uiblox.vocabSettings() + '</div>'
+  return `<div id="vocab-settings-box" ${hidden}>` + uiblox.vocabSettings() + '</div>'
 }
 
 //gstore.vocabModes = ['highlight', 'hover meanings', 'show meanings', 'hover originals', 'hide originals', 'plain hover', 'off'];
 
 const showVocabMode = () => {
   const vocabEl = elid('vocab-settings-box');
-  if (gstore.vocabArr?.length && vocabEl) {
+  const show = gstore.vocabArr?.length && vocabEl;
+  if (show) {
     elid('vocab-mode').value = gstore.vocabMode;
     setElHTML('vocab-mode-show', gstore.vocab.modes[gstore.vocabMode]);
-    showEl(vocabEl);
   }
-  else hideEl(vocabEl);
+  vocabEl.hidden = !show;
 }
 
 const setVocabMode = (v = 0) => {
@@ -2787,6 +2787,9 @@ console.log(res.matches.map(entry => entry.translation + ` (${entry.quality})`))
     .map(entry => entry.translation)
 	[0]; // first value is usually the most accurate
 */
+  const firstEntry = res.matches[0];
+  if (Number(firstEntry.quality) >= 70) return firstEntry.translation;
+
   const best = res.matches
     .filter(entry => entry.translation && entry.quality != null)
     .reduce((best, entry) =>
@@ -3007,7 +3010,7 @@ function alignTokensWithPunct(strTokens, referenceTokens) {
 
   const res = out.join("").replace(/^\s/, "");
 
-  console.log("STT checked:", res);
+console.log("STT checked:", res);
   return [match, res];
 }
 
@@ -3075,7 +3078,7 @@ Use {{prompt}} as the placeholder for the prompt above.`}
     return `<div id="ai-${id}-div"
       class="padding-01em rounded font-monospace"
       style="margin-bottom: .5em; cursor: initial; border: 1px solid var(--color-ddd-555); background-color: #f7fff7"
-      contentEditable="true"></div>`;
+      contentEditable="true"></div>`
   },
 
   ctrlHtml() {
@@ -3089,7 +3092,7 @@ Use {{prompt}} as the placeholder for the prompt above.`}
         `).join('')}
       </div>
       ${vbreakDiv()}
-      </div></x-p>`;
+      </div></x-p>`
   },
 
   init() {
@@ -3107,7 +3110,7 @@ Use {{prompt}} as the placeholder for the prompt above.`}
       div.onblur = () => {
         this[id] = div.textContent;
         localStorage.setItem(storageKey, this[id]);
-      };
+      }
     });
   },
 
@@ -3115,7 +3118,7 @@ Use {{prompt}} as the placeholder for the prompt above.`}
     const prompt = this.prompt.replace('{{text}}', s);
     return this.url.replace('{{prompt}}', encodeURIComponent(prompt));
   }
-};
+}
 
 /*
 window.onunhandledrejection = event => {
@@ -3123,7 +3126,7 @@ window.onunhandledrejection = event => {
   console.warn("Unhandled rejection:", error);
   displayAlarmMessage(String(error));
   event.preventDefault(); // prevent the default browser error
-};
+}
 
 window.onerror = (message, source, lineno, colno, error) => { // it doesn't catch TypeErrors
   displayAlarmMessage(message + '<br>' + source + ':' + lineno + ':' + colno, 10000);
@@ -3133,14 +3136,14 @@ window.onerror = (message, source, lineno, colno, error) => { // it doesn't catc
   console.log("Column:", colno);
   console.log("Error object:", error);
   return true; // prevents default handling
-};
+}
 
 
 addEventListener("error", (event) => { // it doesn't catch TypeErrors
   displayAlarmMessage(event.message);
   console.warn('Error! ', event);
   return true;
-});
+})
 
 */
 
@@ -3155,8 +3158,7 @@ depending on the text purpose/target window ->
 *parseTaskText* sanitizes, calls processTaskMedia, 
 replaces tags, calls parseTextFile, makeTestForm, parseXTag
 
-*processTaskMedia* may use textContent/innerText to process 
-time codes more reliably.
+*processTaskMedia* may use textContent/innerText to process time codes more reliably.
 
   ***  Future plans  ***
 

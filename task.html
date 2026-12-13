@@ -3151,10 +3151,14 @@ const showTopSettings = async (par = '') => {
 	else hideElid(id);
   });
 
+/*
   if (par === 'vocab-settings-box' 
     || (!par.length && gstore.vocabArr?.length)) showElid('vocab-settings-box');
   else hideElid('vocab-settings-box');
-  
+*/
+  elid('vocab-settings-box').hidden = (par !== 'vocab-settings-box' 
+    && (par.length || !gstore.vocabArr?.length));
+
   await sleep(800);
   tstore.topControlsMayBeHidden = true;
 
