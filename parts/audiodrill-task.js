@@ -3059,66 +3059,63 @@ const wrCallback = (cmd, data) => {
 }
 
 gstore.textAction = {
+  label: 'Ask AI',
   prompt: 'Briefly explain "{{text}}", write popular collocations and 4 sentence examples. If needed, add transcription and translation.',
   url: 'https://chatgpt.com/?q={{prompt}}',
-  
+
+  fields: [
+    {id: 'label', label: 'Button label', tip: 'Customize button label'},
+    {id: 'prompt', label: 'Prompt', tip: `Customize what happens to the text. 
+Use {{text}} as the placeholder.`},
+    {id: 'url', label: 'URL', tip: `Customize URL for the action. 
+Use {{prompt}} as the placeholder for the prompt above.`}
+  ],
+
   inputDiv(id) {
-    return `<div id="${id}" 
-class="padding-01em rounded font-monospace" 
-style="margin-bottom: .5em; cursor: initial; border: 1px solid var(--color-ddd-555); background-color: #f7fff7"
-contentEditable="true">
-</div>`
+    return `<div id="ai-${id}-div"
+      class="padding-01em rounded font-monospace"
+      style="margin-bottom: .5em; cursor: initial; border: 1px solid var(--color-ddd-555); background-color: #f7fff7"
+      contentEditable="true"></div>`;
   },
 
-  ctrlHtml() { 
-    return `<span title="Customize the prompt and URL for text actions, e.g., for AI" 
-style="cursor: default">&#x2726; Text action
-</span> <x-p>
-<div class="padding-03em" style="cursor: default">
-
-<span class="font-85pc" title="Customize what happens to the text. 
-Use {{text}} as the placeholder.">Prompt
-</span>
-
-${this.inputDiv('ai-prompt-div')}
-
-<span class="font-85pc" title="Customize the action URL. 
-Use {{prompt}} as the placeholder for the prompt above.">URL
-</span>
-
-${this.inputDiv('ai-url-div')}</div>
-
-${vbreakDiv()}
-</div>
-</x-p>`
+  ctrlHtml() {
+    return `<span title="Customize the prompt and URL for text actions, e.g., for AI"
+      style="cursor: default">&#x2726; Text action</span>
+      <x-p>
+      <div class="padding-03em" style="cursor: default">
+        ${this.fields.map(field => `
+          <span class="font-85pc" title="${field.tip}">${field.label}</span>
+          ${this.inputDiv(field.id)}
+        `).join('')}
+      </div>
+      ${vbreakDiv()}
+      </div></x-p>`;
   },
-
-  promptDiv() { return elid('ai-prompt-div') },
-  urlDiv() { return elid('ai-url-div') },
 
   init() {
     const html = parseXTag(this.ctrlHtml());
     loadElementWithText(html, 'text-action-box');
 
-    this.promptDiv().textContent = this.prompt = localStorage.getItem('textActionPrompt') || this.prompt;
-    this.urlDiv().textContent = this.url = localStorage.getItem('textActionUrl') || this.url;
+    this.fields.forEach(field => {
+      const id = field.id;
+      const div = elid(`ai-${id}-div`);
+      const storageKey = `textAction${id[0].toUpperCase()}${id.slice(1)}`;
 
-    this.promptDiv().onblur = () => {
-      this.prompt = this.promptDiv().textContent;
-      localStorage.setItem('textActionPrompt', this.prompt);
-    }
+      div.textContent = this[id] =
+        localStorage.getItem(storageKey) || this[id];
 
-    this.urlDiv().onblur = () => {
-      this.url = this.urlDiv().textContent;
-      localStorage.setItem('textActionUrl', this.url);
-    }
+      div.onblur = () => {
+        this[id] = div.textContent;
+        localStorage.setItem(storageKey, this[id]);
+      };
+    });
   },
 
   getUrl(s) {
     const prompt = this.prompt.replace('{{text}}', s);
     return this.url.replace('{{prompt}}', encodeURIComponent(prompt));
-  },
-}
+  }
+};
 
 /*
 window.onunhandledrejection = event => {
