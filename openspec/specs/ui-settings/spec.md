@@ -30,6 +30,10 @@ Pages SHALL work at mobile widths. At 700px and below, the Tasks page SHALL stac
 - **WHEN** the Tasks page is shown at 375px width
 - **THEN** the player is fixed at the top and the task text is below it, with no horizontal overflow
 
+#### Scenario: Smallest phone
+- **WHEN** the start page or an episode is shown at 320px width and scrolled to the end
+- **THEN** there is no horizontal overflow
+
 ### Requirement: Menus and footer
 
 Pages SHALL provide the top menu (opened by the ⋮ button) and the shared footer with Activities, Info and About links and a Google Translate widget. On the Tasks page the menu SHALL list the page actions ("Play lines", "Settings", "Help") first and the site sections after a divider; other pages keep their order.
@@ -118,19 +122,27 @@ On screens wider than 700px, when the player column is shown, the Tasks page SHA
 - **THEN** the divider sits at the right edge of the video, and dragging it left brings back two columns
 
 ### Requirement: Column size limits
-The player column MUST be at least 240px wide and the task column at least 360px wide. A video MUST NOT become taller than 85% of the window height. These limits SHALL apply to dragging, to the keyboard, to sizes set by a task or URL (except full width), and when the window is resized. If both minimums cannot fit, the player column SHALL take 240px.
+The player column MUST be at least 240px wide. The task column MUST be at least 360px wide beside the player; when the learner pushes the divider so far that it would be narrower, the task column SHALL move below the player instead (see "Text column wraps below the player"). A video MUST NOT become taller than 85% of the window height. These limits SHALL apply to dragging, to the keyboard, to sizes set by a task or URL (except full width), and when the window is resized. If both minimums cannot fit, the player column SHALL take 240px.
 
 #### Scenario: Drag past the left limit
 - **WHEN** the learner drags the divider to the left edge of the window
 - **THEN** the player column stops at 240px
 
 #### Scenario: Drag past the right limit
-- **WHEN** the learner drags the divider to the right edge of a 1280×900 window
-- **THEN** the task column stops at 360px
+- **WHEN** the learner drags the divider to the right edge of a 1280×900 window on a video task
+- **THEN** the task column moves below the player (see "Text column wraps below the player"); on an audio task the task column stops at 360px
+
+#### Scenario: Drag a little past the right limit
+- **WHEN** the learner drags the divider less than 40px beyond the width where the task column is 360px
+- **THEN** the task column stays at 360px beside the player
 
 #### Scenario: Window gets smaller
 - **WHEN** the learner set a 900px player column and then narrows the window to 1000px
 - **THEN** the player column shrinks so the task column keeps 360px, and it returns to 900px when the window is wide again
+
+#### Scenario: Window is short
+- **WHEN** the window is so short that 85% of its height limits the video before the task column reaches 360px
+- **THEN** the player stops at that height limit and the task column stays beside it
 
 ### Requirement: Column width is remembered
 The Tasks page SHALL remember the width the learner set with the divider and apply it, within the limits, to later tasks and visits. A `video-size` URL parameter SHALL take priority over it, and it SHALL take priority over the task's own `video-size`. A value that hides the player column SHALL still hide it. Double-clicking the divider SHALL forget the width and return to the task's own size.
@@ -153,3 +165,71 @@ The divider SHALL be reachable with Tab and announced as a separator with its cu
 #### Scenario: Arrow key
 - **WHEN** the divider has focus and the learner presses Right
 - **THEN** the player column becomes 20px wider and the width is remembered
+
+### Requirement: Video leaves room for the task in landscape
+At 700px wide or less and 500px high or less, the fixed video on the Tasks page MUST NOT be taller than 40% of the window height.
+
+#### Scenario: Landscape phone
+- **WHEN** an episode with a video is shown at 667×375
+- **THEN** the video is at most 150px high and task lines are visible below it
+
+#### Scenario: Portrait phone
+- **WHEN** the same episode is shown at 375×667
+- **THEN** the video has the same size as before
+
+### Requirement: Long content stays within the screen
+On the Tasks page, long links and words in a task, a long answer typed into a gap, and the line reader MUST NOT make the page wider than the screen.
+
+#### Scenario: Long link
+- **WHEN** the shadowing task is shown at 375px
+- **THEN** its long links wrap and the page does not scroll sideways
+
+#### Scenario: Long answer
+- **WHEN** the learner types a 50-character answer into a gap at 375px
+- **THEN** the gap is no wider than the text column and the page does not scroll sideways
+
+#### Scenario: Line reader
+- **WHEN** the line reader is open at 375px
+- **THEN** its close button is on screen and the page does not scroll sideways
+
+### Requirement: Settings are easy to tap
+On screens of 700px and less, the lists in the Tasks page settings SHALL use text of at least 16px, and the voice test button, the section chevrons and the "Advanced settings" title SHALL each accept taps over at least 32×32px without looking larger.
+
+#### Scenario: Pick a voice on a phone
+- **WHEN** the learner taps the voice list at 375px
+- **THEN** the list opens and its text is at least 16px, so the browser has no reason to zoom
+
+#### Scenario: Voice test
+- **WHEN** the learner taps 12px away from the centre of the voice test button
+- **THEN** the voice test starts
+
+### Requirement: Text column wraps below the player
+On screens wider than 700px with a video, when the learner drags the divider at least 40px beyond the widest two-column position (the task column would be narrower than 360px), the Tasks page SHALL switch to the full-width player layout and show the task column below the player. Dragging the divider back to the left, or pressing Left on it, SHALL bring back two columns at the widest two-column width, or at the width the pointer asks for. Pressing Right on the divider at the widest two-column width SHALL also switch to the full-width layout. The state SHALL be remembered like any other width and re-fitted when the window changes. A task whose player cannot be full width (audio only) SHALL keep stopping at the limit.
+
+#### Scenario: Drag the divider far right
+- **WHEN** the learner drags the divider on a video task more than 40px beyond the widest two-column position and releases it
+- **THEN** the video takes the full page width, the task text is below it on the normal page background, and the divider is a small handle at the right edge of the video
+
+#### Scenario: Drag back
+- **WHEN** the learner then drags the divider left
+- **THEN** two columns return and the player follows the pointer
+
+#### Scenario: Within the dead zone
+- **WHEN** the learner drags the divider 20px beyond the widest two-column position and releases it
+- **THEN** the two columns stay, with the task column at 360px
+
+#### Scenario: Keyboard
+- **WHEN** the divider has focus at the widest two-column width and the learner presses Right
+- **THEN** the layout switches to the full-width video with the text below, and pressing Left returns to two columns
+
+#### Scenario: Reload
+- **WHEN** the learner leaves the page in the wrapped state and opens the task again at the same window size
+- **THEN** the video is full width with the text below
+
+#### Scenario: Reset
+- **WHEN** the learner double-clicks the divider in the wrapped state
+- **THEN** the player column returns to the task's own size beside the text
+
+#### Scenario: Audio task
+- **WHEN** the learner drags the divider far right on an audio task
+- **THEN** the task column stops at 360px and does not wrap
