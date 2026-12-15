@@ -19,21 +19,22 @@ This list was put together when the project was handed over in December 2026. Do
 | Q6 | `task.html:5276` (`tstore.transl` → `prepTlangCtrl`) | The line reader's 文A button throws "Cannot read properties of null (reading 'appendChild')" and shows nothing | Sentence translation in the reader doesn't work. `TP-TRANS-07` |
 | Q7 | `parts/audiodrill-task.js:1181` (`createTip`) with `tasklist/default.txt` | On the start page, the arrow tips "🗋 icon", "link icon" and "Aa icon" add their arrow inside the header, which is hidden there | The arrows are invisible. `TP-START-08` |
 | Q8 | `task.html` `handleKeyEvent` (`elid('tts-sentence-reader') && e.shiftKey`) | Shift+← / Shift+→ speak lines even when the line reader is closed or was never opened | Unexpected speech, for example while selecting text with Shift+arrows. `TP-KEY-05` |
-| Q9 | `task.html` line reader at 375 px | The open reader makes the page 3 px wider than the screen (`scrollWidth` 378) | Slight sideways scroll on phones. `TP-RESP-01` |
 | Q10 | `task.html` chunk tooltip, translate tip (practice tips and dropdowns were restyled on 2026-12-04) | These stay light in night mode | Bright panels in night mode. `TP-THEME-04` |
 | Q11 | `tasklist/live-radio.txt` | The two ABC station hosts did not resolve (`ERR_NAME_NOT_RESOLVED`) from the test machine on 2026-12-03 | The first stations in the list may not play. `TP-STREAM-03` |
 | Q12 | `parts/audiodrill-task.js` (`googleTranslateElementInit`) | Intermittent `ReferenceError: google is not defined` | Console error; seen on HEAD too (2026-12-04) |
 | Q13 | `words/index.html` shadow reading of a series episode (e.g. `eaw02`) | Raw `{txt1}`, `{txt2}` and `{x-view-gaps}` are shown in the text | The learner sees placeholders |
-| Q14 | `tasklist/shadowing.txt` at 375 px | The page is wider than the screen (`scrollWidth` about 650) | Sideways scroll on phones |
 | Q15 | `tasklist/shadowing.txt`, `showTip` in `parts/audiodrill-task.js` | On a phone the arrow of a `<tip ref>` is above the visible screen; targets of a task without media have zero size | The learner doesn't see what the tip points at |
 | Q16 | `task.html` (`setVideoSize`), `eaw01` with `video-size=off` | The video column stays visible | The switch has no effect on this task |
 | Q17 | `tasklist/shadowing.txt`, tips with `cmd='SHOW_ADV_CTRL'` | The Advanced chevron flips but `#loop-advanced` stays hidden | The tip points at a control that isn't shown |
 | Q21 | Vocabulary header, "Vocab Mode" button, night mode | Near-white button with faint text (seen on HEAD, 2026-12-04) | Hard to read |
 | Q19 | `.claude/scripts/task-page-regression.py` (`TP-SET-09`) | Flaky on HEAD too: the selected word is sometimes cut short (`Define%20w`), probably by the drag selection (2026-12-04) | A false failure in the pre-check |
-| Q20 | `task.html` gaps at 375 px | A very long answer typed into a gap (about 360 px) makes the page scroll sideways; seen on HEAD too (2026-12-04) | Sideways scroll on phones |
 | Q22 | `task.html` (`setVideoSize`), non-numeric `?video-size=` (`abc`, `bigger`, `smaller`) | `players.videoWidth` becomes `NaN` and the player column is 137px; seen on HEAD (2026-12-10) | A mistyped link gives a tiny player |
-| Q23 | `task.html` full-width YouTube `?m=` at 1280×900 | The iframe is 1280px wide but starts at x=64, so the page scrolls sideways; seen on HEAD (2026-12-10) | Sideways scroll |
 | Q24 | `_content/pl/voa/voa110pl.txt` in the stubbed test browser | Stays on the loading spinner; seen on HEAD (2026-12-10) | Not checked in a real browser |
+| Q25 | `_content/en/pronun/e-a-u.txt` on a phone | Dropdowns with very long options are about 1000px wide, so the task box scrolls sideways (on HEAD before 2026-12-10 the whole page did) | Hard to read the options |
+| Q26 | `info/task-markup.txt` opened as a task, 375px, collapsed blocks expanded | A 480px iframe makes the task box scroll sideways | Sideways scroll |
+| Q28 | `task.html` (`tstore.colSplit.apply`), full-width video | `aria-valuenow` and `aria-valuemax` of the divider read the two-column maximum (904 at 1280px), not the full width; seen on HEAD (2026-12-15) | A screen reader announces a smaller width |
+| Q29 | `task.html` full-width video on a touch screen at 1024px | The page is 8px wider than the screen (`scrollWidth` 1032); seen on HEAD (2026-12-15). Probably the 32px touch area (`#col-splitter::before`) that reaches past the right edge | A slight sideways scroll on tablets |
+| Q30 | `docs/TASK_PAGE_TESTS.md` TP-RESP-03 | The case says the player card is light green and the column 400px; on HEAD and now the card is white and the column is 414px with its frame (2026-12-15) | Wording of the case, not a page bug |
 
 ## Risks and fragile spots
 

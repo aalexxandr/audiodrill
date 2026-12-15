@@ -1960,8 +1960,9 @@ def tp_set_13(t):
   eq(t.js('() => players.videoWidth'), 600, 'dragged 200 px right'); eq(t.ls('splitWidth'), '600', 'stored')
   drag(to_x=1)
   eq(t.js('() => players.videoWidth'), 240, 'narrowest player')
-  drag(to_x=t.js('() => innerWidth - 2'))
+  drag(to_x=t.js('() => innerWidth - 2'))  # main.txt is audio: it stops at the limit and does not wrap
   eq(t.js("() => elid('rightColumn').offsetWidth"), 360, 'narrowest task column')
+  ok(not t.js("() => elid('page-row').classList.contains('video-full')"), 'audio does not wrap')
   width = t.js('() => players.videoWidth')
   drag(by=0)
   eq(t.js('() => players.videoWidth'), width, 'a click changes nothing')

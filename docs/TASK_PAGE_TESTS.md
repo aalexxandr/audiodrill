@@ -242,7 +242,7 @@ Every control of the page is listed with the cases that cover it. Add a row when
 | Header | `#task-header`, `#task-title`, `#task-icons`, `#new-task`, `#open-task`, `#edit-task`, `#print-task`, `#download-task`, `#share-link`, `#tts-lines-btn` | HDR-01..12, TTS-01 |
 | Editor (infopage) | `#infopage`, `#infopage-content`, `#infopage-close`, `#infopage-save-yes`, `#infopage-save-no`, `#media-url-input2` | HDR-02..05, HDR-08, HDR-12, ADV-04, MENU-03 |
 | Drag and drop | `.dropzone` | DND-01..02 |
-| Player | `#left-column`, `#html-audio`/`#html-video`, YouTube iframe, `#player-title`, `#col-splitter` | MEDIA-01..12, SET-13, SET-16, SET-17, PERSIST-04, STREAM-01..04, RESP-02, RESP-03 |
+| Player | `#left-column`, `#html-audio`/`#html-video`, YouTube iframe, `#player-title`, `#col-splitter` | MEDIA-01..12, SET-13, SET-16, SET-17, SET-18, SET-19, PERSIST-04, STREAM-01..04, RESP-02, RESP-03 |
 | Cues | `#transcriptText button.cue`, `a.cue[url]` | MEDIA-01..12, STREAM-01..04 |
 | Numbered playable lines | `.task-line` | VISUAL-04, MEDIA-01 |
 | Settings panel | `#settings-sign`, `#playerManualControls`, `#playerManualControlsTag`, `x-vars: show-settings` vs the learner's close | SET-01..02, SET-15, PERSIST-01 |
@@ -262,7 +262,7 @@ Every control of the page is listed with the cases that cover it. Add a row when
 | Theme | `#night-mode-switch`, `[data-themeable]` | THEME-01..04 |
 | Message overlay | `.overlay` (`displayMessage`, `displayAlarmMessage`) | many cases; MEDIA-02, HDR-09 |
 | Hotkeys | Escape, Shift+F11, Ctrl+`,`, Ctrl+`.`, Shift+←/→, left Ctrl (hold), right Ctrl/⌘, Ctrl/⌘+Shift+E, Enter in `#vocab-meaning-input` | KEY-01..08 |
-| Layout | 1280 two columns, 375 stacked, no horizontal scroll | RESP-01..05, VISUAL-01..03 |
+| Layout | 1280 two columns, 375 stacked, no horizontal scroll | RESP-01..07, VISUAL-01..03 |
 | Practice tips | `#practiceTips`, its `clickChevron(this, 'X-P')` blocks, "player" (`tstore.ttsOverlay.init()`), "shadowing" (`tstore.ttsOverlay.shadowLines()`), `#setpbr2`, `#current-pbr2`, `#voice-ctrl-box-intask`, `#voice-select-intask`, `#voice-select-prompt-intask`, `#voice-test-intask`, "More settings" (`showTopSettings()`) | LOAD-10, TIPS-01..04 |
 | In-task audio bar | `#x-audio-box`, `closeXaudio()`, HOP / SPEED in the bar | STREAM-03 |
 | Start page extras | sample buttons (`elid('media-url').value=…`), "this guide" (`openTaskByUrl('/info/task-markup.txt')`), `#createTasks`, `getVideoFromURLInput` | START-04, START-06, START-09 |
@@ -658,7 +658,7 @@ Expected: the top settings hold `#rec-switch`, `#setpbr`, `#speed-set`, `#langua
 In the top settings: the font size defaults to `16`. Setting 20 makes the task font `20pt`, stores `fontSize` = `20` and shows `20` in the label.
 
 ### TP-SET-13 · Column divider [P1 · auto]
-At 1280 px. Expected: the width is 400 at first, and there are no size buttons under the player. The divider `#col-splitter` sits between the two columns. Dragging it 200 px to the right makes the player 600 px wide, the divider stays under the pointer, and `splitWidth` = `600`. Dragging to the left edge stops at 240; dragging to the right edge stops where the task column is 360 px wide. A click without movement changes nothing. At 700 px or less, and on `plain.txt`, the divider is not displayed.
+At 1280 px. Expected: the width is 400 at first, and there are no size buttons under the player. The divider `#col-splitter` sits between the two columns. Dragging it 200 px to the right makes the player 600 px wide, the divider stays under the pointer, and `splitWidth` = `600`. Dragging to the left edge stops at 240; on an audio task (`main.txt`) dragging to the right edge stops where the task column is 360 px wide, and on a video task a drag 40 px or more past that point wraps the text below the player (TP-SET-19). A click without movement changes nothing. The one-time hint (TP-SET-18) moves only the grip, never the divider box or the widths. At 700 px or less, and on `plain.txt`, the divider is not displayed.
 By hand also: drag across a YouTube video (`eaw01`) and release over it; no text gets selected; on `?m=` the divider is at the right edge of the full-width video, and dragging it left brings back two columns; on a touch screen above 700 px a finger drags it. A video never gets taller than 85% of the window. After narrowing the window the task column keeps 360 px, and widening it again restores the dragged width.
 
 ### TP-SET-15 · `show-settings` does not open the panel [P1 · agent]
@@ -689,7 +689,25 @@ Expected:
 
 ### TP-SET-17 · Divider from the keyboard [P1 · agent]
 On `main.txt`, Tab to the divider (it shows a focus ring).
-Expected: → makes the player 20 px wider, Shift+→ 100 px, ← narrows it; Home goes to 240 and End to the widest; Enter resets to 400. Each step except Enter stores `splitWidth`. The page does not scroll, and with the line reader open Shift+arrows on the divider do not move the reader. `aria-valuenow`, `aria-valuemin` and `aria-valuemax` follow the width.
+Expected: → makes the player 20 px wider, Shift+→ 100 px, ← narrows it; Home goes to 240 and End to the widest; → at the widest width on a video task wraps the text below the player and ← returns to the widest two-column width (TP-SET-19); Enter resets to 400. Each step except Enter stores `splitWidth`. The page does not scroll, and with the line reader open Shift+arrows on the divider do not move the reader. `aria-valuenow`, `aria-valuemin` and `aria-valuemax` follow the width.
+
+### TP-SET-18 · Divider handle, line and hint [P2 · agent]
+On a clean profile at 1280 px, open a task with video (`live-tv.txt`).
+Expected:
+- The handle nudges sideways twice (a Web Animations animation on `.col-grip`, about 700 ms), then rests; `splitHintSeen` = `1`. The divider's bounding box and both column widths do not change.
+- A reload, or another task, does not nudge. On a clean profile, after one drag, a key step or a reset, there is no nudge. With `reduced_motion='reduce'` there is no nudge and no `splitHintSeen`. At 700 px or less, and on `plain.txt`, there is no nudge and no key.
+- At rest no line shows along the gap. On hover (fine pointer), keyboard focus and while dragging, the pill turns teal and a 1 px line shows along the full gap height, above and below the pill but not inside it (the pill is filled with the page color). With reduced motion these switch without a fade.
+- In the full-width layout (TP-SET-19) the handle is hidden at rest, so the hint does not play there and `splitHintSeen` is not written.
+- Day and night: the handle is visible on both cards.
+
+### TP-SET-19 · Text column wraps below the player [P1 · agent]
+On a video task (`live-tv.txt`, or `eaw01` from the snapshot) at 1280 px.
+Expected:
+- Drag the divider 20 px past the widest two-column position: two columns, task column 360 px. 60 px past: the video is full width without a card, the text is below, the divider is at the right edge of the video (`#page-row.video-full`), and `splitWidth` is the full width. Drag back left: two columns, the player follows the pointer, without flicker.
+- With focus on the divider at the widest width, → wraps, ← returns to the widest two-column width; → while wrapped does nothing. The page does not scroll.
+- Reload in the wrapped state shows the full-width video again. Double-click, or Enter, returns to the task's own size beside the text. `&video-size=300` wins over the saved state.
+- The full-width layout looks like this: the video alone, fully inside the window (its left edge at x=0 and its right edge at the window width at 1280 px, `scrollWidth` equal to the window width, also with the YouTube iframe of `eaw01`), no black area behind or beside it (a video narrower than the window, as at 1920×1000 or 1280×500, has the page background at its sides); the settings bar and the text card are on the normal page background (day and night); the ⋮ button is white over the video and dark when the page is scrolled over the text. The divider is a 16×72 px box at the video's right edge, centered on the video: with a mouse the pill shows faintly while the pointer is over the video and fully on its own hover and on focus; pressing the right edge 100 px above or below it drags nothing; with a touch screen above 700 px it is always faintly visible. On a phone (375 px) the page looks as on HEAD.
+- On an audio task (`main.txt`) and in a window so short that the 85% height cap binds (1280×500) a far drag stops at the limit and does not wrap. `?m=` behaves as before. The text column does not wrap by itself when the window is narrowed.
 
 ### PERSIST: settings survive a reload
 
@@ -1070,9 +1088,9 @@ Same as VOCAB-03.
 
 ### RESP: layout and touch
 
-### TP-RESP-01 · No horizontal scroll at 375 px [P0 · agent]
-`mobile=True`. Open `/task.html`, `main.txt` and `plain.txt`; then, on `main.txt`, open the settings, Advanced, the top settings, the line reader, the selection tooltip and the editor in turn.
-Expected: `document.documentElement.scrollWidth` stays 375 in every state except with the line reader open, where it is 378. *Known quirk Q9.*
+### TP-RESP-01 · No horizontal scroll at 375 and 320 px [P0 · agent]
+`mobile=True`. Open `/task.html`, `main.txt` and `plain.txt`; then, on `main.txt`, open the settings, Advanced, the top settings, the line reader, the selection tooltip and the editor in turn. At 320 px, open `/task.html` and, if `_content/` exists, `/task.html?t=/_content/en/a2/eaw/eaw02.txt`, and scroll to the end.
+Expected: `document.documentElement.scrollWidth` equals the viewport width in every state. The line reader's × is on screen and closes it. At 320 px the episode bar after the task still reads "Episode 2 of 34" and "All episodes".
 
 ### TP-RESP-02 · Mobile layout [P1 · agent]
 At 375 px on `main.txt`:
@@ -1084,14 +1102,23 @@ At 375 px on `main.txt`:
 On `plain.txt`, there is no player and no Settings tag.
 
 ### TP-RESP-03 · Desktop layout [P1 · agent]
-At 1280 px on `main.txt`: the player column is on the left (400 px wide) and the task on the right, with the column divider between them: a short teal grip, level with the middle of the window, also after scrolling. The ⋮ button is top right. Settings sit under the player. The player column sits on a light green card (`#player-with-settings`: background `--color-g96-111`, 1px border `--color-g88-333`, 12 px radius) and the task text has a light tint with a 1px border, so the two areas are distinct. Episode navigation placement: EPI-05.
+At 1280 px on `main.txt`: the player column is on the left (400 px wide) and the task on the right, with the column divider between them: an 8×44 px outlined pill handle (no fill, muted border, three dots), level with the middle of the window, also after scrolling. The ⋮ button is top right. Settings sit under the player. The player column sits on a light green card (`#player-with-settings`: background `--color-g96-111`, 1px border `--color-g88-333`, 12 px radius) and the task text has a light tint with a 1px border, so the two areas are distinct. Episode navigation placement: EPI-05.
 
 ### TP-RESP-04 · Touch targets [P2 · agent]
 At 375 px, measure the header icons, the cue ▷ buttons, the gaps, Toggle gaps, and the reader buttons.
 Expected: they match the baseline sizes. Today the header icons are about 18×20 px (smaller than the 32 px target in `docs/DESIGN.md`; pre-existing). A change must not make any of them smaller.
+Then open the settings. Expected: the language, voice and "Translate to" lists use 16 px text (on desktop they keep 15.2 px). A tap 15 px above or below the centre of the voice test button, the "Advanced settings" title, its chevron and the "Text action" row still hits that control (also 15 px left or right of the voice test button and the chevron), and none of the lists or switches loses taps to them.
 
 ### TP-RESP-05 · Reduced motion [P2 · agent]
 With `reduced_motion='reduce'`, open the settings, the top settings, the tooltip and the reader. Expected: they open without animated transitions, and nothing flickers.
+
+### TP-RESP-06 · Landscape phone [P1 · agent]
+`mobile=True`, 667×375 and 568×320. Open `main.txt` and, if `_content/` exists, `/task.html?t=/_content/en/a2/eaw/eaw02.txt`.
+Expected: the fixed video is at most 40% of the window height (150 px and 128 px), "Settings" is right under it, and the task's heading is visible without scrolling. At 375×667 the video is full width and `45vw` high (about 169 px), as in portrait before.
+
+### TP-RESP-07 · Long content on a phone [P1 · agent]
+`mobile=True`, 375 px. Open `/task.html?t=/tasklist/shadowing.txt`; then, on a task with text gaps, type a 50-character answer into a gap.
+Expected: long links wrap, the gap is no wider than the text column (the answer scrolls inside it), and `scrollWidth` stays 375.
 
 ### HEALTH: errors
 
@@ -1152,5 +1179,4 @@ Today's behaviour that is probably a bug. The cases assert it as it is, so a fix
 | Q6 | The line reader's 文A button throws "Cannot read properties of null (reading 'appendChild')" and shows nothing. | TRANS-07 |
 | Q7 | On the start page, the arrow tips "🗋 icon", "link icon" and "Aa icon" point into the hidden header, so no arrow is visible. | START-08 |
 | Q8 | Shift+← / Shift+→ speak lines even when the line reader was never opened or is closed. | KEY-05 |
-| Q9 | At 375 px the open line reader makes the page 3 px wider than the screen. | RESP-01 |
 | Q10 | The practice-tips panels, the selection tooltip and the translate tip stay light in night mode. | THEME-04 |

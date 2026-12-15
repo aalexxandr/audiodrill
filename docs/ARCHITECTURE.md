@@ -128,7 +128,7 @@ Shared parts call global functions that **each page must define**. This works be
 
 ## 6. localStorage keys
 
-`nightMode`, `TTSOnClick`, `useDictionaryAudio`, `showSettings`, `langCode`, `translLangCode`, `sectionTLang`, `videoWidth`, `splitWidth` (player width set with the column divider; absent until the learner moves it), `speedFactors`, `masterPBR`, `fontSize`, `pickedVoices`, `textActionPrompt`, `textActionUrl`, `autoStartVideo`, `ttsSplitBy`. Keys are camelCase.
+`nightMode`, `TTSOnClick`, `useDictionaryAudio`, `showSettings`, `langCode`, `translLangCode`, `sectionTLang`, `videoWidth`, `splitWidth` (player width set with the column divider; absent until the learner moves it), `splitHintSeen` (set once the divider's hint nudge has played or the divider was used), `speedFactors`, `masterPBR`, `fontSize`, `pickedVoices`, `textActionPrompt`, `textActionUrl`, `autoStartVideo`, `ttsSplitBy`. Keys are camelCase.
 `showSettings` is `1` (the learner left the settings panel open), `0` (the learner closed it) or absent (never chosen). Only `1` opens the panel on load; `show-settings` in x-vars does not.
 Remember `index.html:34`: once any key exists, `/` redirects to the Tasks page.
 
