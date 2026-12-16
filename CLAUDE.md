@@ -154,19 +154,29 @@ A change to site files (HTML, JS, CSS, `tasklist/`, `game/`, `info/*.txt`, `_red
 
 1. Implement the change.
 2. Run the `style-reviewer` agent and fix its blocking findings.
-3. Run the **`qa-tester`** agent. Tell it what changed and what it should do (or name the OpenSpec change). It tests in a real browser and returns PASS, or FAIL with a bug list. For a Task page change it also runs the catalog pre-check and walks the affected areas (see "Task page changes" below).
-4. **FAIL:** fix every blocking bug, changing only what each bug needs. Then go back to step 3. qa-tester re-runs the whole test plan, not only the fixed bugs. Repeat until you get **PASS**.
+3. Run the **`qa-tester`** agent. Tell it what changed and what it should do (or name the OpenSpec change). It tests in a real browser and returns PASS, or FAIL with a bug list. Brief it narrowly (see "How much to test" below).
+4. **FAIL:** fix every blocking bug, changing only what each bug needs. Then go back to step 3. qa-tester re-checks the fixed bugs and what the fix can reach. Repeat until you get **PASS**.
 5. **PASS:** qa-tester records it with `.claude/hooks/qa-gate.sh mark`. Report the result to the user, including any *not verified* and *pre-existing* items. Add pre-existing bugs to `docs/KNOWN_ISSUES.md`, and don't fix them in this change.
 
 The **Stop hook (`.claude/hooks/qa-gate.sh check`) enforces this rule.** If an agent edited site files and the current state has no PASS, the turn cannot end. Never run `qa-gate.sh mark` yourself; only qa-tester does that. The only exit is to escalate: if a bug cannot be fixed without the user (it needs a decision, it is out of scope, or it still fails after 3 fix attempts), run `.claude/hooks/qa-gate.sh escalate "<reason>"` and explain the situation to the user. Check the gate with `.claude/hooks/qa-gate.sh status`.
 
+### How much to test
+
+QA costs tokens and time, so **qa-tester tests only what changed**. Name the level in the brief; `.claude/agents/qa-tester.md` defines them:
+- **look:** only CSS values, static copy or docs. One short scripted check.
+- **behaviour:** JS or markup of a feature. The changed behaviour and the named catalog cases.
+- **content:** the parser, task setup or loading, or a renamed or removed selector. Also the all-task comparison.
+- **full:** only when the user asks.
+
+Don't list whole catalog areas or "check everything" in the brief.
+
 ### Task rendering changes: test on every task
 
-If a change can affect how a task looks or behaves once it is loaded, then testing after the implementation must cover **every task in the local content snapshot** (`_content/`), not only a sample. This covers changes to:
+A **content** level change must be compared on **every task in the local content snapshot** (`_content/`), not only a sample. This covers changes to:
 - the markup parser: `parseTaskText`, `processTaskMedia` / `processTimeStamps`, `applyDirInfo`, `parseTextFile`, `makeTestForm`, `parseXTag`, `highlightText` and its helpers, `parseAccentTag`, `parseXswitch`
 - task setup: `taskTextHandler`, `analyzeXvars`, `afterTaskLoaded`, `gstore.taskParts` (`:section:`), `handlePairedLines`
 - loading: `loadElementFromURL`, `loadElementWithText`, `loadHtmlTaskByURL`, `getNewURL` / `adjustUrl`, `fetchDirInfo` / `getDirInfoKey`, episode navigation
-- CSS that task content uses: any existing selector or utility class in `parts/shared.css` or the `task.html` `<style>` block. Tasks use classes such as `font-80pc`, `border-lgray` and `rounded` in their own HTML, so renaming or removing one breaks content.
+- CSS that task content uses: a renamed or removed selector or utility class in `parts/shared.css` or the `task.html` `<style>` block. Tasks use classes such as `font-80pc`, `border-lgray` and `rounded` in their own HTML. Changing only values (colors, spacing) is the **look** level.
 
 How:
 1. Before you hand the change to qa-tester, make sure `_content/` exists. If it doesn't, run `python3 -I .claude/scripts/fetch-content.py`. The script retries network errors. If it still exits with a `WARNING` and code 2, the snapshot is incomplete: run it again.
@@ -174,24 +184,14 @@ How:
 3. Any difference you did not list, any new console error, and any task that stops loading counts as a regression, so the result is FAIL.
 4. The usual checks still apply on top: `info/task-markup.txt`, the affected pages, mobile and night mode.
 
-If you are unsure whether a change touches rendering, treat it as if it does.
+If you are unsure whether a change touches the parser or task loading, treat it as if it does.
 
-### Task page changes: pre-check and affected areas
+### Task page changes: the case catalog
 
-`docs/TASK_PAGE_TESTS.md` holds the test cases for every feature, control and hotkey of the Task page as it works today. **Every change that can affect the Task page ends with qa-tester running the scripted pre-check and walking the cases of the affected areas by hand.** The whole catalog is walked **only when the user asks for it** (it costs a lot of tokens), for example after a large redesign stage. The rule applies to changes to:
-- `task.html`;
-- a file it loads: `parts/audiodrill-task.js`, `parts/bottom-bar.js`, `parts/tts.js`, `parts/stt.js`, `parts/vocab.js`, `parts/word-ref.js`, `parts/silence-detector.js`, `parts/shared.css`;
-- `tasklist/default.txt`, `tasklist/live-radio.txt`, `tasklist/live-tv.txt`;
-- the catalog itself or `.claude/scripts/task-page-regression.py`.
-
-How:
-1. Tell qa-tester that this is a Task page change, and name the affected catalog areas (`LOAD`, `MEDIA`, `SET`, …). Include every area that shares markup, CSS or functions with the change; if unsure, include it. List the case IDs whose expected result the change alters on purpose, and update those cases in the catalog in the same change. A redesign that only moves or restyles controls alters no expected result; if the script then fails only because a control moved, update its selector map `SEL`.
-2. qa-tester follows the catalog's section 1:
-   - it runs the script on the working tree and on HEAD as a fast pre-check of the `auto` cases;
-   - it walks by hand **every case of the affected areas** (all types), with the script's session helper for fixtures and stubs;
-   - it walks by hand every failing `auto` case, wherever it is;
-   - it names the areas it walked and the areas it did not. For a full walk the user asked for, it walks every `agent`, `device` and `visual` case.
-3. Any case that behaves as expected on HEAD and differently after the change, and is not on your list, is a regression, so the result is FAIL. So is a new console error.
+`docs/TASK_PAGE_TESTS.md` holds the test cases for every feature, control and hotkey of the Task page. At the **behaviour** level and above:
+1. Name the case IDs the change can reach, and the IDs whose expected result it alters on purpose. Update those cases in the same change. If the script fails only because a control moved, update its selector map `SEL`.
+2. qa-tester runs the script only for the affected areas (`--only`) and walks by hand the named cases and the failing ones. The whole catalog is walked **only when the user asks**.
+3. A case that behaves as expected on HEAD and differently after the change, and is not on your list, is a regression. So is a new console error.
 4. A new control or feature gets its own cases and an Inventory row in the catalog in the same change.
 
 ## Skills and agents

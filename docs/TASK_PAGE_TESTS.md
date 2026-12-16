@@ -10,7 +10,7 @@ This is the regression contract for the Task page (`task.html` and everything it
 - `tasklist/default.txt`, `tasklist/live-radio.txt` or `tasklist/live-tv.txt`;
 - this file or `.claude/scripts/task-page-regression.py`.
 
-**How much:** every time, the scripted pre-check (section 1.2) plus a hand walk of every case in the **affected areas** (every area that shares markup, CSS or functions with the change; if unsure, include it) and of every failing `auto` case. The **whole catalog** is walked only when the user asks for it, for example after a large redesign stage. The trade-off: a break far from the change, in a case the script does not cover, can go unnoticed until the next full walk.
+**How much:** only what the change can reach (CLAUDE.md, "How much to test"). A change of looks only needs no catalog case. A change of behaviour needs the script for the affected areas (`--only`), the named cases and the failing `auto` cases. The **whole catalog** is walked only when the user asks for it, for example after a large redesign stage. The steps below describe the tools; they don't widen this scope. The trade-off: a break far from the change can go unnoticed until the next full walk.
 
 ## 1. How the tester runs the catalog
 
