@@ -491,7 +491,7 @@ Expected: dragging out (dragleave) hides the drop zone. Dropping a WAV loads it 
 
 ### TP-MEDIA-01 · Cue click plays the cue [P0 · auto]
 Click cue 2 ("Dogs like to…").
-Expected: playback starts at ≈2.0–2.6 s. From = `0:02` and To = `0:03`. The cue loses its ▷ (`play-triangle`), gets the teal fill (`cue-playing`) while it plays, its row is tinted (`task-line-playing`), and the play/stop button shows Stop. Only one cue has `cue-playing` at a time, and Escape removes it. Playback pauses at the cue end, at ≈3.0 s (±0.2).
+Expected: playback starts at ≈2.0–2.6 s. From = `0:02` and To = `0:03`. The cue loses its ▷ (`play-triangle`), gets the action color fill (`cue-playing`; teal by day, sage green at night) while it plays, its row is tinted (`task-line-playing`), and the play/stop button shows Stop. Only one cue has `cue-playing` at a time, and Escape removes it. Playback pauses at the cue end, at ≈3.0 s (±0.2).
 
 ### TP-MEDIA-02 · The default repeat loop [P0 · auto]
 `&pause=0.5`; click cue 2 and wait until it finishes.
@@ -696,7 +696,7 @@ On a clean profile at 1280 px, open a task with video (`live-tv.txt`).
 Expected:
 - The handle nudges sideways twice (a Web Animations animation on `.col-grip`, about 700 ms), then rests; `splitHintSeen` = `1`. The divider's bounding box and both column widths do not change.
 - A reload, or another task, does not nudge. On a clean profile, after one drag, a key step or a reset, there is no nudge. With `reduced_motion='reduce'` there is no nudge and no `splitHintSeen`. At 700 px or less, and on `plain.txt`, there is no nudge and no key.
-- At rest no line shows along the gap. On hover (fine pointer), keyboard focus and while dragging, the pill turns teal and a 1 px line shows along the full gap height, above and below the pill but not inside it (the pill is filled with the page color). With reduced motion these switch without a fade.
+- At rest no line shows along the gap. On hover (fine pointer), keyboard focus and while dragging, the pill turns to the action color (teal by day, sage green at night) and a 1 px line shows along the full gap height, above and below the pill but not inside it (the pill is filled with the page color). With reduced motion these switch without a fade.
 - In the full-width layout (TP-SET-19) the handle is hidden at rest, so the hint does not play there and `splitHintSeen` is not written.
 - Day and night: the handle is visible on both cards.
 
@@ -751,7 +751,7 @@ Same as URL-08.
 
 ### TP-THEME-04 · Night mode covers every surface [P1 · visual]
 In night mode, open in turn: the task (`main.txt`), the settings panel with Advanced, the top settings, the selection tooltip, the translate tip, the line reader with a shadow mode, the editor, the start page and the footer.
-Expected: every `[data-themeable]` surface is dark: `body`, `#screen-cover`, `#topMenuBtn`, `#top-controls`, `#settings-sign`, `#playerManualControls`, `#task-header`, `#taskBox`, `#transcriptText`, `#practiceTips`, `#episode-nav`, `#x-audio-box`, `#tts-overlay-controls`, `#infopage` and `#bottomMenu`. No other white panel and no unreadable text. Today the three practice-tips panels (`rgb(255, 250, 240)` with the day text color), the selection tooltip and the translate tip stay light (*known quirk Q10*). Compare with the baseline screenshots.
+Expected: every `[data-themeable]` surface is dark: `body`, `#screen-cover`, `#topMenuBtn`, `#top-controls`, `#settings-sign`, `#playerManualControls`, `#task-header`, `#taskBox`, `#transcriptText`, `#practiceTips`, `#episode-nav`, `#x-audio-box`, `#tts-overlay-controls`, `#infopage` and `#bottomMenu`. No other white panel and no unreadable text. The page and cards are black, the text olive-gold (`#aa9458`), headings and links sage green (`#8ea886`), and nothing is teal or shows the dim `#776633`, `#565` or `#444` text. Today the three practice-tips panels (`rgb(255, 250, 240)` with the day text color), the selection tooltip and the translate tip stay light (*known quirk Q10*). Compare with the baseline screenshots.
 
 ### WORD: clicking and selecting words (FX-MAIN)
 
@@ -890,7 +890,7 @@ Expected: "apple" and "pear" are shown as plain words, with no inputs. Toggle ga
 
 ### TP-CLOZE-10 · Gap and dropdown appearance [P2 · visual]
 On `main.txt`, day and night: look at the gaps and the dropdown before answering, answer one of each right and wrong, then move to them with Tab.
-Expected: unanswered fields have a teal fill and border with the normal text color (a hint such as `r__` too). A right answer turns the border and text green, a wrong one red, also on the dropdown. A field with keyboard focus has an outline in the action color. Nothing but the "view gaps" answers is light in night mode.
+Expected: unanswered fields have a tinted fill and border (teal by day, dark olive with a muted green border at night) with the normal text color (a hint such as `r__` too). A right answer turns the border and text green, a wrong one red, also on the dropdown. A field with keyboard focus has an outline in the action color. Nothing but the "view gaps" answers is light in night mode.
 
 ### TP-CLOZE-09 · Gap width and keyboard flow [P1 · agent]
 Type a long answer into gap 2, then press Tab.

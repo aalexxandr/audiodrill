@@ -35,6 +35,9 @@ This list was put together when the project was handed over in December 2026. Do
 | Q28 | `task.html` (`tstore.colSplit.apply`), full-width video | `aria-valuenow` and `aria-valuemax` of the divider read the two-column maximum (904 at 1280px), not the full width; seen on HEAD (2026-12-15) | A screen reader announces a smaller width |
 | Q29 | `task.html` full-width video on a touch screen at 1024px | The page is 8px wider than the screen (`scrollWidth` 1032); seen on HEAD (2026-12-15). Probably the 32px touch area (`#col-splitter::before`) that reaches past the right edge | A slight sideways scroll on tablets |
 | Q30 | `docs/TASK_PAGE_TESTS.md` TP-RESP-03 | The case says the player card is light green and the column 400px; on HEAD and now the card is white and the column is 414px with its frame (2026-12-15) | Wording of the case, not a page bug |
+| Q31 | Task page settings, `ℹ` info point | White on `#99aabb`, contrast 2.38:1; seen on HEAD (2026-12-16) | Hard to read |
+| Q32 | Task page, night mode, disabled "‹ Previous" episode link | `#444` on black, contrast 2.16:1 (2026-12-16) | Hard to see, though disabled controls are exempt from the contrast rule |
+| Q33 | Task page, translate button labels `文` and `A` | `#777` on white, contrast 4.48:1; seen on HEAD (2026-12-16) | Just under 4.5:1 |
 
 ## Risks and fragile spots
 

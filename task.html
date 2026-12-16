@@ -947,54 +947,61 @@ h1, h2, h3, h4, h5, h6 {
   }
 }
 
-/* Task page theme: teal, added 2026-12-04.
+/* Task page theme: teal by day, added 2026-12-04; warm olive on black at night, since 2026-12-16.
    shared.css is linked after this block, so these selectors need an id or "body" to win. */
 :root {
-  --color-f0fdfa-0d1117: #f0fdfa; /* page */
-  --color-fff-161b22: #fff; /* card */
-  --color-cfe8e4-2a323c: #cfe8e4; /* card border */
-  --color-134e4a-c9d1d9: #134e4a; /* text */
-  --color-115e59-e6edf3: #115e59; /* heading */
-  --color-4b6b68-9aa7b4: #4b6b68; /* muted text */
-  --color-0f766e-2dd4bf: #0f766e; /* action */
-  --color-fff-06231f: #fff; /* on action */
-  --color-e3f4f1-12332f: #e3f4f1; /* button and playing row */
-  --color-f0fdfa-0f2624: #f0fdfa; /* gap fill */
-  --color-5aaea4-2f7d73: #5aaea4; /* gap border */
+  --color-f0fdfa-000: #f0fdfa; /* page */
+  --color-fff-000: #fff; /* card, on action */
+  --color-cfe8e4-2e2a1b: #cfe8e4; /* card border */
+  --color-134e4a-aa9458: #134e4a; /* text */
+  --color-115e59-8ea886: #115e59; /* heading */
+  --color-4b6b68-8b8160: #4b6b68; /* muted text */
+  --color-0f766e-8ea886: #0f766e; /* action */
+  --color-e3f4f1-12170e: #e3f4f1; /* button and playing row */
+  --color-f0fdfa-0e110a: #f0fdfa; /* gap fill */
+  --color-5aaea4-62765a: #5aaea4; /* gap border */
   --color-047857-34d399: #047857; /* right answer */
   --color-b91c1c-f87171: #b91c1c; /* wrong answer */
 }
 :root.night-mode {
-  --color-f0fdfa-0d1117: #0d1117;
-  --color-fff-161b22: #161b22;
-  --color-cfe8e4-2a323c: #2a323c;
-  --color-134e4a-c9d1d9: #c9d1d9;
-  --color-115e59-e6edf3: #e6edf3;
-  --color-4b6b68-9aa7b4: #9aa7b4;
-  --color-0f766e-2dd4bf: #2dd4bf;
-  --color-fff-06231f: #06231f;
-  --color-e3f4f1-12332f: #12332f;
-  --color-f0fdfa-0f2624: #0f2624;
-  --color-5aaea4-2f7d73: #2f7d73;
+  --color-f0fdfa-000: #000;
+  --color-fff-000: #000;
+  --color-cfe8e4-2e2a1b: #2e2a1b;
+  --color-134e4a-aa9458: #aa9458;
+  --color-115e59-8ea886: #8ea886;
+  --color-4b6b68-8b8160: #8b8160;
+  --color-0f766e-8ea886: #8ea886;
+  --color-e3f4f1-12170e: #12170e;
+  --color-f0fdfa-0e110a: #0e110a;
+  --color-5aaea4-62765a: #62765a;
   --color-047857-34d399: #34d399;
   --color-b91c1c-f87171: #f87171;
 }
-body[data-themeable] {background-color: var(--color-f0fdfa-0d1117)}
-body #task-header {background-color: var(--color-f0fdfa-0d1117); border-bottom: 0; color: var(--color-4b6b68-9aa7b4)}
-:root.night-mode body #transcriptText a {color: var(--color-0f766e-2dd4bf)}
+/* shared.css night colors are too dim on black; "html" wins over its later :root.night-mode */
+html:root.night-mode {
+  --color-text: #aa9458;
+  --a-color: #8ea886;
+  --ah-color: #a9bfa0;
+}
+:root.night-mode body {color: var(--color-134e4a-aa9458)}
+:root.night-mode body :is(.gray, .gray2) {color: var(--color-4b6b68-8b8160) !important}
+:root.night-mode body #bottomMenu > div {color: var(--color-4b6b68-8b8160)} /* bottom-bar.js has a fixed gray */
+body[data-themeable] {background-color: var(--color-f0fdfa-000)}
+body #task-header {background-color: var(--color-f0fdfa-000); border-bottom: 0; color: var(--color-4b6b68-8b8160)}
+:root.night-mode body #transcriptText a {color: var(--color-0f766e-8ea886)}
 body #transcriptText, body #practiceTips {
-  background-color: var(--color-fff-161b22);
-  color: var(--color-134e4a-c9d1d9);
-  border: 1px solid var(--color-cfe8e4-2a323c);
+  background-color: var(--color-fff-000);
+  color: var(--color-134e4a-aa9458);
+  border: 1px solid var(--color-cfe8e4-2e2a1b);
   border-radius: 12px;
 }
 body #transcriptText {padding: 0.5em 0.8em}
-body #transcriptText :is(h1, h2, h3, h4) {color: var(--color-115e59-e6edf3)}
+body #transcriptText :is(h1, h2, h3, h4) {color: var(--color-115e59-8ea886)}
 
 @media screen and (min-width: 701px) {
   body #player-with-settings:not(.no-card) {
-    background-color: var(--color-fff-161b22);
-    border-color: var(--color-cfe8e4-2a323c);
+    background-color: var(--color-fff-000);
+    border-color: var(--color-cfe8e4-2e2a1b);
     border-radius: 12px;
   }
 }
@@ -1003,44 +1010,44 @@ body #settings-sign:not(.hidden) {
   align-items: center;
   gap: 0.4em;
   padding: 0.6em 0.8em;
-  background-color: var(--color-fff-161b22);
-  border: 1px solid var(--color-cfe8e4-2a323c);
+  background-color: var(--color-fff-000);
+  border: 1px solid var(--color-cfe8e4-2e2a1b);
   border-radius: 10px;
-  color: var(--color-4b6b68-9aa7b4);
+  color: var(--color-4b6b68-8b8160);
   font-weight: bold;
 }
 body #settings-sign .chevron {margin-left: auto}
 body #playerManualControls {
-  background-color: var(--color-fff-161b22);
-  border: 1px solid var(--color-cfe8e4-2a323c);
+  background-color: var(--color-fff-000);
+  border: 1px solid var(--color-cfe8e4-2e2a1b);
   border-radius: 10px;
 }
 body .epi-nav-bar {
   padding: 0.2em 0.4em;
-  border: 1px solid var(--color-cfe8e4-2a323c);
+  border: 1px solid var(--color-cfe8e4-2e2a1b);
   border-radius: 10px;
-  background-color: var(--color-fff-161b22);
+  background-color: var(--color-fff-000);
 }
-body a.epi-link {color: var(--color-0f766e-2dd4bf); font-weight: bold}
-body .epi-counter {color: var(--color-134e4a-c9d1d9)}
-body #transcriptText :is(h1, h2, h3, h4) a {color: var(--color-115e59-e6edf3)}
+body a.epi-link {color: var(--color-0f766e-8ea886); font-weight: bold}
+body .epi-counter {color: var(--color-134e4a-aa9458)}
+body #transcriptText :is(h1, h2, h3, h4) a {color: var(--color-115e59-8ea886)}
 
 /* shared.css paints .night-mode black with !important */
-body[data-themeable].night-mode, body #task-header.night-mode, body #taskBox.night-mode {background-color: var(--color-f0fdfa-0d1117) !important}
+body[data-themeable].night-mode, body #task-header.night-mode, body #taskBox.night-mode {background-color: var(--color-f0fdfa-000) !important}
 /* dim night labels were hard to read on the card */
 body #playerManualControls.night-mode, body #playerManualControls.night-mode :not(.info-point),
-body #practiceTips.night-mode > div > :not(div), body #practiceTips.night-mode > div > :not(div) * {color: var(--color-4b6b68-9aa7b4) !important}
-body #playerManualControlsTag.night-mode {background-color: var(--color-fff-161b22) !important}
+body #practiceTips.night-mode > div > :not(div), body #practiceTips.night-mode > div > :not(div) * {color: var(--color-4b6b68-8b8160) !important}
+body #playerManualControlsTag.night-mode {background-color: var(--color-fff-000) !important}
 body #transcriptText.night-mode, body #practiceTips.night-mode,
 body #settings-sign.night-mode, body #playerManualControls.night-mode {
-  background-color: var(--color-fff-161b22) !important;
-  border-color: var(--color-cfe8e4-2a323c) !important;
+  background-color: var(--color-fff-000) !important;
+  border-color: var(--color-cfe8e4-2e2a1b) !important;
 }
 
 body #transcriptText :is(.cloze, .dropdown):not(.view-cloze-answers):not(.view-cloze-answers-no-transition) {
-  background-color: var(--color-f0fdfa-0f2624);
-  color: var(--color-134e4a-c9d1d9);
-  border: 1px solid var(--color-5aaea4-2f7d73);
+  background-color: var(--color-f0fdfa-0e110a);
+  color: var(--color-134e4a-aa9458);
+  border: 1px solid var(--color-5aaea4-62765a);
   border-bottom-width: 2px;
   border-radius: 6px;
   box-shadow: none;
@@ -1053,16 +1060,16 @@ body #transcriptText :is(.cloze, .dropdown):not(.view-cloze-answers):not(.view-c
 }
 body #transcriptText .dropdown:focus, /* a mouse click does not count as focus-visible */
 body #transcriptText :is(.cloze, .dropdown):focus-visible {
-  outline: 2px solid var(--color-0f766e-2dd4bf);
+  outline: 2px solid var(--color-0f766e-8ea886);
   outline-offset: 1px;
 }
-body #transcriptText .cloze:not(.view-cloze-answers)::placeholder {color: var(--color-4b6b68-9aa7b4)}
+body #transcriptText .cloze:not(.view-cloze-answers)::placeholder {color: var(--color-4b6b68-8b8160)}
 body #transcriptText .dropdown-label {background-color: transparent}
 /* above the filled select (z-index 1); clicks still reach the select */
-body #transcriptText .dropdown-label::after {color: var(--color-4b6b68-9aa7b4); z-index: 2; pointer-events: none}
+body #transcriptText .dropdown-label::after {color: var(--color-4b6b68-8b8160); z-index: 2; pointer-events: none}
 body #transcriptText .dropdown option {
-  background-color: var(--color-fff-161b22);
-  color: var(--color-134e4a-c9d1d9);
+  background-color: var(--color-fff-000);
+  color: var(--color-134e4a-aa9458);
 }
 
 body #transcriptText :is(.cue-button, .tts-speak-task) {
@@ -1078,20 +1085,20 @@ body #transcriptText :is(.cue-button, .tts-speak-task) {
   line-height: 26px;
   border: 1px solid transparent;
   border-radius: 8px;
-  background-color: var(--color-e3f4f1-12332f);
+  background-color: var(--color-e3f4f1-12170e);
 }
-body #transcriptText :is(.cue-button, .tts-speak-task):not(.cue-playing) {color: var(--color-0f766e-2dd4bf) !important}
+body #transcriptText :is(.cue-button, .tts-speak-task):not(.cue-playing) {color: var(--color-0f766e-8ea886) !important}
 body #transcriptText .play-triangle:before {content: '\25B6\FE0E'}
-body #transcriptText .cue-active {border-color: var(--color-0f766e-2dd4bf)}
+body #transcriptText .cue-active {border-color: var(--color-0f766e-8ea886)}
 body #transcriptText .cue-playing {
-  background-color: var(--color-0f766e-2dd4bf) !important;
-  color: var(--color-fff-06231f) !important;
+  background-color: var(--color-0f766e-8ea886) !important;
+  color: var(--color-fff-000) !important;
   border-radius: 8px;
 }
 @media (hover: hover) and (pointer: fine) {
   body #transcriptText :is(.cue-button, .tts-speak-task):hover {filter: brightness(0.94)}
 }
-body #transcriptText :is(.cue-button, .tts-speak-task):focus-visible {outline: 2px solid var(--color-0f766e-2dd4bf); outline-offset: 1px}
+body #transcriptText :is(.cue-button, .tts-speak-task):focus-visible {outline: 2px solid var(--color-0f766e-8ea886); outline-offset: 1px}
 body #transcriptText :is(.cue-button, .tts-speak-task):active {transform: translateY(1px)}
 @media (prefers-reduced-motion: reduce) {
   body #transcriptText :is(.cue-button, .tts-speak-task):active {transform: none}
@@ -1114,13 +1121,13 @@ body #transcriptText :is(.cue-button, .tts-speak-task):active {transform: transl
   margin-inline-end: 6px;
   text-align: end;
   font-size: 13px;
-  color: var(--color-4b6b68-9aa7b4);
+  color: var(--color-4b6b68-8b8160);
 }
 .task-line .line-ctrl {display: inline-block; min-width: 36px}
 body #transcriptText .line-ctrl :is(.cue-button, .tts-speak-task) {margin: 0}
 body #transcriptText .task-line .cue-button.line-ctrl {width: 28px; margin-inline-end: 8px}
-.task-line-playing {background-color: var(--color-e3f4f1-12332f)}
-.task-line-playing :is(.line-num) {color: var(--color-134e4a-c9d1d9)}
+.task-line-playing {background-color: var(--color-e3f4f1-12170e)}
+.task-line-playing :is(.line-num) {color: var(--color-134e4a-aa9458)}
 @media screen and (max-width: 700px) {
   .task-line {padding-inline-start: 62px; text-indent: -62px}
   .task-line .line-num {width: 20px; margin-inline-end: 4px}
@@ -1169,13 +1176,13 @@ body .epi-steps > .epi-counter {grid-area: count; justify-self: center; font-wei
 body .epi-steps > .epi-link:last-child {grid-area: next; justify-self: end}
 body .epi-nav-bar > .epi-link {grid-area: all; justify-self: center; font-weight: normal; font-size: 85%}
 body .epi-steps > .epi-link {padding: 8px 12px; border-radius: 8px}
-body .epi-steps > a.epi-link {background-color: var(--color-e3f4f1-12332f)}
+body .epi-steps > a.epi-link {background-color: var(--color-e3f4f1-12170e)}
 
 /* Overlay messages such as "Playing 1 of 2" */
 body .overlay:not(.alarm-bgr), body .overlay.night-mode:not(.alarm-bgr) {
-  background-color: var(--color-fff-161b22) !important;
-  color: var(--color-115e59-e6edf3);
-  border: 2px solid var(--color-0f766e-2dd4bf) !important;
+  background-color: var(--color-fff-000) !important;
+  color: var(--color-115e59-8ea886);
+  border: 2px solid var(--color-0f766e-8ea886) !important;
   border-radius: 14px;
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
   font-weight: bold;
@@ -1192,11 +1199,11 @@ body #playerManualControls #playerManualControlsTag {
   align-items: center;
   gap: 8px;
   padding: 8px 40px 8px 12px;
-  border-bottom: 1px solid var(--color-cfe8e4-2a323c);
+  border-bottom: 1px solid var(--color-cfe8e4-2e2a1b);
   border-radius: 10px 10px 0 0;
   font-size: 14px;
   font-weight: bold;
-  color: var(--color-115e59-e6edf3);
+  color: var(--color-115e59-8ea886);
   background-color: transparent;
   cursor: pointer;
 }
@@ -1205,7 +1212,7 @@ body #playerManualControls > .close-x01 {display: none}
 body #playerManualControls #playerManualControlsTag {padding-right: 13px}
 body #playerManualControls #playerManualControlsTag > .chevron {margin-inline-start: auto}
 @media (hover: hover) and (pointer: fine) {
-  body #playerManualControls #playerManualControlsTag:hover {background-color: var(--color-e3f4f1-12332f) !important}
+  body #playerManualControls #playerManualControlsTag:hover {background-color: var(--color-e3f4f1-12170e) !important}
 }
 
 @media screen and (max-width: 700px) {
@@ -1230,7 +1237,7 @@ body #playerManualControls #playerManualControlsTag > .chevron {margin-inline-st
 small .fold-title small {font-size: inherit} /* a title moved inside its arrow's <small> */
 .fold-row + br + div {margin-top: 6px}
 @media (hover: hover) and (pointer: fine) {
-  .fold-row:hover {background-color: var(--color-e3f4f1-12332f)}
+  .fold-row:hover {background-color: var(--color-e3f4f1-12170e)}
 }
 @media (prefers-reduced-motion: reduce) {
   .fold-row {transition: none}
@@ -1243,22 +1250,22 @@ body #transcriptText, body #practiceTips {border-radius: 12px !important; box-sh
 /* Text entry fields and the start button; shared classes and inline colors need !important */
 body :is(#story, #media-url, #ai-prompt-div, #ai-url-div),
 body #transcriptText input[type='url'] {
-  color: var(--color-134e4a-c9d1d9) !important;
-  background-color: var(--color-fff-161b22) !important;
-  border: 1px solid var(--color-cfe8e4-2a323c) !important;
+  color: var(--color-134e4a-aa9458) !important;
+  background-color: var(--color-fff-000) !important;
+  border: 1px solid var(--color-cfe8e4-2e2a1b) !important;
   border-radius: 8px !important;
   padding: 6px 10px;
   box-sizing: border-box;
 }
 body :is(#story, #media-url, #ai-prompt-div, #ai-url-div):focus-visible,
 body #transcriptText input[type='url']:focus-visible {
-  outline: 2px solid var(--color-0f766e-2dd4bf);
+  outline: 2px solid var(--color-0f766e-8ea886);
   outline-offset: 1px;
 }
 body #transcriptText #go-btn {
-  color: var(--color-fff-06231f) !important;
-  background-color: var(--color-0f766e-2dd4bf) !important;
-  border-color: var(--color-0f766e-2dd4bf) !important;
+  color: var(--color-fff-000) !important;
+  background-color: var(--color-0f766e-8ea886) !important;
+  border-color: var(--color-0f766e-8ea886) !important;
   border-radius: 8px !important;
   font-weight: bold;
 }
@@ -1267,7 +1274,7 @@ body #transcriptText #go-btn {
 body .overlay > div:has(#recTimeIndicator) {display: flex; align-items: center; justify-content: center; gap: 6px}
 body .overlay #recTimeIndicator {position: static; flex: none}
 body .overlay .close-x {right: 12px}
-body #playerManualControls #manual-controls-box {margin-top: 0; padding: 0 12px 8px; color: var(--color-134e4a-c9d1d9)}
+body #playerManualControls #manual-controls-box {margin-top: 0; padding: 0 12px 8px; color: var(--color-134e4a-aa9458)}
 /* the same rows and controls in the settings sheet (#top-controls), which borrows them */
 body :is(#playerManualControls, #top-controls) #basic-controls > div,
 body :is(#playerManualControls, #top-controls) #lang-voice-box > * {
@@ -1284,37 +1291,37 @@ body :is(#playerManualControls, #top-controls) :is(#rec-switch-box, #master-pbr-
 }
 body :is(#playerManualControls, #top-controls) #master-pbr-box label {flex: 1}
 body :is(#playerManualControls, #top-controls) #voice-ctrl-box select {margin-inline-start: auto; min-width: 0}
-body :is(#playerManualControls, #top-controls) :is(#rec-switch-box, #lang-voice-box, #tts-click-switch-box) {border-top: 1px solid var(--color-cfe8e4-2a323c)}
+body :is(#playerManualControls, #top-controls) :is(#rec-switch-box, #lang-voice-box, #tts-click-switch-box) {border-top: 1px solid var(--color-cfe8e4-2e2a1b)}
 body :is(#playerManualControls, #top-controls) #rec-switch-box {border-top: 0}
-body :is(#playerManualControls, #top-controls) #master-pbr-box {border-top: 1px solid var(--color-cfe8e4-2a323c)}
+body :is(#playerManualControls, #top-controls) #master-pbr-box {border-top: 1px solid var(--color-cfe8e4-2e2a1b)}
 body #playerManualControls #text-action-box {min-height: 34px}
-body :is(#playerManualControls, #top-controls) hr {border: 0; border-top: 1px solid var(--color-cfe8e4-2a323c)}
+body :is(#playerManualControls, #top-controls) hr {border: 0; border-top: 1px solid var(--color-cfe8e4-2e2a1b)}
 
 /* controls in the page colors */
-body :is(#playerManualControls, #top-controls) input {accent-color: var(--color-0f766e-2dd4bf)}
+body :is(#playerManualControls, #top-controls) input {accent-color: var(--color-0f766e-8ea886)}
 body :is(#playerManualControls, #top-controls) :is(select, input[type='text'], input[type='number'], input[type='url']) {
   min-height: 28px;
-  color: var(--color-134e4a-c9d1d9);
-  background-color: var(--color-fff-161b22);
-  border: 1px solid var(--color-cfe8e4-2a323c);
+  color: var(--color-134e4a-aa9458);
+  background-color: var(--color-fff-000);
+  border: 1px solid var(--color-cfe8e4-2e2a1b);
   border-radius: 8px;
 }
-body :is(#playerManualControls, #top-controls) :is(select, input):focus-visible {outline: 2px solid var(--color-0f766e-2dd4bf); outline-offset: 1px}
+body :is(#playerManualControls, #top-controls) :is(select, input):focus-visible {outline: 2px solid var(--color-0f766e-8ea886); outline-offset: 1px}
 body :is(#playerManualControls, #top-controls) .switch-on,
-body :is(#playerManualControls, #top-controls) input:checked + .slider {background-color: var(--color-0f766e-2dd4bf) !important}
+body :is(#playerManualControls, #top-controls) input:checked + .slider {background-color: var(--color-0f766e-8ea886) !important}
 
 /* Advanced settings, with Looping and Pause as cards */
-body #playerManualControls #loop-advanced-title {font-weight: bold; color: var(--color-115e59-e6edf3)}
+body #playerManualControls #loop-advanced-title {font-weight: bold; color: var(--color-115e59-8ea886)}
 body #playerManualControls #loop-advanced:not(.hidden) {display: block}
 body #playerManualControls #loop-advanced > hr {display: none}
 body #playerManualControls #loop-advanced > div:has(h4) {
   margin-top: 8px;
   padding: 6px 10px 10px;
-  border: 1px solid var(--color-cfe8e4-2a323c);
+  border: 1px solid var(--color-cfe8e4-2e2a1b);
   border-radius: 10px;
   font-weight: normal;
 }
-body #playerManualControls h4 {margin: 4px 0; color: var(--color-115e59-e6edf3)}
+body #playerManualControls h4 {margin: 4px 0; color: var(--color-115e59-8ea886)}
 /* the inline invert() filter turns an inherited white background grey */
 body :is(#playerManualControls, #top-controls) .btn-inside {background: transparent}
 @media screen and (max-width: 700px) {
@@ -1324,17 +1331,17 @@ body :is(#playerManualControls, #top-controls) .btn-inside {background: transpar
 /* Settings sheet; the markup carries an inline background */
 body #top-controls {
   padding: 10px 14px;
-  color: var(--color-134e4a-c9d1d9);
-  background: var(--color-fff-161b22) !important;
+  color: var(--color-134e4a-aa9458);
+  background: var(--color-fff-000) !important;
   backdrop-filter: none !important;
-  border: 1px solid var(--color-cfe8e4-2a323c) !important;
+  border: 1px solid var(--color-cfe8e4-2e2a1b) !important;
   border-radius: 12px !important;
 }
-body #top-controls #top-controls-label {font-weight: bold; color: var(--color-115e59-e6edf3)}
-body #top-controls > .close-x01 {top: 6px; right: 8px; padding: 6px 8px; border-radius: 8px; cursor: pointer; color: var(--color-4b6b68-9aa7b4)}
-body #top-controls.night-mode, body #top-controls.night-mode :not(.info-point) {color: var(--color-134e4a-c9d1d9) !important}
+body #top-controls #top-controls-label {font-weight: bold; color: var(--color-115e59-8ea886)}
+body #top-controls > .close-x01 {top: 6px; right: 8px; padding: 6px 8px; border-radius: 8px; cursor: pointer; color: var(--color-4b6b68-8b8160)}
+body #top-controls.night-mode, body #top-controls.night-mode :not(.info-point) {color: var(--color-134e4a-aa9458) !important}
 @media (hover: hover) and (pointer: fine) {
-  body #top-controls > .close-x01:hover {background-color: var(--color-e3f4f1-12332f)}
+  body #top-controls > .close-x01:hover {background-color: var(--color-e3f4f1-12170e)}
 }
 /* short windows only: scrolling would clip the info tips elsewhere */
 @media screen and (max-height: 600px) {
@@ -1345,20 +1352,20 @@ body #top-controls.night-mode, body #top-controls.night-mode :not(.info-point) {
 body #topMenuBtn {
   background: transparent;
   backdrop-filter: none;
-  color: var(--color-4b6b68-9aa7b4);
+  color: var(--color-4b6b68-8b8160);
   opacity: 0.5;
   transition: opacity 120ms ease;
 }
 body #topMenuBtn.night-mode {background-color: transparent !important}
-body #topMenuBtn:focus-visible {opacity: 1; outline: 2px solid var(--color-0f766e-2dd4bf); outline-offset: -2px}
+body #topMenuBtn:focus-visible {opacity: 1; outline: 2px solid var(--color-0f766e-8ea886); outline-offset: -2px}
 @media (hover: hover) and (pointer: fine) {
-  body #topMenuBtn:hover {opacity: 1; background-color: var(--color-e3f4f1-12332f)}
-  body #topMenuBtn.night-mode:hover {background-color: var(--color-e3f4f1-12332f) !important}
+  body #topMenuBtn:hover {opacity: 1; background-color: var(--color-e3f4f1-12170e)}
+  body #topMenuBtn.night-mode:hover {background-color: var(--color-e3f4f1-12170e) !important}
 }
 @media screen and (max-width: 700px) {
   /* over the video: keep a light backing, and a 32px tap target around the small mark */
   body #topMenuBtn {background: rgba(255, 255, 255, 0.7); opacity: 0.65}
-  body #topMenuBtn.night-mode {background-color: rgba(22, 27, 34, 0.7) !important}
+  body #topMenuBtn.night-mode {background-color: rgba(0, 0, 0, 0.7) !important}
   /* grow left and down only: the screen edges clip the other two sides */
   body #topMenuBtn::before {content: ''; position: absolute; inset: 0 0 -12px -12px}
 }
@@ -1373,8 +1380,8 @@ body #topMenu {
   max-height: calc(100dvh - 10px);
   overflow-y: auto;
   overscroll-behavior: contain;
-  background-color: var(--color-fff-161b22);
-  border: 1px solid var(--color-cfe8e4-2a323c);
+  background-color: var(--color-fff-000);
+  border: 1px solid var(--color-cfe8e4-2e2a1b);
   border-radius: 12px;
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
 }
@@ -1384,13 +1391,13 @@ body #topMenu a {
   font-size: 16px;
   line-height: 20px;
   white-space: nowrap;
-  color: var(--color-134e4a-c9d1d9);
+  color: var(--color-134e4a-aa9458);
   background-color: transparent;
   border-bottom: 0 !important; /* inline on Help */
   border-radius: 8px;
 }
 body #topMenu a:first-of-type {margin-inline-end: 36px} /* room for the close button */
-body #topMenu a:focus-visible {background-color: var(--color-e3f4f1-12332f); outline: 2px solid var(--color-0f766e-2dd4bf); outline-offset: -2px}
+body #topMenu a:focus-visible {background-color: var(--color-e3f4f1-12170e); outline: 2px solid var(--color-0f766e-8ea886); outline-offset: -2px}
 body #topMenu .closebtn {
   position: absolute;
   top: 6px;
@@ -1405,13 +1412,13 @@ body #topMenu .closebtn {
   line-height: 1;
   border: 0;
   border-radius: 8px;
-  color: var(--color-4b6b68-9aa7b4);
+  color: var(--color-4b6b68-8b8160);
 }
 body #topMenu .closebtn:focus {background-color: transparent} /* the injected style paints it light */
-body #topMenu .closebtn:focus-visible {background-color: var(--color-e3f4f1-12332f); outline: 2px solid var(--color-0f766e-2dd4bf)}
-body #topMenu .menu-sep {margin: 4px 8px; border-top: 1px solid var(--color-cfe8e4-2a323c)}
+body #topMenu .closebtn:focus-visible {background-color: var(--color-e3f4f1-12170e); outline: 2px solid var(--color-0f766e-8ea886)}
+body #topMenu .menu-sep {margin: 4px 8px; border-top: 1px solid var(--color-cfe8e4-2e2a1b)}
 @media (hover: hover) and (pointer: fine) {
-  body #topMenu a:hover, body #topMenu .closebtn:hover {background-color: var(--color-e3f4f1-12332f)}
+  body #topMenu a:hover, body #topMenu .closebtn:hover {background-color: var(--color-e3f4f1-12170e)}
 }
 @media screen and (max-width: 700px) {
   body #topMenu a {padding-block: 9px}
@@ -1420,11 +1427,11 @@ body #topMenu .menu-sep {margin: 4px 8px; border-top: 1px solid var(--color-cfe8
 /* Practice tips under the text; the markup carries inline colors */
 body #practiceTips {padding: 0.7em 0.9em !important; margin-top: 8px !important}
 body #practiceTips > br, body #practiceTips > hr {display: none}
-body #practiceTips > div.no-tts {max-width: none !important; color: var(--color-115e59-e6edf3) !important; font-weight: bold; line-height: 2.2}
+body #practiceTips > div.no-tts {max-width: none !important; color: var(--color-115e59-8ea886) !important; font-weight: bold; line-height: 2.2}
 body #practiceTips div[data-themeable] {
-  background-color: var(--color-e3f4f1-12332f) !important;
-  color: var(--color-134e4a-c9d1d9);
-  border: 1px solid var(--color-cfe8e4-2a323c) !important;
+  background-color: var(--color-e3f4f1-12170e) !important;
+  color: var(--color-134e4a-aa9458);
+  border: 1px solid var(--color-cfe8e4-2e2a1b) !important;
   border-radius: 10px;
   box-shadow: none !important;
   font-weight: normal;
@@ -1486,7 +1493,7 @@ body #practiceTips div[data-themeable] {
   #page-row.video-full > #col-splitter .col-grip {opacity: .45} /* there is no hover on a touch screen */
 }
 #col-splitter .col-grip {
-  --grip-color: var(--color-5aaea4-2f7d73);
+  --grip-color: var(--color-5aaea4-62765a);
   position: sticky;
   top: calc(50vh - 22px);
   z-index: 1; /* over the line */
@@ -1501,7 +1508,7 @@ body #practiceTips div[data-themeable] {
     radial-gradient(circle, var(--grip-color) 1.2px, transparent 1.5px) 50% calc(50% - 7px) / 4px 4px no-repeat,
     radial-gradient(circle, var(--grip-color) 1.2px, transparent 1.5px) 50% 50% / 4px 4px no-repeat,
     radial-gradient(circle, var(--grip-color) 1.2px, transparent 1.5px) 50% calc(50% + 7px) / 4px 4px no-repeat,
-    var(--color-f0fdfa-0d1117);
+    var(--color-f0fdfa-000);
   transition: border-color 120ms ease;
 }
 /* the line along the gap shows on hover, focus and drag */
@@ -1512,21 +1519,21 @@ body #practiceTips div[data-themeable] {
   bottom: 0;
   left: 7px;
   width: 1px;
-  background-color: var(--color-0f766e-2dd4bf);
+  background-color: var(--color-0f766e-8ea886);
   opacity: 0;
   pointer-events: none;
   transition: opacity 120ms ease;
 }
-#col-splitter.dragging .col-grip {--grip-color: var(--color-0f766e-2dd4bf)}
+#col-splitter.dragging .col-grip {--grip-color: var(--color-0f766e-8ea886)}
 #col-splitter.dragging::after {opacity: 1}
 #col-splitter:focus-visible .col-grip {
-  --grip-color: var(--color-0f766e-2dd4bf);
-  outline: 2px solid var(--color-0f766e-2dd4bf);
+  --grip-color: var(--color-0f766e-8ea886);
+  outline: 2px solid var(--color-0f766e-8ea886);
   outline-offset: 2px;
 }
 #col-splitter:focus-visible::after {opacity: .6}
 @media (hover: hover) and (pointer: fine) {
-  #col-splitter:hover .col-grip {--grip-color: var(--color-0f766e-2dd4bf)}
+  #col-splitter:hover .col-grip {--grip-color: var(--color-0f766e-8ea886)}
   #col-splitter:hover::after {opacity: .6}
 }
 @media (pointer: coarse) {
