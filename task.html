@@ -1459,6 +1459,14 @@ body #practiceTips div[data-themeable] {
   /* full-width video ("cinema"): the text wraps below. The card is as wide as the video; the 90vw cap would clip it */
   #page-row.video-full {position: relative}
   #page-row.video-full #player-with-settings {max-width: none}
+  /* a black screen across the window, as tall as the video; the shadow adds no scroll width. Not for audio */
+  #page-row.video-full #player-box-bgr:has(#yt-video:not([hidden]), #html-video:not([hidden])) {
+    background-color: #000;
+    box-shadow: 0 0 0 100vmax #000;
+    clip-path: inset(0 -100vmax);
+  }
+  /* inline, it leaves a black sliver below; its top margin leaves a light strip above */
+  #page-row.video-full #html-video:not([hidden]) {display: block; margin-top: 0}
   /* the divider is a small handle on the video's right edge, not a strip along it */
   #page-row.video-full > #left-column:not([hidden]) + #col-splitter {
     position: absolute;
