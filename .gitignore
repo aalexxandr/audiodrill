@@ -7,3 +7,6 @@ _content/
 
 # Python bytecode from .claude/scripts/ (importing task-page-regression.py creates it)
 __pycache__/
+
+# Default output folder of .claude/scripts/task-page-regression.py
+task-page-regression-out/
