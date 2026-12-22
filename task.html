@@ -420,57 +420,7 @@ border-bottom: 1px gainsboro solid;
 }
 
 #player-box {position: relative;}
-
-#player-box:hover #video-resize{display: flex}
-
-#video-resize {
-display: none;
-position:absolute;
-top: 100px;
-left: 20px;
-background-color: #777;
-background-color: transparent;
-width: 80px;
-height: 22px;
-z-index: 10;
-}
-
-.video-size {
-  margin: 3px;
-  backdrop-filter: brightness(0.85);
-  border: #eee solid 2px;
-/*  box-shadow: 0 0 1px #333;
-*/
-  box-shadow: 0 0 3px #888;
-  border-radius: 2px;
-}
-.video-size:hover {border-color: #fff}
-.video-size:hover:before {
-  position: relative;
-  top: -30px;
-  color: #eee;
-  background-color: rgba(32,32,32,0.8);
-  border-radius: 4px;
-  padding: 5px;
-}
-.video-size-disabled, .video-size-disabled:hover {
-  border-color: #bbb;
-  backdrop-filter: none;
-}
-
-.video-smaller {
-  width: 25%;
-  height: 45%;
-}
-
-.video-bigger {
-  width: 40%;
-  height: 70%;
-}
-
-.video-smaller-tooltip:hover:before {content: 'Smaller\00A0size'}
-.video-bigger-tooltip:hover:before {content: 'Bigger\00A0size'}
-
+Давай еще сделаем небольшую доработку. Мы сделаем ее на ветке `dev`, а также перенесем ее на текущую `split view` ветку. 
 h1, h2, h3, h4, h5, h6 {
   margin: 0.2em 0;
 /*  unicode-bidi: plaintext;*/
@@ -742,11 +692,6 @@ h1, h2, h3, h4, h5, h6 {
     width: 90%;
   }
   
-  #player-box:hover #video-resize{
-    display: none !important;
-  }
-
-
   .yt-video, #html-video {
     margin-top: 0;
     height: 45vw; /* about 16:9 ratio when width=80vw */
@@ -965,6 +910,92 @@ h1, h2, h3, h4, h5, h6 {
   }
 }
 
+/* Column divider: drag it to resize the player and text columns */
+#col-splitter {display: none}
+@media screen and (min-width: 701px) {
+  #left-column:not([hidden]) + #col-splitter {
+    display: block;
+    flex: 0 0 16px;
+    position: relative;
+    z-index: 3;
+    cursor: col-resize;
+    touch-action: none;
+    user-select: none;
+    outline: none;
+  }
+  #page-row:not(.video-full):has(> #left-column:not([hidden])) {flex-wrap: nowrap}
+  #page-row > #left-column:not([hidden]) {margin-right: 0}
+  /* the two columns fill the page, so the divider stays under the pointer; beats the max-width x-var */
+  #page-row:not(.video-full) > #left-column:not([hidden]) ~ #rightColumn {margin-left: 0; min-width: 0; max-width: none !important}
+
+  /* full-width video: the text is below, the divider is a small handle on the video's right edge */
+  #page-row.video-full {position: relative}
+  #page-row.video-full #player-with-settings {max-width: none} /* 90vw would cut the video off */
+  #page-row.video-full > #left-column:not([hidden]) + #col-splitter {
+    position: absolute;
+    top: calc(min(56.25vw, 100vh) / 2 - 36px);
+    left: calc(50% + min(50%, 88.89vh) - 16px);
+    width: 16px;
+    height: 72px;
+    z-index: 4; /* over the video, under the menu (5) */
+  }
+  #page-row.video-full > #col-splitter .col-grip {
+    --grip-color: #fff;
+    background-color: transparent;
+    position: relative;
+    top: 14px;
+    opacity: 0;
+  }
+  #page-row.video-full > #col-splitter::after {display: none}
+  #page-row.video-full > #left-column:has(#player-box-bgr:hover) + #col-splitter .col-grip {opacity: .45}
+  #page-row.video-full > #col-splitter:is(:hover, :focus-visible) .col-grip, .col-resizing #page-row .col-grip {opacity: 1}
+}
+#col-splitter .col-grip { /* a pill with three dots */
+  --grip-color: var(--dark-gray3);
+  position: sticky;
+  top: calc(50vh - 22px);
+  z-index: 1; /* over the line */
+  box-sizing: border-box;
+  width: 8px;
+  height: 44px;
+  margin: 0 auto;
+  padding: 10.5px 1px;
+  border: 1px solid var(--grip-color);
+  border-radius: 4px;
+  background: radial-gradient(circle, var(--grip-color) 1.2px, transparent 1.5px) 50% 0 / 4px 7px repeat-y content-box, var(--color-white-darkergray);
+  transition: border-color 120ms ease, opacity 120ms ease;
+}
+#col-splitter::after { /* the line along the gap, on hover, focus and drag */
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 7px;
+  width: 1px;
+  background-color: var(--a-color);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 120ms ease;
+}
+#col-splitter:focus-visible .col-grip {outline: 2px solid var(--a-color); outline-offset: 2px}
+#col-splitter:focus-visible .col-grip, .col-resizing #col-splitter .col-grip {--grip-color: var(--a-color)}
+#col-splitter:focus-visible::after {opacity: .6}
+@media (hover: hover) and (pointer: fine) {
+  #col-splitter:hover .col-grip {--grip-color: var(--a-color)}
+  #col-splitter:hover::after {opacity: .6}
+}
+.col-resizing #col-splitter::after {opacity: 1}
+@media (pointer: coarse) {
+  #col-splitter::before {content: ''; position: absolute; inset: 0 -8px} /* a 32px touch area */
+  #page-row.video-full > #col-splitter::before {right: 0}
+  #page-row.video-full > #col-splitter .col-grip {opacity: .45} /* there is no hover on a touch screen */
+}
+@media (prefers-reduced-motion: reduce) {
+  #col-splitter .col-grip, #col-splitter::after {transition: none}
+}
+.col-resizing, .col-resizing * {cursor: col-resize !important; user-select: none !important}
+.col-resizing iframe {pointer-events: none} /* YouTube would swallow the drag */
+
 </style>
 
 <link rel="stylesheet" type="text/css" href="parts/shared.css">
@@ -1048,8 +1079,6 @@ h1, h2, h3, h4, h5, h6 {
 
 <div id="player-box-bgr">
 <div id="player-box" hidden>
-<div id="video-resize"></div>
-
 <div id="yt-video" hidden class="inherit yt-video rounded">
   <div id="yt-player">
   <!-- YT <iframe> and video player will replace this <div>. -->
@@ -1090,7 +1119,6 @@ const ytPlayer = elid('yt-video');
 var htmlPlayer = elid('html-video');
 const playerBoxLoading = elid('player-box-loading');
 const playerBox = elid('player-box');
-const videoResize = elid('video-resize');
 const topControls = elid('top-controls');
 
 const tstore = {};
@@ -1105,11 +1133,6 @@ tstore.addToVocabBtn = elid('add-to-vocab-btn');
 
 players.flag = -1;
 players.minWidth = 240;
-
-playerBox.onmousemove = () => { videoResizerReset(); };
-playerBox.onmouseleave = () => { showVideoResizer(0); };
-videoResize.onmouseenter = () => { players.mouseOverVideoResize = true; };
-videoResize.onmouseleave = () => { players.mouseOverVideoResize = false; };
 
 tstore.setHtmlPlayerEvents = () => {
   htmlPlayer.onmouseenter = () => { htmlPlayer.controls = true; }; // it's set in getVideoByURL()
@@ -1497,8 +1520,7 @@ async function getVideoByURL(url, task) {
     players.videoID = YTId;
 
 	players.mediaType = 'video';
-//	showEl(videoResize);
-    showVideoResizer(1);
+    tstore.colSplit.refit(); // the height limit depends on the media type
   }
   else { //html player
     hidePlayerBox();
@@ -1543,7 +1565,7 @@ console.log('ERROR loading html video/audio', e);
       elid('html-audio').hidden = !isAudio;
       elid('html-video').hidden = isAudio;
 
-      showVideoResizer(!isAudio);
+      tstore.colSplit.refit(); // the height limit depends on the media type
       showPlayerBox();
       players.setStartStop();
     }
@@ -2706,6 +2728,11 @@ value="🔍" onclick="getVideoFromURLInput(this.previousElementSibling)">
 </div> <!-- end of player-with-settings-box -->
 </div> <!--   End of left-column   -->
 
+<div id="col-splitter" role="separator" aria-orientation="vertical" tabindex="0"
+  aria-label="Resize the player and text columns" title="Drag to resize. Double-click to reset.">
+  <div class="col-grip"></div>
+</div>
+
 <div class="right-column" id="rightColumn">
 
   <div id="task-header" data-themeable class="task-header box-header flex">
@@ -3008,7 +3035,7 @@ window.onload = () => {
   setPause();
 
 //  setVideoSize(-1);
-  initVideoResizer();
+  tstore.colSplit.init();
   
 //  gstore.tips.initAll();
 
@@ -3262,6 +3289,7 @@ const setLeftColWidth = lw => { // could be used to resize the video
   leftCol.style.width = wmax ? 'stretch' : '';
   leftCol.style.marginRight = wmax ? '0' : '';
   elid('topMenuBtn').style.backgroundColor = wmax ? 'black' : '';
+  setElClass(elid('page-row'), 'video-full', wmax); // moves the column divider onto the video
   
   if (players.mediaInTask) return;
 
@@ -3288,9 +3316,6 @@ const adjustMediaInTask = (cmd) => {
   const audioCtrls = elid('audio-ctrls');
   
   if (players.mediaType === 'video') {
-//    hideEl(videoResize);
-    showVideoResizer(0);
-
     xAudioBox.style.width = 'fit-content';
     xAudioBox.style.padding = '10px 10px 0 10px';
     xAudioBox.style.borderRadius = '6px';
@@ -3319,16 +3344,176 @@ const adjustMediaInTask = (cmd) => {
   return true;
 }
 
+// The divider between the player and text columns. Widths are the player width in px.
+tstore.colSplit = {
+  MIN_RIGHT: 360,
+  WRAP_AT: 40, // px beyond the widest two-column width where the text moves below the player
+  wanted: 0, // the width before the limits, re-applied when the window changes
+  taskSize: 0, // the last size asked for by the task, URL or page; a reset returns to it
+
+  saved: () => parseInt(localStorage.getItem('splitWidth')) || 0,
+
+  isFull: () => elid('page-row').classList.contains('video-full'),
+
+  limits: () => {
+    const min = players.minWidth;
+    let max = elid('page-row').clientWidth - elid('col-splitter').offsetWidth - tstore.colSplit.MIN_RIGHT;
+    max = Math.min(max, getMaxVideoWidth() - 1); // never switch to the full-width layout by accident
+    let canWrap = false; // a far drag may move the text below the player
+    if (players.mediaType !== 'audio') {
+      const cap = window.innerHeight * 0.85 * 16/9;
+      canWrap = max <= cap;
+      max = Math.min(max, cap);
+    }
+    return { min, max: Math.max(min, Math.floor(max)), canWrap };
+  },
+
+  apply: (width, full) => {
+    const split = tstore.colSplit;
+    split.wanted = width;
+    players.videoWidth = width;
+    if (isScreenNarrow()) return;
+
+    // the limits are measured on the layout, so don't pass through the full-width one by accident
+    setLeftColWidth(full ? width : Math.min(width, getMaxVideoWidth() - 1));
+    if (leftCol.hidden) return;
+
+    const { min, max } = split.limits();
+    if (!full) {
+      players.videoWidth = Math.min(Math.max(width, min), max);
+      setLeftColWidth(players.videoWidth);
+    }
+
+    const bar = elid('col-splitter');
+    bar.setAttribute('aria-valuemin', min);
+    bar.setAttribute('aria-valuemax', max);
+    bar.setAttribute('aria-valuenow', Math.round(Math.min(players.videoWidth, max)));
+    split.hint();
+  },
+
+  wrap: () => tstore.colSplit.apply(getMaxVideoWidth(), true), // the text goes below the player
+
+  unwrap: () => {
+    if (tstore.colSplit.isFull()) tstore.colSplit.apply(tstore.colSplit.limits().max);
+  },
+
+  set: width => {
+    const { min, max } = tstore.colSplit.limits();
+    tstore.colSplit.apply(Math.round(Math.min(Math.max(width, min), max)));
+  },
+
+  refit: () => { // the window or the media type has changed
+    const split = tstore.colSplit;
+    if (!split.wanted || leftCol.hidden || players.mediaInTask || isScreenNarrow()) return;
+    // a full width saved on a video task does not apply to audio
+    if (players.mediaType === 'audio' && split.saved() && !urlHasKey('video-size')) split.unwrap();
+    if (split.isFull()) split.wrap();
+    else split.apply(split.wanted);
+  },
+
+  save: () => {
+    localStorage.setItem('splitWidth', players.videoWidth);
+    localStorage.setItem('splitHintSeen', 1);
+  },
+
+  reset: () => {
+    localStorage.removeItem('splitWidth');
+    localStorage.setItem('splitHintSeen', 1);
+    setVideoSize(tstore.colSplit.taskSize);
+  },
+
+  // Once per browser: the handle nudges sideways, for a learner who has not used the divider yet
+  hint: () => {
+    if (localStorage.getItem('splitHintSeen') || tstore.colSplit.saved()) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const bar = elid('col-splitter');
+    if (!bar.offsetWidth || document.hidden) return;
+    // the handle is hidden at rest in the full-width layout, except on a touch screen
+    if (tstore.colSplit.isFull() && !window.matchMedia('(pointer: coarse)').matches) return;
+    localStorage.setItem('splitHintSeen', 1);
+    requestAnimationFrame(() => bar.firstElementChild.animate(
+      { transform: ['translateX(0)', 'translateX(4px)', 'translateX(0)', 'translateX(4px)', 'translateX(0)'] },
+      { duration: 700, easing: 'ease-in-out' }
+    ));
+  },
+
+  init: () => {
+    const split = tstore.colSplit;
+    const bar = elid('col-splitter');
+    let drag = null;
+
+    bar.onpointerdown = e => {
+      if (drag || e.button) return;
+      e.preventDefault(); // no text selection
+      drag = { id: e.pointerId, x: e.clientX, grab: e.clientX - bar.getBoundingClientRect().left, full: split.isFull() };
+      bar.setPointerCapture(e.pointerId);
+    };
+
+    bar.onpointermove = e => {
+      if (!drag || e.pointerId !== drag.id) return;
+      if (!drag.lim) {
+        // a click, not a drag; from the full-width layout only a move to the left counts
+        if (drag.full ? drag.x - e.clientX < 12 : Math.abs(e.clientX - drag.x) < 3) return;
+        document.body.classList.add('col-resizing');
+        split.unwrap();
+        drag.lim = split.limits(); // measured on two columns
+        drag.hold = drag.full; // the pointer is still far right: do not wrap again at once
+        drag.low = e.clientX;
+      }
+      const width = e.clientX - drag.grab - leftCol.getBoundingClientRect().left;
+      const wrapAt = drag.lim.max + split.WRAP_AT;
+      drag.low = Math.min(drag.low, e.clientX);
+      // wrapping is allowed again when the pointer is back in the two-column zone or moves right
+      if (drag.hold && (width < wrapAt || e.clientX - drag.low > 24)) drag.hold = false;
+      if (!drag.hold && drag.lim.canWrap && width >= wrapAt) {
+        if (!split.isFull()) split.wrap();
+        return;
+      }
+      split.unwrap();
+      split.set(width);
+    };
+
+    bar.onpointerup = bar.onpointercancel = bar.onlostpointercapture = e => {
+      if (!drag || e.pointerId !== drag.id) return;
+      if (drag.lim) split.save();
+      drag = null;
+      document.body.classList.remove('col-resizing');
+    };
+
+    bar.ondblclick = split.reset;
+
+    const keys = ['ArrowLeft', 'ArrowRight', 'Home', 'End', 'Enter'];
+    // the page hotkeys run on keyup, where Shift+arrows move the line reader
+    bar.onkeyup = e => { if (keys.includes(e.key)) e.stopPropagation(); };
+
+    bar.onkeydown = e => {
+      if (!keys.includes(e.key)) return;
+      e.preventDefault();
+      e.stopPropagation();
+      if (e.key === 'Enter') return split.reset();
+
+      const step = e.shiftKey ? 100 : 20;
+      const wasFull = split.isFull();
+      if (wasFull && e.key === 'ArrowRight') return; // the text is already below the player
+      split.unwrap();
+      const { min, max, canWrap } = split.limits();
+      if (e.key === 'ArrowRight' && canWrap && players.videoWidth >= max) split.wrap();
+      else split.set({
+        ArrowLeft: wasFull ? max : players.videoWidth - step,
+        ArrowRight: players.videoWidth + step,
+        Home: min,
+        End: max
+      }[e.key]);
+      split.save();
+    };
+
+    window.addEventListener('resize', split.refit);
+  }
+};
+
 const setVideoSize = cmd => {
   if (!cmd || players.mediaInTask) return;
   players.isVideoSizeSet = true;
-
-  const vctrl = (i, cmd) => {
-    const el = document.querySelectorAll('.video-size')[i];
-    const cls = ['video-smaller-tooltip', 'video-bigger-tooltip'][i];
-    setElClass(el, cls, cmd);
-    setElClass(el, 'video-size-disabled', !cmd);
-  }
 
 //console.log('### Left column width', width);
 //  if (width === -1 || ['hide', 'hidden', 'off', 'none'].includes(cmd)) {
@@ -3352,48 +3537,19 @@ const setVideoSize = cmd => {
   if (width < players.minWidth + 50 || cmd === 'min') width = players.minWidth;
   if (width > maxWidth - 50 || cmd === 'max') width = maxWidth;
 
-  players.videoWidth = width;
-  localStorage.setItem('videoWidth', width);
-
-  vctrl(0, (width > players.minWidth + 1));
-  vctrl(1, (width < maxWidth - 1));
-
-  if (!isScreenNarrow()) setLeftColWidth(width);
-}
-
-const initVideoResizer = () => {
-  let divs = ''; 
-  const classes = ['smaller', 'bigger'];
-//    widths = [25, 40], heights = [45, 70]; // in %
-	
-  for (let i = 0; i < 2; i++) {
-    divs += `<div class="ptr video-size video-${classes[i]}"
-    onclick=setVideoSize('${classes[i]}')></div>`;
-  }
-  videoResize.innerHTML = divs;
-}
-
-const videoResizerReset = () => {
-//  showVideoResizer(1);
-  showVideoResizer(players.mediaType !== 'audio');
-  if (players.resizeTimeout) clearTimeout(players.resizeTimeout);
-
-// This works only for html video, since mouse movement over YT iframe can't be detected
-  if (!players.mouseOverVideoResize && players.isHtml)
-    players.resizeTimeout = setTimeout(()=>{ showVideoResizer(0) }, 2000);
+  tstore.colSplit.taskSize = cmd;
+  const saved = urlHasKey('video-size') ? 0 : tstore.colSplit.saved(); // the learner's own width
+  const wanted = saved || width;
+  // a saved full width brings back the text below the player, except for audio
+  const full = wanted >= maxWidth && !(saved && players.mediaType === 'audio');
+  tstore.colSplit.apply(full ? maxWidth : wanted, full);
+  localStorage.setItem('videoWidth', players.videoWidth);
 }
 
 const getMaxVideoWidth = () => {
   const w1 = document.body.clientWidth;
   const w2 = window.innerHeight * 16/9;
   return Math.min(w1, w2);
-}
-
-const showVideoResizer = async show => {
-//  if (show && players.mediaInTask) return;
-//  videoResize.style.display = show? 'flex' : 'none';
-// setting videoResize.hidden doesn't work
-  showOrHideEl(videoResize, show);
 }
 
 const setPostRecActions = txt => {
@@ -3623,7 +3779,6 @@ console.log('movePlayer: players.ytAPI', players.ytAPI);
     prepXAudio();
     getVideoByURL(media.getAttribute('src'));
   }
-  else showVideoResizer(1); //showEl(videoResize);
 
 //  setElClass(htmlPlayer, 'x-audio-player', media);
   setElClass(elid('html-audio'), 'x-audio-player', media); // there's no x-video-player class
@@ -3638,8 +3793,6 @@ const closeXaudio = () => {
 }
 
 const prepXAudio = () => {
-//  hideEl(videoResize);
-  showVideoResizer(0);
   if (xAudioBox.isReady) return; // in order not to create additional audioCtrls divs
 
 //  playerBox.style.display = 'inline-block';	
