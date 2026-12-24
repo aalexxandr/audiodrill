@@ -85,11 +85,11 @@ Please note that voice games can be played <em>only</em> in Chrome or Edge brows
 
 <Q>How can I create my own task?</Q>
 On the task homepage, go to section [4. Create your own tasks](?t=/tasklist/default.txt#createTasks) and follow the instructions. 
-Alternatively, open a task, e.g., [this one](https://audiodrill.com/voa219), and edit it by clicking on Edit icon Aa|. Save the edited text and click on Share icon to get the link. You can also save tasks as text files on your device and then open them by dragging and dropping to the task area from a file manager.
+Alternatively, open a task, e.g., [this one](https://audiodrill.com/voa219), and edit it by choosing ~Task ▾~ → ~Edit~ above the task text. Save the edited text and click on Share button to get the link. You can also save tasks as text files on your device and then open them by dragging and dropping to the task area from a file manager.
 
 
 <Q>Can computer read the task text (text-to-speech)?</Q>
-When in a task, click a word to hear it, or |_Ctrl_| (|_Command_| on Mac) + click a word to hear the entire sentence. Alternatively, in the system menu choose ~🗣 Read lines~. You can play either by lines/sentences or the whole text. Finally, if you select a word or phrase, a tooltip appears, giving options to listen, explore, translate, or add it to the task vocabulary.
+When in a task, click a word to hear it, or |_Ctrl_| (|_Command_| on Mac) + click a word to hear the entire sentence. Alternatively, click ~🗣 Listen~ above the task text. You can play either by lines/sentences or the whole text. Finally, if you select a word or phrase, a tooltip appears, giving options to listen, explore, translate, or add it to the task vocabulary.
 
 <Q>Can I practice shadow reading?</Q>
 Speech shadowing, or shadow reading, allows you to develop listening and pronunciation skills. For more information about this technique, please visit <https://en.wikipedia.org/wiki/Speech_shadowing>

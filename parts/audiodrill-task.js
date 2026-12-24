@@ -612,12 +612,6 @@ gstore.speakerIcon = `<svg xmlns="http://www.w3.org/2000/svg" width="1em"
   8 3.49 3.49 0 0 0 10 5.525l.707-.707A4.486 4.486 0 0 1 12.025 8z"/>
   </svg>`;
   
-// printIcon svg from https://fontawesomeicons.com/svg/icons/printer-line
-gstore.printIcon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
-  <g transform="translate(-.6, -.6) scale(1.1)">
-  <path fill=currentColor d="M6 19H3a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1h3V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v4h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1h-3v2a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1v-2zm0-2v-1a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1h2V9H4v8h2zM8 4v3h8V4H8zm0 13v3h8v-3H8zm-3-7h3v2H5v-2z"/>
-  </g></svg>`;
-
 // settingIcon from https://www.svgrepo.com/vectors/settings/
 gstore.settingsIcon = `<svg style="vertical-align: -5%" width="0.9em" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">`
   + `<path fill=none stroke=currentColor stroke-width=3 d="M39.23,26a16.52,16.52,0,0,0,.14-2,16.52,16.52,0,0,0-.14-2l4.33-3.39a1,1,0,0,0,.25-1.31l-4.1-7.11a1,1,0,0,0-1.25-.44l-5.11,2.06a15.68,15.68,0,0,0-3.46-2l-.77-5.43a1,1,0,0,0-1-.86H19.9a1,1,0,0,0-1,.86l-.77,5.43a15.36,15.36,0,0,0-3.46,2L9.54,9.75a1,1,0,0,0-1.25.44L4.19,17.3a1,1,0,0,0,.25,1.31L8.76,22a16.66,16.66,0,0,0-.14,2,16.52,16.52,0,0,0,.14,2L4.44,29.39a1,1,0,0,0-.25,1.31l4.1,7.11a1,1,0,0,0,1.25.44l5.11-2.06a15.68,15.68,0,0,0,3.46,2l.77,5.43a1,1,0,0,0,1,.86h8.2a1,1,0,0,0,1-.86l.77-5.43a15.36,15.36,0,0,0,3.46-2l5.11,2.06a1,1,0,0,0,1.25-.44l4.1-7.11a1,1,0,0,0-.25-1.31ZM24,31.18A7.18,7.18,0,1,1,31.17,24,7.17,7.17,0,0,1,24,31.18Z"/></svg>`;
@@ -3045,7 +3039,7 @@ const getTextFromHTML = s => { // transforms html to text
 
 const setEmbeddedStyle = cmd => {
   if (cmd || window.frameElement) {
-    hideElid('bottomMenu', 'topMenuBtn');
+    hideElid('bottomMenu', 'topMenuBtn', 'task-menu');
 
     const el = elid('footer-attribution');
     el.classList.add('small-font', 'float-right');

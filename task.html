@@ -228,6 +228,7 @@ input[type=url]:focus {
 }
 
 .task-header {
+align-items: center;
 z-index: 2;
 position: sticky;
 top: 0;
@@ -498,14 +499,13 @@ h1, h2, h3, h4, h5, h6 {
   fill:hsl(180, 30%, 90%);
 }
 
-.height12 {height:12px !important;}
+/* no task yet on the start page */
+body:has(#go-btn) #task-header {display: none}
 
-.new-task-icon {margin: 0 -1px;}
-.new-task-icon > svg {
-  fill: transparent;
-  stroke-width: 7;
-  stroke: currentColor;
-}
+#task-icons {align-items: center; flex-shrink: 0}
+#task-menu {position: relative}
+#task-menu-list {position: absolute; top: 100%; left: 0; right: auto}
+#task-menu-list a {font-size: 100%}
 
 .share-icon > svg {
   fill: transparent;
@@ -2737,41 +2737,22 @@ value="🔍" onclick="getVideoFromURLInput(this.previousElementSibling)">
 
   <div id="task-header" data-themeable class="task-header box-header flex">
 
-  <div id="task-icons" class="flex height12">
-	<div class="action-icon new-task-icon" 
-      id="new-task" title="New task">
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="12">
-        <polygon points="22,10 22,90 78,90 78,30 58,10" />
-        <polyline points="78,30 58,30, 58,10" />
-      </svg>
-   </div>
-
-    <label>
-      <img class="action-icon" src='folder.svg' title="Open task">
-      <input type="file" id="open-task" name="files[]" multiple style="position: fixed; top: -100em" />
-    </label>
-
-   <div style="padding-right:0.6em; margin-top: 0.1em;" class="action-icon font-80pc" 
-      id="edit-task" title="Edit task" onclick="displayInfopage('EDIT_TASK')">
-     <span style="border-right:1px solid;">Aa</span>
-   </div>
-
-    <div id="print-task" class="action-icon share-icon" title="Print task">
-	</div>
-
-    <div id="download-task" class="action-icon font-75pc"><div 
-	style="transform: scaleX(1.5); text-decoration: underline; text-underline-offset: 4px;" title="Download task">↓</div></div>
-	
-    <div id="share-link" class="action-icon share-icon" title="Share task">
-	</div>
-
+  <div id="task-icons" class="flex">
+    <button id="tts-lines-btn" class="plain-button rounded" title="Read lines">🗣 Listen</button>
     <span class="padding-03em"></span>
-
-    <div id="tts-lines-btn" class="action-icon" title="Read lines">🗣
-	</div>
-
+    <button id="share-link" class="plain-button rounded share-icon" title="Share task"></button>
     <span class="padding-03em"></span>
-
+    <div id="task-menu">
+      <button class="plain-button rounded" title="Task menu" onclick="toggleTaskMenu()">Task ▾</button>
+      <div id="task-menu-list" class="menu-box hidden" onclick="toggleTaskMenu(); event.preventDefault()">
+        <a href="" onclick="displayInfopage('EDIT_TASK')">Edit</a>
+        <a href="" onclick="printTask()">Print</a>
+        <a href="" onclick="tstore.downloadTask()">Download</a>
+        <a href="" onclick="displayInfopage('EDIT_YT_STYLE')">New</a>
+        <a href="" onclick="elid('open-task').click()">Open</a>
+      </div>
+    </div>
+    <input type="file" id="open-task" name="files[]" multiple style="position: fixed; top: -100em" />
   </div> <!--   End of task icons   -->
 
 
@@ -3018,15 +2999,21 @@ tstore.nightModeSwitch = new ToggleSwitch({id: 'night-mode-switch',
   callback: setNightMode
   });
 
+const toggleTaskMenu = () => {
+  const isHidden = elid('task-menu-list').classList.toggle('hidden');
+  dismissManager[isHidden ? 'remove' : 'add'](elid('task-menu'), toggleTaskMenu);
+}
+
 window.onload = () => {
   loadSTT('NO_AUDIO_RECORDER') // it can work with audioRecorder as well, but so far recording is not needed 
 
-  if (localStorage.getItem('showSettings')) showSettings();
+  if (localStorage.getItem('showSettings') && innerWidth > 700) showSettings();
   else hideSettings();
   
   tstore.ttsClickSwitch.load();
   tstore.dicSwitch.load();
   loadCommonItems();
+  hideElid('top-menu-read-lines');
   tstore.translLangCtrl.load();
 
   gstore.defaultDocTitle = 'Play video fragments to boost listening and pronunciation skills';
@@ -3048,8 +3035,7 @@ window.onload = () => {
 
   elid('hop-forward').innerHTML = gstore.chevronIcon;
   elid('hop-back').innerHTML = gstore.chevronIcon;
-  elid('print-task').innerHTML = gstore.printIcon;
-  elid('share-link').innerHTML = uiblox.shareIcon('2 2 20 22', 12);
+  elid('share-link').innerHTML = uiblox.shareIcon('2 2 20 22', 12) + ' Share';
   elid('share-fragment').innerHTML = uiblox.shareIcon('0 0 24 24', 24);
 
   setNightMode('default');
@@ -3221,9 +3207,7 @@ const handleKeyEvent = e => {
 //    playerTimeShift(-1); 
 
   if (e.code === 'KeyE' && (e.ctrlKey || e.metaKey) && e.shiftKey) {
-    const el = elid('task-header');
-    el.hidden = !el.hidden;
-	  if (!el.hidden) elid('edit-task').click();
+    displayInfopage('EDIT_TASK');
   }
 }
 
@@ -3842,8 +3826,6 @@ const analyzeXvars = () => {
   
   let taskTitle = getV('task-title');
   
-  elid('task-header').hidden = !taskTitle;
-  
   setElHTML('task-title', highlightText(taskTitle));
     
   elid('task-icons').hidden = ['0', 'off', 'hide'].includes(getV('task-icons'));
@@ -3884,7 +3866,7 @@ const analyzeXvars = () => {
 
   setEmbeddedStyle(getV('embedded-style') !== null);
 
-  if (getV('show-settings') !== null) showSettings();
+  if (getV('show-settings') !== null && innerWidth > 700) showSettings();
   if (getV('hide-settings') !== null) hideSettings();
 
 //  if (getV('no-practice-tips') === null) showPracticeTips();
@@ -5531,9 +5513,6 @@ document.addEventListener('click', e => {
 elid('share-fragment').onclick = shareFragment;
 elid('open-task').onchange = uploadTaskOrVideoFile;
 elid('open-media').onchange = uploadTaskOrVideoFile;
-elid('new-task').onclick = () => displayInfopage('EDIT_YT_STYLE');
-elid('download-task').onclick = tstore.downloadTask;
-elid('print-task').onclick = printTask;
 elid('share-link').onclick = linkToTask;
 elid('tts-lines-btn').onclick = () => tstore.ttsOverlay.init();
 //elid('copy-words').onclick = copyWords;

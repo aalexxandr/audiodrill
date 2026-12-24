@@ -37,7 +37,7 @@ With Audiodrill, you can build your reading, listening and speaking skills in fo
 
 ### 3. Make learning interactive
 
- * 🎧 Click a word to hear it. In Chrome or Edge, you can also play or shadow (play and repeat) a sentence or the full text. To start, open the playback controls (via ~🗣 Read lines~ in the {{arrow:topMenuBtn y-shift=16|system menu}} or |_Ctrl_| + click on a sentence), choose a mode from the dropdown, and press ▷.
+ * 🎧 Click a word to hear it. In Chrome or Edge, you can also play or shadow (play and repeat) a sentence or the full text. To start, open the playback controls (via ~🗣 Listen~ above the task text or |_Ctrl_| + click on a sentence), choose a mode from the dropdown, and press ▷.
  * 🔍 Select a text to hear it, look it up, translate and add to vocabulary.
  * 🔁 Loop audio/video fragments at custom speed: 
  <input type="url" placeholder="Enter URL here" class="inherit" onchange="getVideoFromURLInput(this)"><input type="submit" class="plain-button font-80pc rounded darker-bg-onhover" value="🔍" onclick="getVideoFromURLInput(this.previousElementSibling)"> or <label><a title="Open a local audio or video file">open a local file</a><input type="file" id="open-media2" onchange="uploadTaskOrVideoFile(this)" accept="video/{star}, audio/{star}" style="position: fixed; top: -100em"></label>/drag-and-drop.
