@@ -240,18 +240,21 @@ border-bottom: 1px gainsboro solid;
 }
 
 .task-body, #wordlist {
-  min-height: 40px;
-/*  max-height: 70vh; */
   padding: 0 0.5em;
   margin: 0;
-  background-color: #fdfcfb; 
-  background-color: hsl(150, 40%, 99%); 
+  min-height: 40px;
+/*
+  max-height: 70vh;
+  background-color: #fdfcfb;
+  background-color: hsl(150, 40%, 99%);
+  unicode-bidi:plaintext;
+*/
+  background-color: white;
   overflow-y:auto; 
   line-height: 1.5em;
   clear: left;
   font-size: calc(16px + 0.5vmin);
   white-space: pre-wrap;
-/*  unicode-bidi:plaintext;*/
 }
 
 /*
@@ -296,21 +299,31 @@ border-bottom: 1px gainsboro solid;
   overflow:hidden;
 }
 
+#settings-spacer {height: 8px}
+
+#settings-box {
+  padding: 8px;
+  background: inherit;
+  background-color: white;
+  border: 1px solid gainsboro;
+}
+
+
 #playerManualControls {
   line-height: 1.8em;
   margin-top: 0.7em;
+  margin-top: 0.4em;
 /*  padding: 0.7em 0.4em 0.4em 0.4em; */
-  border: 1px solid gainsboro;
   position: relative;
 }
 
+/*
 #playerManualControlsTag {
   position: absolute;
   top: -0.4em;
   left: 0;
   line-height:1.2em;
-/*  color: silver;
-*/
+  color: silver;
   color: var(--dark-gray3);
   background-color:white;
 }
@@ -319,13 +332,17 @@ border-bottom: 1px gainsboro solid;
   color:inherit;
   background-color: #eee;
 }
+*/
 
 #manual-controls-box {
+/*
+  border:1px solid blue;
   margin-top: 0.7em;
+*/
   padding: 0 0.4em 0.4em 0.4em;
   max-height: 40vh;
+  max-height: 50vh;
   overflow-y: auto;
-/*  border:1px solid blue;*/
   cursor: default;
 }
 
@@ -453,8 +470,6 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 ::placeholder {font-style: italic}
-
-#settings-box div {background: inherit}
 
 .time-mark-btn {
 /*  width:1.5em;
@@ -949,6 +964,10 @@ h1, h2, h3, h4, h5, h6 {
   #page-row.video-full > #col-splitter::after {display: none}
   #page-row.video-full > #left-column:has(#player-box-bgr:hover) + #col-splitter .col-grip {opacity: .45}
   #page-row.video-full > #col-splitter:is(:hover, :focus-visible) .col-grip, .col-resizing #page-row .col-grip {opacity: 1}
+}
+
+body {
+  background-color: hsl(150 50 96);
 }
 
 body:has(#page-row.video-full) {
@@ -2550,7 +2569,8 @@ const linkToTask = () => {
 
 </script>
 <div id="settings-spacer"></div>
-<div id="settings-box">
+<div id="settings-box"  data-themeable class="rounded12">
+<!--
 <div id="settings-sign" data-themeable 
 class="inblock btn-lighgray padding-03em rounded smaller-font" 
 style="margin-top: 0.45em; margin-left: 0.05em; line-height:1.14em" onclick="showSettings()">
@@ -2558,8 +2578,17 @@ style="margin-top: 0.45em; margin-left: 0.05em; line-height:1.14em" onclick="sho
   <span>Settings</span>
 <div id="loop-chevron-old-tbd" class="small-font chevron chevron-down" onclick="showSettings()"></div>
 </div>
+-->
 
-<div id="playerManualControls" data-themeable class="rounded">
+<div id="" class="inblock" onclick="clickChevron(this.nextElementSibling.nextElementSibling)">
+  <span class="settings-icon"></span>
+  <span>Settings</span>
+</div>
+<div id="settings-chevron" class="small-font chevron chevron-down" onclick="clickChevron(this)"></div>
+
+<div id="playerManualControls" data-themeable class="hidden">
+
+<!--
 <span class="action-icon close-x01" onclick="hideSettings()">&times;</span>
 
 <div id="playerManualControlsTag" data-themeable 
@@ -2568,6 +2597,7 @@ class="btn-lighgray padding-03em rounded smaller-font" onclick="hideSettings()">
   <span>Settings</span>
 <div id="loop-chevron-old-tbd2" class="small-font chevron chevronUp" onclick="hideSettings()"></div>
 </div>
+-->
 
 <div id="manual-controls-box">
 <div id="basic-controls">
@@ -3971,13 +4001,15 @@ console.log('Set voice to', voiceName);
 }
 
 const showSettings = () => {
-  hideElid('settings-sign');
+//  hideElid('settings-sign');
   showElid('playerManualControls');
+  setElClass(elid('settings-chevron'), 'chevron-down', 0);
   localStorage.setItem('showSettings', 1);
 }
 const hideSettings = () => {
   hideElid('playerManualControls');
-  showElid('settings-sign');
+//  showElid('settings-sign');
+  setElClass(elid('settings-chevron'), 'chevron-down', 1);
   localStorage.removeItem('showSettings');
 }
 
