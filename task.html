@@ -897,7 +897,7 @@ h1, h2, h3, h4, h5, h6 {
   overflow-y: auto;
 }
 
-.vocab-content.collapsed {
+.collapsed {
   max-height: 0;
   overflow: hidden;
   transition: max-height 0.2s ease;
@@ -2580,13 +2580,12 @@ style="margin-top: 0.45em; margin-left: 0.05em; line-height:1.14em" onclick="sho
 </div>
 -->
 
-<div id="" class="inblock" onclick="clickChevron(this.nextElementSibling.nextElementSibling)">
-  <span class="settings-icon"></span>
-  <span>Settings</span>
+<div id="settingsLabel" class="inblock ptr">
+  <span class="settings-icon"></span>&thinsp;Settings
+  <div id="settings-chevron" class="small-font chevron chevron-down"></div>
 </div>
-<div id="settings-chevron" class="small-font chevron chevron-down" onclick="clickChevron(this)"></div>
 
-<div id="playerManualControls" data-themeable class="hidden">
+<div id="playerManualControls" data-themeable hidden>
 
 <!--
 <span class="action-icon close-x01" onclick="hideSettings()">&times;</span>
@@ -3072,8 +3071,11 @@ tstore.nightModeSwitch = new ToggleSwitch({id: 'night-mode-switch',
 window.onload = () => {
   loadSTT('NO_AUDIO_RECORDER') // it can work with audioRecorder as well, but so far recording is not needed 
 
+/*
   if (localStorage.getItem('showSettings')) showSettings();
   else hideSettings();
+*/
+  players.settings.init();
   
   tstore.ttsClickSwitch.load();
   tstore.dicSwitch.load();
@@ -3401,6 +3403,8 @@ const adjustMediaInTask = (cmd) => {
 
 // The divider between the player and text columns. Widths are the player width in px.
 tstore.colSplit = {
+  bar: elid('col-splitter'),
+
   MIN_RIGHT: 360,
   WRAP_AT: 40, // px beyond the widest two-column width where the text moves below the player
   wanted: 0, // the width before the limits, re-applied when the window changes
@@ -3410,9 +3414,9 @@ tstore.colSplit = {
 
   isFull: () => elid('page-row').classList.contains('video-full'),
 
-  limits: () => {
+  limits() {
     const min = players.minWidth;
-    let max = elid('page-row').clientWidth - elid('col-splitter').offsetWidth - tstore.colSplit.MIN_RIGHT;
+    let max = elid('page-row').clientWidth - this.bar.offsetWidth - this.MIN_RIGHT;
     max = Math.min(max, getMaxVideoWidth() - 1); // never switch to the full-width layout by accident
     let canWrap = false; // a far drag may move the text below the player
     if (players.mediaType !== 'audio') {
@@ -3423,70 +3427,65 @@ tstore.colSplit = {
     return { min, max: Math.max(min, Math.floor(max)), canWrap };
   },
 
-  apply: (width, full) => {
-    const split = tstore.colSplit;
-    split.wanted = width;
-    players.videoWidth = width;
+  apply(width, full) {
+    players.videoWidth = this.wanted = width;
     if (isScreenNarrow()) return;
 
     // the limits are measured on the layout, so don't pass through the full-width one by accident
     setLeftColWidth(full ? width : Math.min(width, getMaxVideoWidth() - 1));
     if (leftCol.hidden) return;
 
-    const { min, max } = split.limits();
+    const { min, max } = this.limits();
     if (!full) {
       players.videoWidth = Math.min(Math.max(width, min), max);
       setLeftColWidth(players.videoWidth);
     }
 
-    const bar = elid('col-splitter');
-    bar.setAttribute('aria-valuemin', min);
-    bar.setAttribute('aria-valuemax', max);
-    bar.setAttribute('aria-valuenow', Math.round(Math.min(players.videoWidth, max)));
-    split.hint();
+    this.bar.setAttribute('aria-valuemin', min);
+    this.bar.setAttribute('aria-valuemax', max);
+    this.bar.setAttribute('aria-valuenow', Math.round(Math.min(players.videoWidth, max)));
+    this.hint();
   },
 
-  wrap: () => tstore.colSplit.apply(getMaxVideoWidth(), true), // the text goes below the player
+  wrap() { this.apply(getMaxVideoWidth(), true) }, // the text goes below the player
 
-  unwrap: () => {
-    if (tstore.colSplit.isFull()) tstore.colSplit.apply(tstore.colSplit.limits().max);
+  unwrap() { if (this.isFull()) this.apply(this.limits().max) },
+
+  set(width) {
+    const { min, max } = this.limits();
+    this.apply(Math.round(Math.min(Math.max(width, min), max)));
   },
 
-  set: width => {
-    const { min, max } = tstore.colSplit.limits();
-    tstore.colSplit.apply(Math.round(Math.min(Math.max(width, min), max)));
-  },
-
-  refit: () => { // the window or the media type has changed
-    const split = tstore.colSplit;
-    if (!split.wanted || leftCol.hidden || players.mediaInTask || isScreenNarrow()) return;
+  refit() { // the window or the media type has changed
+    if (!this.wanted || leftCol.hidden || players.mediaInTask || isScreenNarrow()) return;
     // a full width saved on a video task does not apply to audio
-    if (players.mediaType === 'audio' && split.saved() && !urlHasKey('video-size')) split.unwrap();
-    if (split.isFull()) split.wrap();
-    else split.apply(split.wanted);
+    if (players.mediaType === 'audio' && this.saved() && !urlHasKey('video-size')) this.unwrap();
+    if (this.isFull()) this.wrap();
+    else this.apply(this.wanted);
   },
 
-  save: () => {
+  save() {
     localStorage.setItem('splitWidth', players.videoWidth);
     localStorage.setItem('splitHintSeen', 1);
   },
 
-  reset: () => {
+  reset() {
     localStorage.removeItem('splitWidth');
     localStorage.setItem('splitHintSeen', 1);
-    setVideoSize(tstore.colSplit.taskSize);
+    setVideoSize(this.taskSize);
   },
 
   // Once per browser: the handle nudges sideways, for a learner who has not used the divider yet
-  hint: () => {
-    if (localStorage.getItem('splitHintSeen') || tstore.colSplit.saved()) return;
+  hint() {
+    if (localStorage.getItem('splitHintSeen') || this.saved()) return;
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    const bar = elid('col-splitter');
-    if (!bar.offsetWidth || document.hidden) return;
+    if (!this.bar.offsetWidth || document.hidden) return;
+
     // the handle is hidden at rest in the full-width layout, except on a touch screen
-    if (tstore.colSplit.isFull() && !window.matchMedia('(pointer: coarse)').matches) return;
+    if (this.isFull() && !window.matchMedia('(pointer: coarse)').matches) return;
+
     localStorage.setItem('splitHintSeen', 1);
-    requestAnimationFrame(() => bar.firstElementChild.animate(
+    requestAnimationFrame(() => this.bar.firstElementChild.animate(
       { transform: ['translateX(0)', 'translateX(4px)', 'translateX(0)', 'translateX(4px)', 'translateX(0)'] },
       { duration: 700, easing: 'ease-in-out' }
     ));
@@ -3940,8 +3939,8 @@ const analyzeXvars = () => {
 
   setEmbeddedStyle(getV('embedded-style') !== null);
 
-  if (getV('show-settings') !== null) showSettings();
-  if (getV('hide-settings') !== null) hideSettings();
+  if (getV('show-settings') !== null) players.settings.set(true);
+  if (getV('hide-settings') !== null) players.settings.set(false);
 
 //  if (getV('no-practice-tips') === null) showPracticeTips();
   if (getV('no-practice-tips') !== null) showPracticeTips('OFF');
@@ -4000,6 +3999,25 @@ console.log('Set voice to', voiceName);
   }
 }
 
+players.settings = {
+  set(on) {
+    setElClass(elid('settings-chevron'), 'chevron-down', !on);
+    elid('playerManualControls').hidden = !on;
+
+    if (on) localStorage.setItem('showSettings', 1);
+    else localStorage.removeItem('showSettings');
+  },
+
+  init() {
+    players.settings.set(localStorage.getItem('showSettings'));
+
+    elid('settingsLabel').onclick = () => {
+      const state = elid('playerManualControls').hidden;
+      this.set(state);
+    }
+  }
+}
+/*
 const showSettings = () => {
 //  hideElid('settings-sign');
   showElid('playerManualControls');
@@ -4012,6 +4030,7 @@ const hideSettings = () => {
   setElClass(elid('settings-chevron'), 'chevron-down', 1);
   localStorage.removeItem('showSettings');
 }
+*/
 
 const getActivityKey = () => '/?t=';
 
