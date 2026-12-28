@@ -15,10 +15,22 @@ console.warn ('Speech recognition API not supported');
     recognition = {supported: false, allowed: false};
     return 0;
   }
+
   recognition.supported = true;
   recognition.allowed = true;
   recognition.useAudioRecorder = cmd !== 'NO_AUDIO_RECORDER';
-  recognition.onresult = e => handleSttResult(e.results[0][0].transcript);
+
+  recognition.onresult = e => {
+    console.log("RESULT:", e.results.length);
+    console.log("TRANSCRIPT:", e.results[e.results.length - 1][0].transcript);
+    console.log("IS FINAL:", e.results[e.results.length - 1].isFinal);
+    handleSttResult(e.results[0][0].transcript);
+  }
+
+  recognition.onerror = (event) => {
+    console.log("ERROR:", event.error);
+  };
+
   recognition.onend = e => {
 console.log('>> STT ended'); 
     recognition.isOn = false; 
