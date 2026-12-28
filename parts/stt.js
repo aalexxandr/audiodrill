@@ -20,16 +20,30 @@ console.warn ('Speech recognition API not supported');
   recognition.allowed = true;
   recognition.useAudioRecorder = cmd !== 'NO_AUDIO_RECORDER';
 
+  recognition.continuous = false;
+  recognition.interimResults = false;
+
+
+//  recognition.onresult = e => handleSttResult(e.results[0][0].transcript);
   recognition.onresult = e => {
-    console.log("RESULT:", e.results.length);
-    console.log("TRANSCRIPT:", e.results[e.results.length - 1][0].transcript);
-    console.log("IS FINAL:", e.results[e.results.length - 1].isFinal);
-    handleSttResult(e.results[0][0].transcript);
+    const curResult = e.results.length - 1;
+    if (e.results[curResult].isFinal) {
+console.log("RESULT:", curResult);
+console.log("TRANSCRIPT:", e.results[curResult][0].transcript);
+//console.log("IS FINAL:", e.results[curResult].isFinal);
+      handleSttResult(e.results[curResult][0].transcript);
+//      restartSTT();
+//      endSTT();
+    }
   }
 
   recognition.onerror = (event) => {
     console.log("ERROR:", event.error);
-  };
+  }
+
+  recognition.onspeechend = (event) => {
+    console.log("SPEECHEND event fired");
+  }
 
   recognition.onend = e => {
 console.log('>> STT ended'); 
@@ -38,6 +52,7 @@ console.log('>> STT ended');
 
     startSTT(); // start new STT cycle
   }
+
   recognition.onstart = e => {recognition.isOn = true; console.log('>> STT started');}
   return 1;
 }
@@ -120,6 +135,16 @@ console.log('>> abortSTT started');
 console.log('abortSTT complete');  
 }
 
+/*
+const endSTT = () => {
+console.log('>> endSTT'); 
+  recognition.isOn = false; 
+  if (recognition.useAudioRecorder) audioRecorder.cmd('REC_STOP');
+
+  startSTT(); // start new STT cycle
+}
+*/
+
 const startSTT = () => {
 console.log('StartSTT entered'); 
   recognition.allowed = true;
@@ -134,11 +159,6 @@ console.log('StartSTT quits: STT not allowed');
 //  if (recognition.lang === 'he') recognition.lang = 'he-IL'; // otherwise Edge doesn't recognize
 
 //  recognition.interimResults = true; // doesn't work well: it can stop after recognizing just a part of a word
-
-// 2026-12-28: STT ends after recoginizing one word. Trying to fix:
-recognition.continuous = true;
-recognition.interimResults = false;
-
 console.log('Recognition of', recognition.lang, 'starts...'); 
 //  setSTTLang(tts.spVoice);
   try { 
