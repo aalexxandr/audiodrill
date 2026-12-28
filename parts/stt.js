@@ -122,6 +122,11 @@ console.log('StartSTT quits: STT not allowed');
 //  if (recognition.lang === 'he') recognition.lang = 'he-IL'; // otherwise Edge doesn't recognize
 
 //  recognition.interimResults = true; // doesn't work well: it can stop after recognizing just a part of a word
+
+// 2026-12-28: STT ends after recoginizing one word. Trying to fix:
+recognition.continuous = true;
+recognition.interimResults = false;
+
 console.log('Recognition of', recognition.lang, 'starts...'); 
 //  setSTTLang(tts.spVoice);
   try { 
