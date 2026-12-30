@@ -113,7 +113,7 @@ uiblox.topMenuHtml = `
   <div class="menu-content">
     <button id="menuCloseBtn" class="plain-button closebtn" onclick="hideTopMenu()">&times;</button>
     <a href="/?home">Home</a>
-    <a href="/?t">Tasks</a>
+    <a id="top-menu-tasks" href="/?t">Tasks</a>
     <a href="/words/">Words & phrases</a>
     <a href="/words/?game=all">Voice games</a>
     <a href="/words/?shadow-read">Shadow reading</a>

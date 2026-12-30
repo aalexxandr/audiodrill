@@ -513,14 +513,25 @@ h1, h2, h3, h4, h5, h6 {
   fill:hsl(180, 30%, 90%);
 }
 
-.height12 {height:12px !important;}
-
-.new-task-icon {margin: 0 -1px;}
-.new-task-icon > svg {
-  fill: transparent;
-  stroke-width: 7;
-  stroke: currentColor;
+/* "Task" item of the main menu with a submenu on its left */
+#topMenu {overflow: visible}
+#tasks-menu {position: relative}
+#tasks-submenu {
+  position: absolute;
+  right: 100%;
+  max-height: calc(100vh - 60px);
+  overflow-y: auto;
+  white-space: nowrap;
+  visibility: hidden;
+  transition: visibility 0s .3s; /* the pointer may cut the corner on its way to the submenu */
 }
+#tasks-menu-link[aria-expanded=true] + #tasks-submenu {visibility: visible; transition-delay: 0s}
+@media (hover: hover) {
+  #tasks-menu:hover > #tasks-submenu {visibility: visible; transition-delay: 0s}
+}
+#task-icons {border: solid #fff6; border-width: 1px 0}
+/* no task yet on the start page */
+body:has(#go-btn) #task-icons {display: none}
 
 .share-icon > svg {
   fill: transparent;
@@ -1094,6 +1105,26 @@ body:has(#page-row.video-full) {
 <div class="main-page">
 
 <div id="top-menu"></div>
+<template id="tasks-menu-template">
+  <div id="tasks-menu">
+    <a id="tasks-menu-link" href="" aria-expanded="false" aria-controls="tasks-submenu"
+      onclick="this.ariaExpanded = this.ariaExpanded !== 'true'; event.preventDefault()">&lsaquo;&ensp;Task</a>
+    <div id="tasks-submenu" class="menu-box">
+      <a href="/?t">Tasks</a>
+      <div onclick="hideTopMenu(); event.preventDefault()">
+        <div id="task-icons">
+          <a href="" onclick="tstore.ttsOverlay.init()">Listen 🗣</a>
+          <a id="share-link" class="hidden" href="" onclick="linkToTask()">Share</a>
+          <a href="" title="Ctrl + Shift + E" onclick="displayInfopage('EDIT_TASK')">Edit</a>
+          <a href="" onclick="printTask()">Print</a>
+          <a href="" onclick="tstore.downloadTask()">Download</a>
+        </div>
+        <a href="" onclick="displayInfopage('EDIT_YT_STYLE')">New</a>
+        <a href="" onclick="elid('open-task').click()">Open</a>
+      </div>
+    </div>
+  </div>
+</template>
 
 <div id="top-controls" data-themeable hidden class="top-controls box-shadow rounded" style="backdrop-filter: blur(10px);background: rgba(255, 255, 255, 0.82);">
 <div id="top-controls-label" class="flex font-75pc" style="margin: -0.5em 0;"></div>
@@ -2787,49 +2818,12 @@ value="🔍" onclick="getVideoFromURLInput(this.previousElementSibling)">
 
   <div id="task-header" data-themeable class="task-header box-header flex">
 
-  <div id="task-icons" class="flex height12">
-	<div class="action-icon new-task-icon" 
-      id="new-task" title="New task">
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="12">
-        <polygon points="22,10 22,90 78,90 78,30 58,10" />
-        <polyline points="78,30 58,30, 58,10" />
-      </svg>
-   </div>
-
-    <label>
-      <img class="action-icon" src='folder.svg' title="Open task">
-      <input type="file" id="open-task" name="files[]" multiple style="position: fixed; top: -100em" />
-    </label>
-
-   <div style="padding-right:0.6em; margin-top: 0.1em;" class="action-icon font-80pc" 
-      id="edit-task" title="Edit task" onclick="displayInfopage('EDIT_TASK')">
-     <span style="border-right:1px solid;">Aa</span>
-   </div>
-
-    <div id="print-task" class="action-icon share-icon" title="Print task">
-	</div>
-
-    <div id="download-task" class="action-icon font-75pc"><div 
-	style="transform: scaleX(1.5); text-decoration: underline; text-underline-offset: 4px;" title="Download task">↓</div></div>
-	
-    <div id="share-link" class="action-icon share-icon" title="Share task">
-	</div>
-
-    <span class="padding-03em"></span>
-
-    <div id="tts-lines-btn" class="action-icon" title="Read lines">🗣
-	</div>
-
-    <span class="padding-03em"></span>
-
-  </div> <!--   End of task icons   -->
-
-
   <div class="inblock padding-03em" style="max-width: 90%">
     <span id="task-title">Click on words to hear</span>
   </div> <!--   End of task title + episode prev/next   -->
   
   </div> <!--   End of task-header   -->
+  <input type="file" id="open-task" name="files[]" multiple hidden />
 
   <div id="taskBox" data-themeable class="task-box rounded12">
     <div id="transcriptText" data-themeable class="task-body rounded12"></div>
@@ -3068,6 +3062,16 @@ tstore.nightModeSwitch = new ToggleSwitch({id: 'night-mode-switch',
   callback: setNightMode
   });
 
+const setTasksMenu = () => {
+  elid('top-menu-tasks').replaceWith(elid('tasks-menu-template').content);
+  hideElid('top-menu-read-lines'); // it is "Listen" in the submenu
+  elid('topMenuBtn').addEventListener('click', () => { elid('tasks-menu-link').ariaExpanded = false });
+}
+
+// Share is only for tasks that a user created or edited:
+// an unchanged task loaded from url can be shared by copying the page address
+tstore.setOwnTask = isOwn => showOrHideEl(elid('share-link'), isOwn);
+
 window.onload = () => {
   loadSTT('NO_AUDIO_RECORDER') // it can work with audioRecorder as well, but so far recording is not needed 
 
@@ -3080,6 +3084,7 @@ window.onload = () => {
   tstore.ttsClickSwitch.load();
   tstore.dicSwitch.load();
   loadCommonItems();
+  setTasksMenu();
   tstore.translLangCtrl.load();
 
   gstore.defaultDocTitle = 'Play video fragments to boost listening and pronunciation skills';
@@ -3098,8 +3103,6 @@ window.onload = () => {
 
   elid('hop-forward').innerHTML = gstore.chevronIcon;
   elid('hop-back').innerHTML = gstore.chevronIcon;
-  elid('print-task').innerHTML = gstore.printIcon;
-  elid('share-link').innerHTML = uiblox.shareIcon('2 2 20 22', 12);
   elid('share-fragment').innerHTML = uiblox.shareIcon('0 0 24 24', 24);
 
 //  setNightMode('default');
@@ -3275,9 +3278,7 @@ const handleKeyEvent = e => {
 //    playerTimeShift(-1); 
 
   if (e.code === 'KeyE' && (e.ctrlKey || e.metaKey) && e.shiftKey) {
-    const el = elid('task-header');
-    el.hidden = !el.hidden;
-	  if (!el.hidden) elid('edit-task').click();
+    displayInfopage('EDIT_TASK');
   }
 }
 
@@ -3664,6 +3665,7 @@ const handleYTstyleInput = txt => {
     .replace(oldPrompt, newPrompt);
   if (!url) tr = tr.trim('\n');
   const task = marker + url + ref + tr;
+  tstore.setOwnTask(true);
   loadElementWithText(task, 'transcriptText'); 
 }
 
@@ -4427,7 +4429,10 @@ const vocabCallback = (cmd, param) => {
 //console.log(param)
   }
 */
-  if (cmd === 'VOCAB_ENTRY_ADDED') refreshTask(param);
+  if (cmd === 'VOCAB_ENTRY_ADDED') {
+    tstore.setOwnTask(true);
+    refreshTask(param);
+  }
 }
 
 const refreshTask = s => {
@@ -5385,6 +5390,7 @@ tstore.editVocabOff = (el) => {
   if (vocabText) 
     txt += gstore.vocab.prefix + '\n' +  vocabText;
 //console.log('End of editing: currentTask', players.currentTask);
+  if (txt.trim() !== players.currentTask.trim()) tstore.setOwnTask(true);
   refreshTask(txt);
 }
 
@@ -5609,11 +5615,6 @@ document.addEventListener('click', e => {
 elid('share-fragment').onclick = shareFragment;
 elid('open-task').onchange = uploadTaskOrVideoFile;
 elid('open-media').onchange = uploadTaskOrVideoFile;
-elid('new-task').onclick = () => displayInfopage('EDIT_YT_STYLE');
-elid('download-task').onclick = tstore.downloadTask;
-elid('print-task').onclick = printTask;
-elid('share-link').onclick = linkToTask;
-elid('tts-lines-btn').onclick = () => tstore.ttsOverlay.init();
 //elid('copy-words').onclick = copyWords;
 elid('mute-checkbox').onchange = handleRecMuteCheckbox;
 
@@ -6153,6 +6154,7 @@ function makeTaskFromUserText() {
   tstore.prevPracticeTipsHidden = elid('practiceTips').hidden;
 
   const txt = debugTask(taText);
+  tstore.setOwnTask(true);
   tstore.loadTaskFromText(tstore.backToTaButton + '\n' + txt);
 }
 
@@ -6166,6 +6168,7 @@ function showPracticeTips(prefix = '<br><hr>') {
 
 tstore.toEditingTA = () => {
   players.currentTask = players.previousTask;
+  tstore.setOwnTask(false);
   transcriptText.innerHTML = tstore.previousTask;
   qsel('textarea').value = tstore.taContent;
   elid('practiceTips').innerHTML = tstore.prevPracticeTips;
