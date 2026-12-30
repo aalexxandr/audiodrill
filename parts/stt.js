@@ -15,10 +15,36 @@ console.warn ('Speech recognition API not supported');
     recognition = {supported: false, allowed: false};
     return 0;
   }
+
   recognition.supported = true;
   recognition.allowed = true;
   recognition.useAudioRecorder = cmd !== 'NO_AUDIO_RECORDER';
-  recognition.onresult = e => handleSttResult(e.results[0][0].transcript);
+
+  recognition.continuous = false;
+  recognition.interimResults = false;
+
+
+//  recognition.onresult = e => handleSttResult(e.results[0][0].transcript);
+  recognition.onresult = e => {
+    const curResult = e.results.length - 1;
+    if (e.results[curResult].isFinal) {
+console.log("RESULT:", curResult);
+console.log("TRANSCRIPT:", e.results[curResult][0].transcript);
+//console.log("IS FINAL:", e.results[curResult].isFinal);
+      handleSttResult(e.results[curResult][0].transcript);
+//      restartSTT();
+//      endSTT();
+    }
+  }
+
+  recognition.onerror = (event) => {
+    console.log("ERROR:", event.error);
+  }
+
+  recognition.onspeechend = (event) => {
+    console.log("SPEECHEND event fired");
+  }
+
   recognition.onend = e => {
 console.log('>> STT ended'); 
     recognition.isOn = false; 
@@ -26,6 +52,7 @@ console.log('>> STT ended');
 
     startSTT(); // start new STT cycle
   }
+
   recognition.onstart = e => {recognition.isOn = true; console.log('>> STT started');}
   return 1;
 }
@@ -107,6 +134,16 @@ console.log('>> abortSTT started');
   recognition.abort();
 console.log('abortSTT complete');  
 }
+
+/*
+const endSTT = () => {
+console.log('>> endSTT'); 
+  recognition.isOn = false; 
+  if (recognition.useAudioRecorder) audioRecorder.cmd('REC_STOP');
+
+  startSTT(); // start new STT cycle
+}
+*/
 
 const startSTT = () => {
 console.log('StartSTT entered'); 

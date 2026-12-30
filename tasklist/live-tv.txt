@@ -9,11 +9,11 @@ Keyboard shortcuts:
 Tip: You can read live captions [in Chrome](https://support.google.com/chrome/answer/10538231) and in [Windows 11](https://www.microsoft.com/en-us/windows/learning-center/choose-best-caption-settings). Chrome also offers live translation.</div><hr>
 </x-p>
 <i>In English</i>
-[Sky News (UK)](stream: 53SxFKpbKDE web: https://news.sky.com), [ABC News (AU)](stream: vOTiJkg1voo web: https://iview.abc.net.au/channel/news), [CNA (SG)](stream: -PWMxjBgr0 web: https://www.channelnewsasia.com/watch), [DW News (DE)](stream: LuKwFajn37U web: https://www.dw.com/en/live-tv/channel-english), [Euronews (EN)](stream: pykpO5kQJ98 web: https://www.euronews.com), [France 24 English (FR)](stream: HvZt-nh9sGg web: https://www.france24.com/en/live).
+[Sky News (UK)](stream: 53SxFKpbKDE web: https://news.sky.com), [ABC News (AU)](stream: vOTiJkg1voo web: https://iview.abc.net.au/channel/news), [CNA (SG)](stream: -PWMxjBgr0k web: https://www.channelnewsasia.com/watch), [DW News (DE)](stream: LuKwFajn37U web: https://www.dw.com/en/live-tv/channel-english), [Euronews (EN)](stream: pykpO5kQJ98 web: https://www.euronews.com), [France 24 English (FR)](stream: HvZt-nh9sGg web: https://www.france24.com/en/live).
 
 <i>In other languages</i>
 `be/ru/uk:` [Belsat](stream: YA9ukP4k_Fk web: https://belsat.eu)
-`de:` [Euronews](stream: CQ3KsEbsYHs web: https://de.euronews.com), [OE24 (AT)](stream: RbRSSfXZqh0 web: https://www.oe24.at/video)
+`de:` [Euronews](stream: CQ3KsEbsYHs web: https://de.euronews.com), [OE24 (AT)](stream: ypkZ882E1xg web: https://www.oe24.at/video)
 `el:` [Euronews](stream: uWIhV9gQClg web: https://gr.euronews.com)
 `es:` [Euronews](stream: O9mOtdZ-nSk  web: https://es.euronews.com), [N+ Foro (MX)](stream: p2AzyIEuFak web: https://www.nmas.com.mx/foro-tv), [LN+ (AR)](stream: FEWZjXJ7M0c web: https://www.lanacion.com.ar/lnmas)
 `fa:` [Euronews](stream: A8eHIQdTpvQ web: https://parsi.euronews.com)

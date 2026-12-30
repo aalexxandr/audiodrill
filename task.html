@@ -240,18 +240,21 @@ border-bottom: 1px gainsboro solid;
 }
 
 .task-body, #wordlist {
-  min-height: 40px;
-/*  max-height: 70vh; */
   padding: 0 0.5em;
   margin: 0;
-  background-color: #fdfcfb; 
-  background-color: hsl(150, 40%, 99%); 
+  min-height: 40px;
+/*
+  max-height: 70vh;
+  background-color: #fdfcfb;
+  background-color: hsl(150, 40%, 99%);
+  unicode-bidi:plaintext;
+*/
+  background-color: white;
   overflow-y:auto; 
   line-height: 1.5em;
   clear: left;
   font-size: calc(16px + 0.5vmin);
   white-space: pre-wrap;
-/*  unicode-bidi:plaintext;*/
 }
 
 /*
@@ -296,21 +299,31 @@ border-bottom: 1px gainsboro solid;
   overflow:hidden;
 }
 
+#settings-spacer {height: 8px}
+
+#settings-box {
+  padding: 8px;
+  background: inherit;
+  background-color: white;
+  border: 1px solid gainsboro;
+}
+
+
 #playerManualControls {
   line-height: 1.8em;
   margin-top: 0.7em;
+  margin-top: 0.4em;
 /*  padding: 0.7em 0.4em 0.4em 0.4em; */
-  border: 1px solid gainsboro;
   position: relative;
 }
 
+/*
 #playerManualControlsTag {
   position: absolute;
   top: -0.4em;
   left: 0;
   line-height:1.2em;
-/*  color: silver;
-*/
+  color: silver;
   color: var(--dark-gray3);
   background-color:white;
 }
@@ -319,13 +332,17 @@ border-bottom: 1px gainsboro solid;
   color:inherit;
   background-color: #eee;
 }
+*/
 
 #manual-controls-box {
+/*
+  border:1px solid blue;
   margin-top: 0.7em;
+*/
   padding: 0 0.4em 0.4em 0.4em;
   max-height: 40vh;
+  max-height: 50vh;
   overflow-y: auto;
-/*  border:1px solid blue;*/
   cursor: default;
 }
 
@@ -453,8 +470,6 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 ::placeholder {font-style: italic}
-
-#settings-box div {background: inherit}
 
 .time-mark-btn {
 /*  width:1.5em;
@@ -882,7 +897,7 @@ h1, h2, h3, h4, h5, h6 {
   overflow-y: auto;
 }
 
-.vocab-content.collapsed {
+.collapsed {
   max-height: 0;
   overflow: hidden;
   transition: max-height 0.2s ease;
@@ -917,7 +932,7 @@ h1, h2, h3, h4, h5, h6 {
     display: block;
     flex: 0 0 16px;
     position: relative;
-    z-index: 3;
+/*    z-index: 3; */
     cursor: col-resize;
     touch-action: none;
     user-select: none;
@@ -950,6 +965,29 @@ h1, h2, h3, h4, h5, h6 {
   #page-row.video-full > #left-column:has(#player-box-bgr:hover) + #col-splitter .col-grip {opacity: .45}
   #page-row.video-full > #col-splitter:is(:hover, :focus-visible) .col-grip, .col-resizing #page-row .col-grip {opacity: 1}
 }
+
+body {
+  background-color: hsl(150 50 96);
+}
+
+body:has(#page-row.video-full) {
+  .main-page {margin: 0}
+
+  #page-row, #topMenuBtn {background-color: black}
+
+  #yt-video, #html-video {
+    border-radius: 0 !important;
+    margin-top: 0;
+  }
+
+  #player-title {display: none}
+
+  .left-column {
+    margin-right: 0;
+    width: stretch;
+  }
+}
+
 #col-splitter .col-grip { /* a pill with three dots */
   --grip-color: var(--dark-gray3);
   position: sticky;
@@ -957,9 +995,9 @@ h1, h2, h3, h4, h5, h6 {
   z-index: 1; /* over the line */
   box-sizing: border-box;
   width: 8px;
-  height: 44px;
+  height: 36px;
   margin: 0 auto;
-  padding: 10.5px 1px;
+  padding: 6px 1px;
   border: 1px solid var(--grip-color);
   border-radius: 4px;
   background: radial-gradient(circle, var(--grip-color) 1.2px, transparent 1.5px) 50% 0 / 4px 7px repeat-y content-box, var(--color-white-darkergray);
@@ -1079,14 +1117,14 @@ h1, h2, h3, h4, h5, h6 {
 
 <div id="player-box-bgr">
 <div id="player-box" hidden>
-<div id="yt-video" hidden class="inherit yt-video rounded">
+<div id="yt-video" hidden class="inherit yt-video rounded12">
   <div id="yt-player">
   <!-- YT <iframe> and video player will replace this <div>. -->
   </div>
 </div>
 
 <audio id="html-audio" hidden></audio>
-<video id="html-video" hidden class="inherit rounded"></video>
+<video id="html-video" hidden class="inherit rounded12"></video>
 </div> <!-- player-box -->
 </div> <!-- player-box-bgr -->
 
@@ -1490,7 +1528,6 @@ async function getVideoByURL(url, task) {
   players.currentVideoUrl = url;
 
   displayOverlay('');
-//  if (players.videoWidth === -1) setVideoSize(1);
   if (leftCol.hidden) setVideoSize(400);
   
   if (players.flag > 0) {
@@ -2264,7 +2301,6 @@ const analyzeURLParams = async () => {
   const urlKeys = new URLSearchParams(location.search);
   gstore.calledFromWords = urlKeys.get('from-words') !== null;
 
-//  setVideoSize(urlKeys.get('video-size') || localStorage.getItem('videoWidth') || -1);
   setVideoSize(urlKeys.get('video-size'));
 
   const lang = urlKeys.get('lang') || localStorage.getItem('langCode') || 'en';
@@ -2305,7 +2341,8 @@ const analyzeURLParams = async () => {
       .replace(/~~/g, '\n<))')
       ;
     }
-    loadElementWithText(taskText, 'transcriptText');
+//    loadElementWithText(taskText, 'transcriptText');
+    tstore.loadTaskFromText(taskText);
   }
 
 //  players.ttsLoop = urlKeys.get('ttsloop') || 0;
@@ -2326,9 +2363,7 @@ const analyzeURLParams = async () => {
 
   const mediaFile = urlKeys.get('m');
   if (mediaFile) {
-//    players.autoPlay = urlHasKey('noauto')? 0 : 1; // maybe it should be 0 by default?
-    setVideoSize('max');
-//    getVideoByURL(mediaFile, 'LOAD_SUBS'); 
+    if (!taskText) setVideoSize('max');
     await getVideoByURL(mediaFile, 'LOAD_SUBS'); 
     loadingDone();
 
@@ -2524,12 +2559,18 @@ function copyWords() {
 }
 */
 const linkToTask = () => {
-  copyToClipboard('https://audiodrill.com?l=' + encode64(players.currentTask), linkCopiedMsg);
+//  copyToClipboard('https://audiodrill.com?l=' + encode64(players.currentTask), linkCopiedMsg);
+  const text = tstore.taContent || players.currentTask;
+  const mediaKey = tstore.mediaUrl ? '&m=' + tstore.mediaUrl : '';
+  const url = location.origin + '?l=' + encode64(text) + mediaKey;
+  copyToClipboard(url, linkCopiedMsg);
+
 }
 
 </script>
 <div id="settings-spacer"></div>
-<div id="settings-box">
+<div id="settings-box"  data-themeable class="rounded12">
+<!--
 <div id="settings-sign" data-themeable 
 class="inblock btn-lighgray padding-03em rounded smaller-font" 
 style="margin-top: 0.45em; margin-left: 0.05em; line-height:1.14em" onclick="showSettings()">
@@ -2537,8 +2578,16 @@ style="margin-top: 0.45em; margin-left: 0.05em; line-height:1.14em" onclick="sho
   <span>Settings</span>
 <div id="loop-chevron-old-tbd" class="small-font chevron chevron-down" onclick="showSettings()"></div>
 </div>
+-->
 
-<div id="playerManualControls" data-themeable class="rounded">
+<div id="settingsLabel" class="inblock ptr">
+  <span class="settings-icon"></span>&thinsp;Settings
+  <div id="settings-chevron" class="small-font chevron chevron-down"></div>
+</div>
+
+<div id="playerManualControls" data-themeable hidden>
+
+<!--
 <span class="action-icon close-x01" onclick="hideSettings()">&times;</span>
 
 <div id="playerManualControlsTag" data-themeable 
@@ -2547,6 +2596,7 @@ class="btn-lighgray padding-03em rounded smaller-font" onclick="hideSettings()">
   <span>Settings</span>
 <div id="loop-chevron-old-tbd2" class="small-font chevron chevronUp" onclick="hideSettings()"></div>
 </div>
+-->
 
 <div id="manual-controls-box">
 <div id="basic-controls">
@@ -2781,9 +2831,9 @@ value="🔍" onclick="getVideoFromURLInput(this.previousElementSibling)">
   
   </div> <!--   End of task-header   -->
 
-  <div id="taskBox" data-themeable class="task-box">
-    <div id="transcriptText" data-themeable class="task-body rounded"></div>
-    <div id="practiceTips" data-themeable class="task-body rounded" style="min-height:0; padding-bottom: .45em"></div>
+  <div id="taskBox" data-themeable class="task-box rounded12">
+    <div id="transcriptText" data-themeable class="task-body rounded12"></div>
+    <div id="practiceTips" data-themeable class="task-body rounded12" style="min-height:0; padding-bottom: .45em"></div>
   </div> <!--   End of taskBox   -->
 
 <!-- wordlist-box no longer needed
@@ -3021,8 +3071,11 @@ tstore.nightModeSwitch = new ToggleSwitch({id: 'night-mode-switch',
 window.onload = () => {
   loadSTT('NO_AUDIO_RECORDER') // it can work with audioRecorder as well, but so far recording is not needed 
 
+/*
   if (localStorage.getItem('showSettings')) showSettings();
   else hideSettings();
+*/
+  players.settings.init();
   
   tstore.ttsClickSwitch.load();
   tstore.dicSwitch.load();
@@ -3034,10 +3087,7 @@ window.onload = () => {
 
   setPause();
 
-//  setVideoSize(-1);
   tstore.colSplit.init();
-  
-//  gstore.tips.initAll();
 
   adjustPostRecActions('0.7U, 0.7O, U, O');
   
@@ -3052,7 +3102,7 @@ window.onload = () => {
   elid('share-link').innerHTML = uiblox.shareIcon('2 2 20 22', 12);
   elid('share-fragment').innerHTML = uiblox.shareIcon('0 0 24 24', 24);
 
-  setNightMode('default');
+//  setNightMode('default');
 
 //  tstore.wb.init();
 
@@ -3065,11 +3115,15 @@ window.onload = () => {
 }
 
 tstore.nightModeSwitch.init = () => {
-  const elBoxHtml = '<div id="night-mode-switch-box" style="padding-bottom: .7em"></div>';
+  const elBoxHtml = '<span id="night-mode-switch-box" style="padding-bottom: .7em"></span>'
+  + '<span id="setAlphaBox" tip="Text brightness (0–100%)"><input id="setAlpha" class="gray-" type="number" value="65" min="0" max="100" step="1" style="width:40px">%</span>';
 
   elAddHTML(elid('google_translate_el'), elBoxHtml, 'afterend');
 //  elAddHTML(elid('bottomMenu'), elBoxHtml);
   tstore.nightModeSwitch.load();
+
+  tstore.setColorAlpha.init();
+
   gstore.tips.initAll();
 }
 
@@ -3276,19 +3330,22 @@ const setPlayerSpeed = v => {
 
 const isScreenNarrow = () => document.body.clientWidth <= 700;
 
-const setLeftColWidth = lw => { // could be used to resize the video
+const setLeftColWidth = lw => { // used to resize the video
   ytPlayer.style.width = lw + 'px';
   ytPlayer.style.height = (lw * 9 / 16) + 'px';
 // Setting width and height in style has the highest priority and may be bad 
 // if the window is resized to narrow. Styling via classes would work better.
 
   const wmax = lw >= getMaxVideoWidth();
-  ytPlayer.style.marginTop = wmax ? '0' : '';
-  qsel('.main-page').style.margin = wmax ? '0' : '';
-  elid('page-row').style.backgroundColor = wmax ? 'black' : '';
-  leftCol.style.width = wmax ? 'stretch' : '';
+/*
+  ytPlayer.style.marginTop = 
+  elid('html-video').style.marginTop = 
+  qsel('.main-page').style.margin = 
   leftCol.style.marginRight = wmax ? '0' : '';
+  leftCol.style.width = wmax ? 'stretch' : '';
+  elid('page-row').style.backgroundColor = 
   elid('topMenuBtn').style.backgroundColor = wmax ? 'black' : '';
+*/
   setElClass(elid('page-row'), 'video-full', wmax); // moves the column divider onto the video
   
   if (players.mediaInTask) return;
@@ -3346,6 +3403,8 @@ const adjustMediaInTask = (cmd) => {
 
 // The divider between the player and text columns. Widths are the player width in px.
 tstore.colSplit = {
+  bar: elid('col-splitter'),
+
   MIN_RIGHT: 360,
   WRAP_AT: 40, // px beyond the widest two-column width where the text moves below the player
   wanted: 0, // the width before the limits, re-applied when the window changes
@@ -3355,9 +3414,9 @@ tstore.colSplit = {
 
   isFull: () => elid('page-row').classList.contains('video-full'),
 
-  limits: () => {
+  limits() {
     const min = players.minWidth;
-    let max = elid('page-row').clientWidth - elid('col-splitter').offsetWidth - tstore.colSplit.MIN_RIGHT;
+    let max = elid('page-row').clientWidth - this.bar.offsetWidth - this.MIN_RIGHT;
     max = Math.min(max, getMaxVideoWidth() - 1); // never switch to the full-width layout by accident
     let canWrap = false; // a far drag may move the text below the player
     if (players.mediaType !== 'audio') {
@@ -3368,70 +3427,65 @@ tstore.colSplit = {
     return { min, max: Math.max(min, Math.floor(max)), canWrap };
   },
 
-  apply: (width, full) => {
-    const split = tstore.colSplit;
-    split.wanted = width;
-    players.videoWidth = width;
+  apply(width, full) {
+    players.videoWidth = this.wanted = width;
     if (isScreenNarrow()) return;
 
     // the limits are measured on the layout, so don't pass through the full-width one by accident
     setLeftColWidth(full ? width : Math.min(width, getMaxVideoWidth() - 1));
     if (leftCol.hidden) return;
 
-    const { min, max } = split.limits();
+    const { min, max } = this.limits();
     if (!full) {
       players.videoWidth = Math.min(Math.max(width, min), max);
       setLeftColWidth(players.videoWidth);
     }
 
-    const bar = elid('col-splitter');
-    bar.setAttribute('aria-valuemin', min);
-    bar.setAttribute('aria-valuemax', max);
-    bar.setAttribute('aria-valuenow', Math.round(Math.min(players.videoWidth, max)));
-    split.hint();
+    this.bar.setAttribute('aria-valuemin', min);
+    this.bar.setAttribute('aria-valuemax', max);
+    this.bar.setAttribute('aria-valuenow', Math.round(Math.min(players.videoWidth, max)));
+    this.hint();
   },
 
-  wrap: () => tstore.colSplit.apply(getMaxVideoWidth(), true), // the text goes below the player
+  wrap() { this.apply(getMaxVideoWidth(), true) }, // the text goes below the player
 
-  unwrap: () => {
-    if (tstore.colSplit.isFull()) tstore.colSplit.apply(tstore.colSplit.limits().max);
+  unwrap() { if (this.isFull()) this.apply(this.limits().max) },
+
+  set(width) {
+    const { min, max } = this.limits();
+    this.apply(Math.round(Math.min(Math.max(width, min), max)));
   },
 
-  set: width => {
-    const { min, max } = tstore.colSplit.limits();
-    tstore.colSplit.apply(Math.round(Math.min(Math.max(width, min), max)));
-  },
-
-  refit: () => { // the window or the media type has changed
-    const split = tstore.colSplit;
-    if (!split.wanted || leftCol.hidden || players.mediaInTask || isScreenNarrow()) return;
+  refit() { // the window or the media type has changed
+    if (!this.wanted || leftCol.hidden || players.mediaInTask || isScreenNarrow()) return;
     // a full width saved on a video task does not apply to audio
-    if (players.mediaType === 'audio' && split.saved() && !urlHasKey('video-size')) split.unwrap();
-    if (split.isFull()) split.wrap();
-    else split.apply(split.wanted);
+    if (players.mediaType === 'audio' && this.saved() && !urlHasKey('video-size')) this.unwrap();
+    if (this.isFull()) this.wrap();
+    else this.apply(this.wanted);
   },
 
-  save: () => {
+  save() {
     localStorage.setItem('splitWidth', players.videoWidth);
     localStorage.setItem('splitHintSeen', 1);
   },
 
-  reset: () => {
+  reset() {
     localStorage.removeItem('splitWidth');
     localStorage.setItem('splitHintSeen', 1);
-    setVideoSize(tstore.colSplit.taskSize);
+    setVideoSize(this.taskSize);
   },
 
   // Once per browser: the handle nudges sideways, for a learner who has not used the divider yet
-  hint: () => {
-    if (localStorage.getItem('splitHintSeen') || tstore.colSplit.saved()) return;
+  hint() {
+    if (localStorage.getItem('splitHintSeen') || this.saved()) return;
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    const bar = elid('col-splitter');
-    if (!bar.offsetWidth || document.hidden) return;
+    if (!this.bar.offsetWidth || document.hidden) return;
+
     // the handle is hidden at rest in the full-width layout, except on a touch screen
-    if (tstore.colSplit.isFull() && !window.matchMedia('(pointer: coarse)').matches) return;
+    if (this.isFull() && !window.matchMedia('(pointer: coarse)').matches) return;
+
     localStorage.setItem('splitHintSeen', 1);
-    requestAnimationFrame(() => bar.firstElementChild.animate(
+    requestAnimationFrame(() => this.bar.firstElementChild.animate(
       { transform: ['translateX(0)', 'translateX(4px)', 'translateX(0)', 'translateX(4px)', 'translateX(0)'] },
       { duration: 700, easing: 'ease-in-out' }
     ));
@@ -3516,7 +3570,6 @@ const setVideoSize = cmd => {
   players.isVideoSizeSet = true;
 
 //console.log('### Left column width', width);
-//  if (width === -1 || ['hide', 'hidden', 'off', 'none'].includes(cmd)) {
   if ([-1, '-1', 'hide', 'hidden', 'off', 'none'].includes(cmd)) {
     leftCol.hidden = true;
     return;
@@ -3531,19 +3584,22 @@ const setVideoSize = cmd => {
   const cmdString = cmd + '';
   if (cmdString.endsWith('%')) width = Math.round(width / 100 * maxWidth);
 
-  if (cmd === 'smaller') width = players.videoWidth - 150;
-  if (cmd === 'bigger') width = players.videoWidth + 150;
-
   if (width < players.minWidth + 50 || cmd === 'min') width = players.minWidth;
+
+// saved width is a priority, except cmd is 'max'
+  width = tstore.colSplit.saved() || width || 400; 
   if (width > maxWidth - 50 || cmd === 'max') width = maxWidth;
 
   tstore.colSplit.taskSize = cmd;
-  const saved = urlHasKey('video-size') ? 0 : tstore.colSplit.saved(); // the learner's own width
-  const wanted = saved || width;
+//  tstore.colSplit.taskSize = width;
+//  const saved = urlHasKey('video-size') ? 0 : tstore.colSplit.saved(); // the learner's own width
+//  const wanted = saved || width;
   // a saved full width brings back the text below the player, except for audio
-  const full = wanted >= maxWidth && !(saved && players.mediaType === 'audio');
-  tstore.colSplit.apply(full ? maxWidth : wanted, full);
-  localStorage.setItem('videoWidth', players.videoWidth);
+//  const full = wanted >= maxWidth && !(saved && players.mediaType === 'audio');
+//  tstore.colSplit.apply(full ? maxWidth : wanted, full);
+//  const full = width >= maxWidth && players.mediaType !== 'audio';
+  tstore.colSplit.apply(width, width >= maxWidth);
+//  localStorage.setItem('videoWidth', players.videoWidth);
 }
 
 const getMaxVideoWidth = () => {
@@ -3848,7 +3904,6 @@ const analyzeXvars = () => {
     
   elid('task-icons').hidden = ['0', 'off', 'hide'].includes(getV('task-icons'));
 
-//  setVideoSize(getUrlKey('video-size') || getV('video-size') || localStorage.getItem('videoWidth') || 1);
   setVideoSize(getUrlKey('video-size') || getV('video-size'));
 
   elid('rep-num').value = getUrlKey('r') || getV('r') || elid('rep-num').value;
@@ -3884,8 +3939,8 @@ const analyzeXvars = () => {
 
   setEmbeddedStyle(getV('embedded-style') !== null);
 
-  if (getV('show-settings') !== null) showSettings();
-  if (getV('hide-settings') !== null) hideSettings();
+  if (getV('show-settings') !== null) players.settings.set(true);
+  if (getV('hide-settings') !== null) players.settings.set(false);
 
 //  if (getV('no-practice-tips') === null) showPracticeTips();
   if (getV('no-practice-tips') !== null) showPracticeTips('OFF');
@@ -3944,16 +3999,38 @@ console.log('Set voice to', voiceName);
   }
 }
 
+players.settings = {
+  set(on) {
+    setElClass(elid('settings-chevron'), 'chevron-down', !on);
+    elid('playerManualControls').hidden = !on;
+
+    if (on) localStorage.setItem('showSettings', 1);
+    else localStorage.removeItem('showSettings');
+  },
+
+  init() {
+    players.settings.set(localStorage.getItem('showSettings'));
+
+    elid('settingsLabel').onclick = () => {
+      const state = elid('playerManualControls').hidden;
+      this.set(state);
+    }
+  }
+}
+/*
 const showSettings = () => {
-  hideElid('settings-sign');
+//  hideElid('settings-sign');
   showElid('playerManualControls');
+  setElClass(elid('settings-chevron'), 'chevron-down', 0);
   localStorage.setItem('showSettings', 1);
 }
 const hideSettings = () => {
   hideElid('playerManualControls');
-  showElid('settings-sign');
+//  showElid('settings-sign');
+  setElClass(elid('settings-chevron'), 'chevron-down', 1);
   localStorage.removeItem('showSettings');
 }
+*/
 
 const getActivityKey = () => '/?t=';
 
@@ -4362,7 +4439,8 @@ const refreshTask = s => {
 }
 
 const processTaskEl = async () => {
-  loadingDone(); 
+  loadingDone();
+  setNightMode('default');
   afterTaskLoaded();
   parseCmdTag('transcriptText');
 
@@ -5550,6 +5628,27 @@ function setNightMode(cmd) {
   setElClass(document.documentElement, 'night-mode', cmd);
   const addElements = Array.from(document.querySelectorAll('[data-themeable]'));
   setElementsClass(addElements, 'night-mode', cmd);
+
+  tstore.setColorAlpha.showInput(cmd);
+}
+
+tstore.setColorAlpha = {
+  showInput(v) {  if (elid('setAlphaBox')) elid('setAlphaBox').hidden = !v },
+
+  init() {
+    const input = elid('setAlpha');
+    const defaultAlpha = localStorage.getItem('colorAlpha') || input.value;
+    input.value = parseFloat(defaultAlpha);
+    document.documentElement.style.setProperty('--color-alpha', input.value + '%');
+
+    input.oninput = () => {
+      if (input.value < 0) input.value = 0;
+      if (input.value > 100) input.value = 100;
+      document.documentElement.style.setProperty('--color-alpha', input.value + '%');
+      localStorage.setItem('colorAlpha', input.value + '%');
+    }
+
+  },
 }
 
 // experimental 2026-01-02
@@ -5905,7 +6004,7 @@ gstore.taskParts = {
   getCurrSectionLang() { return this.languages[this.currSectionNum] },
 
   getSection(text = '', sectionNum = 0) {
-    this.sourceText = text;
+    this.sourceText = text = decodedText(text);
     this.header = '';
     this.sections = [];
     this.languages = [];

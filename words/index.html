@@ -1108,8 +1108,9 @@ console.log ('** Transcript: ', transcript);
   if (transcript === "let's focus on the pronunciation") { 
       playIsOn = true; oldPlayName = playName; playName = 'drill-sentence';
   }
-  let match = voiceCmds.indexOf(transcript);
-  if (match !== -1) { 
+  let match = voiceCmds.indexOf(transcript.toLowerCase());
+  if (match !== -1) {
+      transcript = transcript.toLowerCase();
       playIsOn = true;
       playName = gameNames[match];
       displayInfopage('hide');

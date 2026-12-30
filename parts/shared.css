@@ -21,13 +21,18 @@
   --color-overlay-s: #0001;
   --color-overlay-m: #0002;
   --color-overlay-green: #0b83;
+  --color-alpha: 65%;
+  --color-green: #095;
+  --color-red: #e11a;
 }
 
 :root.night-mode {
 /*  --color-text: #665030;*/
   --color-text: #776633;
+  --color-text: hsl(47 100 50 / var(--color-alpha));
   --color-marked-text: #222;
   --a-color: #565;
+  --a-color: hsl(60 95 40 / var(--color-alpha));
   --ah-color: #676;
   --dark-gray: #555;
   --dark-gray: #444;
@@ -48,6 +53,8 @@
   --color-overlay-s: #fff2;
   --color-overlay-m: #fff3;
   --color-overlay-green: #0b85;
+  --color-green: hsl(153 95 50 / var(--color-alpha));
+  --color-red: hsl(0 100 60 / var(--color-alpha));
 }
 
 * {outline-color: var(--a-color);}
@@ -727,6 +734,7 @@ font-s, .font-75pc {font-size: 75%}
 
 .rnd {border-radius: 50% !important}
 .rounded {border-radius: 6px !important}
+.rounded12 {border-radius: 12px !important}
 .right-rounded {border-radius: 0 6px 6px 0 !important}
 .left-rounded {border-radius: 6px 0 0 6px !important}
 
@@ -769,14 +777,20 @@ font-s, .font-75pc {font-size: 75%}
 .gray {color: var(--dark-gray3) !important}
 .gray2 {color: var(--dark-gray2) !important}
 .grayish {color: #7799bb !important}
-.green { 
+.green {
+/*
   color: #00a500; 
   color: #095 !important; 
+*/
+  color: var(--color-green);
 }
 
 .bg-ddd {background-color: #ddd !important}
 .bg-green {background-color: var(--color-overlay-green) !important}
-.red { color: #e11a !important }
+.red {
+/* color: #e11a !important */
+  color: var(--color-red);
+}
 .lightcoral { color: lightcoral; }
 
 /*
