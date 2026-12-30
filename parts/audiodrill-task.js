@@ -1126,8 +1126,16 @@ const hideAllTips = () => {
 
 gstore.tips = {
   init(el) {
-      el.onmouseenter = () => showTip(el);
-      el.onmouseleave = () => leaveTipParent(el);
+      const delay = +el.getAttribute('tip-delay'); // optional, in ms
+      let timer;
+      el.onmouseenter = () => {
+        if (!delay) return showTip(el);
+        timer = setTimeout(() => { if (el.isConnected) showTip(el) }, delay);
+      }
+      el.onmouseleave = () => {
+        clearTimeout(timer);
+        leaveTipParent(el);
+      }
 //	  el.classList.add('task-tip');
     },
 

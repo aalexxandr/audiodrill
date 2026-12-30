@@ -513,6 +513,26 @@ h1, h2, h3, h4, h5, h6 {
   fill:hsl(180, 30%, 90%);
 }
 
+/* returns from a task made of user's text to the start page; the icon is gstore.chevronIcon turned left */
+#back-to-ta {
+  width: 32px;
+  height: 32px;
+  margin: 0 0 2px -10px;
+  padding: 7px;
+  border-radius: 50%;
+  color: var(--a-color);
+  vertical-align: middle;
+}
+#back-to-ta::before {
+  content: "";
+  display: block;
+  height: 100%;
+  background-color: currentColor;
+  --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' fill='none' stroke='black' stroke-width='8'%3E%3Cpolyline points='66,10 33,50 66,90' /%3E%3C/svg%3E");
+  -webkit-mask: var(--icon) center / contain no-repeat;
+  mask: var(--icon) center / contain no-repeat;
+}
+
 /* "Task" item of the main menu with a submenu on its left */
 #topMenu {overflow: visible}
 #tasks-menu {position: relative}
@@ -6134,7 +6154,7 @@ ${gstore.settingsIcon} Settings{{{
 }
 
 //tstore.backToTaButton = '<button class="plain-button rounded ptr font-75pc" style="color:gray; text-decoration: underline dotted #aaa;" onclick="tstore.toEditingTA()">< back</button>';
-tstore.backToTaButton = '[< back](btn: tstore.toEditingTA() style="font-size: 75%")';
+tstore.backToTaButton = '<button id="back-to-ta" class="plain-button ptr" aria-label="Back to editing" tip="Back to editing the text and the media link" tip-delay="600" onclick="tstore.toEditingTA()"></button>';
 
 function makeTaskFromUserText() {
 //console.log('> makeTaskFromUserText');
@@ -6167,6 +6187,7 @@ function showPracticeTips(prefix = '<br><hr>') {
 }
 
 tstore.toEditingTA = () => {
+  hideEl(elid('back-to-ta')?.child); // the button is about to be removed, so its tip won't get mouseleave
   players.currentTask = players.previousTask;
   tstore.setOwnTask(false);
   transcriptText.innerHTML = tstore.previousTask;
